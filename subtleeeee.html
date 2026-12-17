@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Subtle Co. | Clothing</title>
+<meta name="description" content="The Subtle Co. - quiet, well-made clothing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f2ec;
+    --ink: #1f1d1a;
+    --muted: #7a746a;
+    --line: #ddd5c8;
+    --accent: #8a7b66;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 24px;
+    background: rgba(246, 242, 236, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 600; letter-spacing: 0.04em;
+  }
+  nav a {
+    margin-left: 20px; font-size: 13px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  }
+  nav a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 82vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 60px 24px;
+  }
+  .hero small {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500; font-size: clamp(44px, 11vw, 96px);
+    line-height: 1.05; margin: 18px 0;
+  }
+  .hero p { max-width: 420px; color: var(--muted); font-size: 16px; }
+  .btn {
+    display: inline-block; margin-top: 32px;
+    padding: 14px 36px; border: 1px solid var(--ink);
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: all .25s;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+
+  /* SECTIONS */
+  section { padding: 72px 24px; max-width: 1100px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500; font-size: clamp(32px, 7vw, 48px);
+    margin: 8px 0 36px;
+  }
+
+  /* COLLECTION */
+  .grid {
+    display: grid; gap: 28px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  .card .photo {
+    aspect-ratio: 3 / 4;
+    background-color: #e4dccf;
+    background-size: cover; background-position: center;
+    transition: transform .4s;
+  }
+  .card:nth-child(2) .photo { background-color: #d8cfc0; }
+  .card:nth-child(3) .photo { background-color: #cfc5b3; }
+  .card:nth-child(4) .photo { background-color: #e9e2d6; }
+  .frame { overflow: hidden; }
+  .card:hover .photo { transform: scale(1.04); }
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500; font-size: 22px; margin-top: 14px;
+  }
+  .card span { color: var(--muted); font-size: 14px; }
+
+  /* ABOUT */
+  .about { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .about p { max-width: 620px; font-size: 17px; color: #4a453d; margin-bottom: 16px; }
+
+  /* CONTACT */
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); margin-bottom: 8px; }
+  .contact .links { margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .contact .links .btn { margin-top: 0; }
+
+  footer {
+    text-align: center; padding: 32px 24px;
+    font-size: 12px; color: var(--muted); letter-spacing: 0.08em;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 520px) { nav a { margin-left: 14px; font-size: 11px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">The Subtle Co.</a>
+  <nav>
+    <a href="#collection">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <small>New Collection</small>
+  <h1>Quietly<br>well made.</h1>
+  <p>Clothing designed to be felt more than noticed. Simple shapes, soft fabrics, everyday ease.</p>
+  <a href="#collection" class="btn">Explore</a>
+</div>
+
+<section id="collection">
+  <div class="eyebrow">The Collection</div>
+  <h2>Latest pieces</h2>
+  <div class="grid">
+
+    <!-- To add a photo: upload it to an "images" folder in your repo,
+         then change the file name below (e.g. images/shirt1.jpg) -->
+    <div class="card">
+      <div class="frame"><div class="photo" style="background-image:url('images/product1.jpg')"></div></div>
+      <h3>Essential Tee</h3>
+      <span>₹999</span>
+    </div>
+
+    <div class="card">
+      <div class="frame"><div class="photo" style="background-image:url('images/product2.jpg')"></div></div>
+      <h3>Linen Shirt</h3>
+      <span>₹1,799</span>
+    </div>
+
+    <div class="card">
+      <div class="frame"><div class="photo" style="background-image:url('images/product3.jpg')"></div></div>
+      <h3>Relaxed Trousers</h3>
+      <span>₹1,999</span>
+    </div>
+
+    <div class="card">
+      <div class="frame"><div class="photo" style="background-image:url('images/product4.jpg')"></div></div>
+      <h3>Everyday Hoodie</h3>
+      <span>₹2,299</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="about" id="about">
+  <section>
+    <div class="eyebrow">Our Story</div>
+    <h2>Less noise. Better clothes.</h2>
+    <p>The Subtle Co. is a clothing brand built on the idea that good style doesn't need to shout. We focus on clean cuts, comfortable fabrics and pieces you'll reach for again and again.</p>
+    <p>Every design is made to mix easily with what you already own, so getting dressed feels simple.</p>
+  </section>
+</div>
+
+<section class="contact" id="contact">
+  <div class="eyebrow">Get in touch</div>
+  <h2>Order or ask us anything</h2>
+  <p>DM us to place an order or ask about sizes.</p>
+  <div class="links">
+    <!-- Replace the links below with your real details -->
+    <a class="btn" href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
+    <a class="btn" href="https://wa.me/910000000000" target="_blank">WhatsApp</a>
+    <a class="btn" href="mailto:hello@example.com">Email</a>
+  </div>
+</section>
+
+<footer>© 2026 The Subtle Co. All rights reserved.</footer>
+
+</body>
+</html>
