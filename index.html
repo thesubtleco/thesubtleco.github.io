@@ -1,198 +1,375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Subtle Co. | Clothing</title>
-<meta name="description" content="The Subtle Co. - quiet, well-made clothing.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #f6f2ec;
-    --ink: #1f1d1a;
-    --muted: #7a746a;
-    --line: #ddd5c8;
-    --accent: #8a7b66;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Inter', sans-serif;
-    font-weight: 300;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.7;
-  }
-  a { color: inherit; text-decoration: none; }
-
-  /* NAV */
-  header {
-    position: sticky; top: 0; z-index: 10;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 24px;
-    background: rgba(246, 242, 236, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px; font-weight: 600; letter-spacing: 0.04em;
-  }
-  nav a {
-    margin-left: 20px; font-size: 13px;
-    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
-  }
-  nav a:hover { color: var(--ink); }
-
-  /* HERO */
-  .hero {
-    min-height: 82vh;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    text-align: center; padding: 60px 24px;
-  }
-  .hero small {
-    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
-  }
-  .hero h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500; font-size: clamp(44px, 11vw, 96px);
-    line-height: 1.05; margin: 18px 0;
-  }
-  .hero p { max-width: 420px; color: var(--muted); font-size: 16px; }
-  .btn {
-    display: inline-block; margin-top: 32px;
-    padding: 14px 36px; border: 1px solid var(--ink);
-    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-    transition: all .25s;
-  }
-  .btn:hover { background: var(--ink); color: var(--bg); }
-
-  /* SECTIONS */
-  section { padding: 72px 24px; max-width: 1100px; margin: 0 auto; }
-  .eyebrow {
-    font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
-  }
-  h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500; font-size: clamp(32px, 7vw, 48px);
-    margin: 8px 0 36px;
-  }
-
-  /* COLLECTION */
-  .grid {
-    display: grid; gap: 28px;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  }
-  .card .photo {
-    aspect-ratio: 3 / 4;
-    background-color: #e4dccf;
-    background-size: cover; background-position: center;
-    transition: transform .4s;
-  }
-  .card:nth-child(2) .photo { background-color: #d8cfc0; }
-  .card:nth-child(3) .photo { background-color: #cfc5b3; }
-  .card:nth-child(4) .photo { background-color: #e9e2d6; }
-  .frame { overflow: hidden; }
-  .card:hover .photo { transform: scale(1.04); }
-  .card h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500; font-size: 22px; margin-top: 14px;
-  }
-  .card span { color: var(--muted); font-size: 14px; }
-
-  /* ABOUT */
-  .about { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .about p { max-width: 620px; font-size: 17px; color: #4a453d; margin-bottom: 16px; }
-
-  /* CONTACT */
-  .contact { text-align: center; }
-  .contact p { color: var(--muted); margin-bottom: 8px; }
-  .contact .links { margin-top: 28px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .contact .links .btn { margin-top: 0; }
-
-  footer {
-    text-align: center; padding: 32px 24px;
-    font-size: 12px; color: var(--muted); letter-spacing: 0.08em;
-    border-top: 1px solid var(--line);
-  }
-  @media (max-width: 520px) { nav a { margin-left: 14px; font-size: 11px; } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae3">
+  <title>SUBTLE — Everyday, considered.</title>
+  <meta name="description" content="Subtle — considered everyday clothing, designed for an easy kind of confidence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper:#eeeae3; --white:#f8f7f3; --ink:#20211f; --muted:#77776f;
+      --line:#d5d1c8; --olive:#777a68; --dark:#292b27;
+      --serif:Georgia, "Times New Roman", serif;
+      --sans:"DM Sans",Arial,sans-serif; --display:Manrope,Arial,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+    body.lock{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    img{display:block;max-width:100%}
+    .announcement{background:var(--dark);color:#f5f2eb;text-align:center;padding:9px 12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    .site-header{height:76px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(238,234,227,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+    .brand{font:700 22px var(--display);letter-spacing:.17em}
+    .brand span{font-weight:400}
+    .nav{display:flex;gap:34px;align-items:center}
+    .nav a,.header-action{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+    .nav a{color:#575850}
+    .nav a:hover{color:#111}
+    .header-right{display:flex;align-items:center;gap:20px}
+    .header-action{border:0;background:none;color:var(--ink)}
+    .cart-count{display:inline-grid;place-items:center;background:var(--dark);color:white;border-radius:50%;width:19px;height:19px;font-size:10px;margin-left:5px}
+    .menu-toggle{display:none;border:0;background:none;font-size:22px}
+    .hero{min-height:660px;display:grid;grid-template-columns:1fr 1fr;padding:32px 5.5% 55px;gap:5%;align-items:center}
+    .hero-copy{padding:55px 0 55px 7%}
+    .eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);font-weight:600}
+    .hero h1{font:500 clamp(56px,7vw,100px)/.98 var(--display);letter-spacing:-.075em;margin:25px 0 23px;max-width:620px}
+    .hero h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.055em}
+    .hero-copy p{font-size:14px;color:#696a63;max-width:350px;line-height:1.9}
+    .button-dark,.button-outline{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 25px;font-size:10px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--dark);transition:.2s}
+    .button-dark{background:var(--dark);color:white;margin-top:30px}
+    .button-dark:hover{background:transparent;color:var(--dark)}
+    .button-outline{background:transparent;color:var(--dark)}
+    .button-outline:hover{background:var(--dark);color:white}
+    .hero-visual{height:580px;position:relative;background:#d4d0c6;overflow:hidden}
+    .hero-visual img{width:100%;height:100%;object-fit:cover}
+    .hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.18))}
+    .hero-note{position:absolute;z-index:1;bottom:22px;left:24px;color:white;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 5.5%;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#66675f;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+    .section{padding:105px 5.5%}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:35px}
+    .section-title{font:500 clamp(38px,5vw,62px)/1.05 var(--display);letter-spacing:-.06em;margin-top:12px}
+    .section-sub{font-size:12px;color:var(--muted);max-width:250px}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 25px}
+    .filter{border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:30px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#65665e}
+    .filter.active,.filter:hover{background:var(--dark);color:white;border-color:var(--dark)}
+    .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 17px}
+    .product-card{min-width:0}
+    .product-image{aspect-ratio:3/4;background:#ddd9d0;position:relative;overflow:hidden;cursor:pointer}
+    .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .product-card:hover .product-image img{transform:scale(1.045)}
+    .product-tag{position:absolute;top:12px;left:12px;background:var(--white);padding:6px 9px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+    .quick-add{position:absolute;bottom:12px;left:12px;right:12px;width:calc(100% - 24px);border:0;background:rgba(248,247,243,.94);padding:12px 8px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:.2s}
+    .product-card:hover .quick-add{opacity:1;transform:translateY(0)}
+    .product-meta{display:flex;justify-content:space-between;gap:10px;margin-top:13px;font-size:12px}
+    .product-name{font-weight:500}
+    .product-price{white-space:nowrap;color:#686960}
+    .product-caption{font-size:10px;color:var(--muted);margin-top:4px}
+    .story{background:#dcd9d0;display:grid;grid-template-columns:1fr 1fr;min-height:510px}
+    .story-image{min-height:510px;background:#c9c6bc}
+    .story-image img{width:100%;height:100%;object-fit:cover}
+    .story-copy{padding:80px 12%;display:flex;flex-direction:column;justify-content:center}
+    .story-copy h2{font:500 clamp(38px,4.7vw,62px)/1.03 var(--display);letter-spacing:-.065em;margin:18px 0 22px}
+    .story-copy p{font-size:13px;color:#65665f;max-width:390px;line-height:1.9}
+    .story-copy .button-outline{align-self:flex-start;margin-top:28px}
+    .newsletter{text-align:center;padding:105px 20px}
+    .newsletter h2{font:500 clamp(36px,5vw,58px)/1.1 var(--display);letter-spacing:-.06em;margin:13px 0}
+    .newsletter p{font-size:12px;color:var(--muted)}
+    .newsletter-form{display:flex;max-width:420px;margin:28px auto 0;border-bottom:1px solid #85857c}
+    .newsletter-form input{flex:1;min-width:0;border:0;background:transparent;padding:13px 4px;outline:0;font:12px var(--sans)}
+    .newsletter-form button{border:0;background:none;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    footer{background:var(--dark);color:#f2f0e9;padding:55px 5.5% 22px}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:55px}
+    .footer-brand{font:700 24px var(--display);letter-spacing:.16em}
+    .footer-note{font-size:12px;color:#b7b8ae;max-width:260px;margin-top:14px;line-height:1.8}
+    .footer-col strong{font-size:10px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:17px}
+    .footer-col a{display:block;font-size:12px;color:#c2c2b9;margin:9px 0}
+    .footer-bottom{border-top:1px solid #4a4c45;padding-top:19px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#aeb0a6;font-size:10px;letter-spacing:.08em}
+    .overlay{position:fixed;inset:0;background:rgba(20,20,18,.48);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+    .overlay.show{opacity:1;pointer-events:auto}
+    .cart-drawer{position:fixed;right:0;top:0;height:100%;width:min(440px,100%);background:var(--white);z-index:41;transform:translateX(100%);transition:.3s;padding:25px;display:flex;flex-direction:column}
+    .cart-drawer.show{transform:translateX(0)}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
+    .drawer-head h2{font:500 27px var(--display)}
+    .close{border:0;background:none;font-size:25px}
+    .cart-items{overflow:auto;flex:1;padding:15px 0}
+    .cart-item{display:grid;grid-template-columns:78px 1fr auto;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .cart-item img{width:78px;height:95px;object-fit:cover;background:#ddd}
+    .cart-item strong{font-size:12px;font-weight:500}
+    .cart-item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+    .qty{display:flex;align-items:center;gap:10px;margin-top:10px}
+    .qty button{border:1px solid var(--line);background:none;width:24px;height:24px}
+    .remove{border:0;background:none;color:var(--muted);font-size:10px;text-decoration:underline}
+    .cart-total{border-top:1px solid var(--line);padding-top:18px}
+    .total-line{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+    .cart-total p{font-size:10px;color:var(--muted);margin:9px 0 15px}
+    .cart-total .button-dark{width:100%;margin:0}
+    .empty{text-align:center;color:var(--muted);font-size:13px;padding:50px 10px}
+    .modal{position:fixed;inset:0;z-index:45;display:none;place-items:center;padding:18px;background:rgba(20,20,18,.55)}
+    .modal.show{display:grid}
+    .modal-card{background:var(--white);width:min(760px,100%);max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+    .modal-card>img{width:100%;height:100%;min-height:440px;object-fit:cover;background:#ddd}
+    .modal-info{padding:45px 30px;display:flex;flex-direction:column;justify-content:center}
+    .modal-info h2{font:500 34px var(--display);letter-spacing:-.04em;margin:12px 0}
+    .modal-info p{font-size:12px;color:var(--muted);line-height:1.8}
+    .modal-price{font-size:14px;margin:8px 0 20px}
+    .size-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin:15px 0 9px}
+    .sizes{display:flex;gap:8px;flex-wrap:wrap}
+    .size-btn{width:39px;height:37px;border:1px solid var(--line);background:transparent;font-size:11px}
+    .size-btn.selected{background:var(--dark);color:white;border-color:var(--dark)}
+    .modal-info .button-dark{width:100%}
+    .modal-close{position:absolute;right:12px;top:10px;border:0;background:var(--white);font-size:24px;width:35px;height:35px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--dark);color:white;padding:12px 18px;font-size:11px;z-index:60;opacity:0;pointer-events:none;transition:.25s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){
+      .hero{min-height:0;grid-template-columns:1fr;padding-top:22px;gap:30px}
+      .hero-copy{padding:50px 3% 5px}
+      .hero-visual{height:520px}
+      .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 13px}
+      .quick-add{opacity:1;transform:none}
+      .story{grid-template-columns:1fr}
+      .story-image{min-height:430px;height:430px}
+      .story-copy{padding:65px 8%}
+    }
+    @media(max-width:600px){
+      .announcement{font-size:9px}
+      .site-header{height:65px;padding:0 5%}
+      .brand{font-size:18px}
+      .menu-toggle{display:block}
+      .nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--paper);padding:22px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}
+      .nav.open{display:flex}
+      .header-right{gap:13px}
+      .header-action{font-size:10px}
+      .hero{padding:10px 5% 35px}
+      .hero-copy{padding:42px 1% 0}
+      .hero h1{font-size:clamp(57px,16vw,82px)}
+      .hero-visual{height:430px}
+      .ticker{justify-content:center;text-align:center;font-size:9px;padding:14px 5%}
+      .section{padding:75px 5%}
+      .section-head{display:block}
+      .section-sub{margin-top:12px}
+      .product-meta{font-size:11px}
+      .product-caption{font-size:9px}
+      .story-image{height:350px;min-height:350px}
+      .story-copy{padding:55px 7%}
+      .newsletter{padding:75px 6%}
+      .footer-top{grid-template-columns:1fr 1fr;gap:30px}
+      .footer-top>div:first-child{grid-column:1/-1}
+      .modal-card{grid-template-columns:1fr;max-height:92vh}
+      .modal-card>img{height:270px;min-height:270px}
+      .modal-info{padding:25px}
+    }
+  </style>
 </head>
 <body>
-
-<header>
-  <a href="#" class="logo">The Subtle Co.</a>
-  <nav>
-    <a href="#collection">Shop</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<div class="hero">
-  <small>New Collection</small>
-  <h1>Quietly<br>well made.</h1>
-  <p>Clothing designed to be felt more than noticed. Simple shapes, soft fabrics, everyday ease.</p>
-  <a href="#collection" class="btn">Explore</a>
-</div>
-
-<section id="collection">
-  <div class="eyebrow">The Collection</div>
-  <h2>Latest pieces</h2>
-  <div class="grid">
-
-    <!-- To add a photo: upload it to an "images" folder in your repo,
-         then change the file name below (e.g. images/shirt1.jpg) -->
-    <div class="card">
-      <div class="frame"><div class="photo" style="background-image:url('images/product1.jpg')"></div></div>
-      <h3>Essential Tee</h3>
-      <span>₹999</span>
+  <div class="announcement">A quieter take on everyday dressing&nbsp; · &nbsp;Discover the latest collection</div>
+  <header class="site-header">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <a class="brand" href="#">SUBTLE<span>.</span></a>
+    <nav class="nav" id="mainNav">
+      <a href="#shop">Shop</a><a href="#story">Our approach</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <button class="header-action" id="cartOpen">Bag <span class="cart-count" id="cartCount">0</span></button>
     </div>
+  </header>
 
-    <div class="card">
-      <div class="frame"><div class="photo" style="background-image:url('images/product2.jpg')"></div></div>
-      <h3>Linen Shirt</h3>
-      <span>₹1,799</span>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">The new everyday / 001</div>
+        <h1>Wear less.<br><em>Mean more.</em></h1>
+        <p>Thoughtful essentials, relaxed silhouettes and pieces that make getting dressed feel effortless.</p>
+        <a class="button-dark" href="#shop">Explore the collection&nbsp; ↗</a>
+      </div>
+      <div class="hero-visual">
+        <!-- Add your campaign image at images/hero.jpg -->
+        <img src="images/hero.jpg" alt="Subtle latest collection campaign" onerror="this.style.display='none'">
+        <div class="hero-note">SUBTLE — EVERYDAY, CONSIDERED.</div>
+      </div>
+    </section>
+
+    <div class="ticker"><span>Relaxed by design</span><span>Made for everyday</span><span>Less, but considered</span><span>Find your uniform</span></div>
+
+    <section class="section" id="shop">
+      <div class="section-head">
+        <div><div class="eyebrow">A considered wardrobe</div><h2 class="section-title">The essentials edit.</h2></div>
+        <p class="section-sub">Easy layers. Clean lines. Pieces you will keep reaching for.</p>
+      </div>
+      <div class="filters" aria-label="Product filters">
+        <button class="filter active" data-filter="all">All pieces</button>
+        <button class="filter" data-filter="tops">Tops</button>
+        <button class="filter" data-filter="bottoms">Bottoms</button>
+        <button class="filter" data-filter="layers">Layers</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image">
+        <!-- Add your brand/lifestyle image at images/story.jpg -->
+        <img src="images/story.jpg" alt="Subtle clothing and everyday styling" onerror="this.style.display='none'">
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow">Our point of view</div>
+        <h2>Good style.<br><em>Less noise.</em></h2>
+        <p>Subtle is built around the pieces that feel right, without trying too hard. Clean shapes, comfortable fits and a thoughtful approach to everyday dressing.</p>
+        <a class="button-outline" href="#shop">Find your everyday</a>
+      </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+      <div class="eyebrow">Stay in the loop</div>
+      <h2>Something good is coming.</h2>
+      <p>For collection updates and everything new from Subtle.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Your email address" aria-label="Your email address" required>
+        <button type="submit">Join ↗</button>
+      </form>
+      <p style="margin-top:16px;font-size:10px">Or reach us on Instagram for orders and questions.</p>
+      <a class="button-outline" style="margin-top:18px" href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand">SUBTLE.</div><p class="footer-note">Everyday clothing, considered. A little less noise, a little more intention.</p></div>
+      <div class="footer-col"><strong>Explore</strong><a href="#shop">Shop all</a><a href="#story">Our approach</a><a href="#contact">Contact</a></div>
+      <div class="footer-col"><strong>Say hello</strong><a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:hello@example.com">Email</a></div>
     </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> THE SUBTLE CO. ALL RIGHTS RESERVED.</span><span>MADE FOR THE EVERYDAY.</span></div>
+  </footer>
 
-    <div class="card">
-      <div class="frame"><div class="photo" style="background-image:url('images/product3.jpg')"></div></div>
-      <h3>Relaxed Trousers</h3>
-      <span>₹1,999</span>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="drawer-head"><h2>Your bag <span id="drawerCount">(0)</span></h2><button class="close" id="cartClose" aria-label="Close bag">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty">Your bag is waiting for something good.</div></div>
+    <div class="cart-total"><div class="total-line"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div><p>Delivery charges, if any, can be confirmed when placing your order.</p><button class="button-dark" id="checkoutBtn">Place order on WhatsApp ↗</button></div>
+  </aside>
+
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-info">
+        <div class="eyebrow">The Subtle edit</div><h2 id="modalName"></h2><div class="modal-price" id="modalPrice"></div>
+        <p id="modalDescription"></p>
+        <div class="size-label">Select size</div><div class="sizes" id="modalSizes"></div>
+        <button class="button-dark" id="modalAdd">Add to bag</button>
+      </div>
     </div>
-
-    <div class="card">
-      <div class="frame"><div class="photo" style="background-image:url('images/product4.jpg')"></div></div>
-      <h3>Everyday Hoodie</h3>
-      <span>₹2,299</span>
-    </div>
-
   </div>
-</section>
+  <div class="toast" id="toast" role="status"></div>
 
-<div class="about" id="about">
-  <section>
-    <div class="eyebrow">Our Story</div>
-    <h2>Less noise. Better clothes.</h2>
-    <p>The Subtle Co. is a clothing brand built on the idea that good style doesn't need to shout. We focus on clean cuts, comfortable fabrics and pieces you'll reach for again and again.</p>
-    <p>Every design is made to mix easily with what you already own, so getting dressed feels simple.</p>
-  </section>
-</div>
+  <script>
+    // EDIT THESE DETAILS: replace sample products, prices and image paths with your real products.
+    const products = [
+      {id:1,name:"Essential Tee",price:999,category:"tops",tag:"Everyday",image:"images/product1.jpg",description:"A clean everyday essential with an easy, relaxed feel.",sizes:["S","M","L","XL"]},
+      {id:2,name:"Linen Shirt",price:1799,category:"tops",tag:"Light layer",image:"images/product2.jpg",description:"An easy shirt made for simple, comfortable styling.",sizes:["S","M","L","XL"]},
+      {id:3,name:"Relaxed Trousers",price:1999,category:"bottoms",tag:"Relaxed fit",image:"images/product3.jpg",description:"A relaxed silhouette that works across your everyday wardrobe.",sizes:["S","M","L","XL"]},
+      {id:4,name:"Everyday Hoodie",price:2299,category:"layers",tag:"Layer up",image:"images/product4.jpg",description:"A comfortable layer for slower days and cooler evenings.",sizes:["S","M","L","XL"]}
+    ];
+    // Replace this with your real WhatsApp number: country code + number, digits only.
+    const WHATSAPP_NUMBER = "910000000000";
+    const money = n => "₹" + Number(n).toLocaleString("en-IN");
+    const grid = document.getElementById("productGrid");
+    const cart = [];
+    let selectedProduct = null, selectedSize = "";
 
-<section class="contact" id="contact">
-  <div class="eyebrow">Get in touch</div>
-  <h2>Order or ask us anything</h2>
-  <p>DM us to place an order or ask about sizes.</p>
-  <div class="links">
-    <!-- Replace the links below with your real details -->
-    <a class="btn" href="https://instagram.com/yourhandle" target="_blank">Instagram</a>
-    <a class="btn" href="https://wa.me/910000000000" target="_blank">WhatsApp</a>
-    <a class="btn" href="mailto:hello@example.com">Email</a>
-  </div>
-</section>
-
-<footer>© 2026 The Subtle Co. All rights reserved.</footer>
-
+    function renderProducts(filter="all"){
+      grid.innerHTML = "";
+      products.filter(p=>filter==="all"||p.category===filter).forEach(p=>{
+        const card=document.createElement("article");
+        card.className="product-card";
+        card.innerHTML=`<div class="product-image" data-open="${p.id}"><img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"><span class="product-tag">${p.tag}</span><button class="quick-add" data-quick="${p.id}">Quick add +</button></div><div class="product-meta"><span class="product-name">${p.name}</span><span class="product-price">${money(p.price)}</span></div><div class="product-caption">Available in S · M · L · XL</div>`;
+        grid.appendChild(card);
+      });
+    }
+    renderProducts();
+    document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
+      document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");renderProducts(btn.dataset.filter);
+    }));
+    const modal=document.getElementById("productModal");
+    function openProduct(id){
+      selectedProduct=products.find(p=>p.id===Number(id));if(!selectedProduct)return;
+      selectedSize="";
+      document.getElementById("modalImage").src=selectedProduct.image;
+      document.getElementById("modalImage").alt=selectedProduct.name;
+      document.getElementById("modalName").textContent=selectedProduct.name;
+      document.getElementById("modalPrice").textContent=money(selectedProduct.price);
+      document.getElementById("modalDescription").textContent=selectedProduct.description;
+      const sizes=document.getElementById("modalSizes");sizes.innerHTML="";
+      selectedProduct.sizes.forEach(size=>{
+        const b=document.createElement("button");b.className="size-btn";b.textContent=size;
+        b.addEventListener("click",()=>{selectedSize=size;sizes.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")});
+        sizes.appendChild(b);
+      });
+      modal.classList.add("show");document.body.classList.add("lock");
+    }
+    function closeModal(){modal.classList.remove("show");document.body.classList.remove("lock")}
+    grid.addEventListener("click",e=>{
+      const quick=e.target.closest("[data-quick]");
+      const open=e.target.closest("[data-open]");
+      if(quick){e.stopPropagation();openProduct(quick.dataset.quick)}
+      else if(open)openProduct(open.dataset.open);
+    });
+    document.getElementById("modalClose").addEventListener("click",closeModal);
+    modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+    document.getElementById("modalAdd").addEventListener("click",()=>{
+      if(!selectedSize){showToast("Please select a size first.");return}
+      addToCart(selectedProduct,selectedSize);closeModal();
+    });
+    function addToCart(product,size){
+      const found=cart.find(x=>x.id===product.id&&x.size===size);
+      if(found)found.qty++;else cart.push({id:product.id,name:product.name,price:product.price,image:product.image,size,qty:1});
+      renderCart();showToast("Added to your bag.");
+    }
+    function renderCart(){
+      const items=document.getElementById("cartItems");
+      const count=cart.reduce((s,x)=>s+x.qty,0);
+      document.getElementById("cartCount").textContent=count;
+      document.getElementById("drawerCount").textContent=`(${count})`;
+      document.getElementById("cartSubtotal").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+      if(!cart.length){items.innerHTML='<div class="empty">Your bag is waiting for something good.</div>';return}
+      items.innerHTML="";
+      cart.forEach((item,index)=>{
+        const row=document.createElement("div");row.className="cart-item";
+        row.innerHTML=`<img src="${item.image}" alt=""><div><strong>${item.name}</strong><small>Size: ${item.size} · ${money(item.price)}</small><div class="qty"><button data-minus="${index}">−</button><span>${item.qty}</span><button data-plus="${index}">+</button></div></div><button class="remove" data-remove="${index}">Remove</button>`;
+        items.appendChild(row);
+      });
+    }
+    document.getElementById("cartItems").addEventListener("click",e=>{
+      const minus=e.target.dataset.minus,plus=e.target.dataset.plus,remove=e.target.dataset.remove;
+      if(minus!==undefined){cart[minus].qty--;if(cart[minus].qty<=0)cart.splice(minus,1)}
+      if(plus!==undefined)cart[plus].qty++;
+      if(remove!==undefined)cart.splice(remove,1);
+      renderCart();
+    });
+    const overlay=document.getElementById("overlay"),drawer=document.getElementById("cartDrawer");
+    function openCart(){overlay.classList.add("show");drawer.classList.add("show");document.body.classList.add("lock")}
+    function closeCart(){overlay.classList.remove("show");drawer.classList.remove("show");document.body.classList.remove("lock")}
+    document.getElementById("cartOpen").addEventListener("click",openCart);
+    document.getElementById("cartClose").addEventListener("click",closeCart);
+    overlay.addEventListener("click",closeCart);
+    document.getElementById("checkoutBtn").addEventListener("click",()=>{
+      if(!cart.length){showToast("Your bag is empty.");return}
+      if(WHATSAPP_NUMBER==="910000000000"){showToast("Add your real WhatsApp number in the code first.");return}
+      const lines=cart.map(x=>`${x.name} | Size ${x.size} | Qty ${x.qty} | ${money(x.price*x.qty)}`);
+      const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+      const message=`Hello Subtle! I'd like to place an order:\n${lines.join("\n")}\nSubtotal: ${money(total)}\nPlease share the next steps.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+    });
+    function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2300)}
+    document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
+    document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
+    document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();showToast("Thanks! Newsletter sign-up needs an email service to be connected.");e.target.reset()});
+    document.getElementById("year").textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
