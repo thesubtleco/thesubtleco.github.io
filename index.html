@@ -9,14 +9,28 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7f8fa;color:#17283e;
-  --bg:#f7f8fa;--surface:#ffffff;--ink:#17283e;--accent:#263f60;--dark:#15263d;
-  --soft:#dce6f2;--hero:#e4eaf2;--line:#cdd6e2;--muted:#526174;
+  margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f6fb;color:#142b49;
+  --bg:#f3f6fb;--surface:#ffffff;--ink:#142b49;--accent:#315b88;--dark:#173456;
+  --soft:#dce8f5;--hero:#dbe7f4;--line:#c7d5e5;--muted:#52677f;
 }
 body.women{
   --bg:#fff8f4;--surface:#ffffff;--ink:#402b35;--accent:#783c50;--dark:#51283a;
   --soft:#f2dce2;--hero:#f4e4db;--line:#e4cdd3;--muted:#765b66;
 }
+/* Men's collection: layered navy, powder blue and clean white. */
+body:not(.women) .hero{
+  background:linear-gradient(128deg,#edf4fc 0%,#d8e5f4 48%,#b8cce3 100%);
+  border:1px solid #c5d5e8;
+  box-shadow:0 16px 38px #18385a12;
+}
+body:not(.women) .hero-copy .eyebrow{color:#315b88}
+body:not(.women) .hero .cta{background:linear-gradient(135deg,#1c3d63,#315b88);box-shadow:0 8px 20px #17345624}
+body:not(.women) .product{border-color:#d4e0ed;box-shadow:0 10px 26px #17345612}
+body:not(.women) .photo{background:linear-gradient(145deg,#edf3fa,#dce7f3)}
+body:not(.women) .tag{background:#24496f}
+body:not(.women) .price{color:#244f7b}
+body:not(.women) .panel{border-color:#d4e0ed;box-shadow:0 8px 24px #17345609}
+
 body{background:var(--bg);color:var(--ink)}
 [hidden]{display:none!important}
 a{color:inherit;text-decoration:none}
@@ -60,29 +74,33 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:
 }
 .model-image{
   position:absolute;inset:0;background-image:url("images/men-hero.png");background-repeat:no-repeat;
-  background-size:cover;background-position:center 30%;animation:modelFloat 9s ease-in-out infinite;
+  background-size:cover;background-position:center 30%;animation:modelFloat 7s ease-in-out infinite;
   transform-origin:center center;transform-style:preserve-3d;will-change:transform;
   filter:drop-shadow(18px 18px 18px #17283e24);
 }
 body.women .model-image{background-image:url("images/women-hero.png")}
 @keyframes modelFloat{
-  0%,100%{transform:translate3d(0,0,0) rotateY(-2deg) rotateX(.3deg) scale(1.01)}
-  25%{transform:translate3d(-2px,-3px,7px) rotateY(1deg) rotateX(0deg) scale(1.015)}
-  50%{transform:translate3d(0,-6px,12px) rotateY(2deg) rotateX(-.3deg) scale(1.02)}
-  75%{transform:translate3d(2px,-3px,6px) rotateY(-1deg) rotateX(0deg) scale(1.015)}
+  0%,100%{transform:translate3d(0,0,0) rotateY(-7deg) rotateX(1deg) scale(1.015)}
+  25%{transform:translate3d(-4px,-7px,18px) rotateY(2deg) rotateX(0deg) scale(1.035)}
+  50%{transform:translate3d(0,-13px,30px) rotateY(7deg) rotateX(-1deg) scale(1.05)}
+  75%{transform:translate3d(4px,-6px,16px) rotateY(-2deg) rotateX(0deg) scale(1.03)}
 }
 .entry{
   min-height:75vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;
   border-radius:24px;margin:20px auto;background:linear-gradient(120deg,#f8f1ed,#e8d5d0);
 }
 .entry-copy{padding:clamp(25px,5vw,65px);position:relative;z-index:2}
-.entry-art{position:relative;min-height:520px;height:100%;overflow:hidden;perspective:1200px;transform-style:preserve-3d}
+.entry-art{position:relative;min-height:520px;height:100%;overflow:hidden;perspective:1200px;transform-style:preserve-3d;display:flex;align-items:stretch;gap:0}
 .entry-model{
-  position:absolute;inset:0;background-image:url("images/women-hero.png");background-repeat:no-repeat;
-  background-size:cover;background-position:center 30%;animation:modelFloat 9s ease-in-out infinite;
-  transform-origin:center center;transform-style:preserve-3d;will-change:transform;
-  filter:drop-shadow(18px 18px 18px #17283e24);
+  position:absolute;top:0;bottom:0;width:50%;border:0;padding:0;margin:0;background-color:transparent;
+  background-repeat:no-repeat;background-size:contain;background-position:center bottom;
+  animation:modelFloat 8s ease-in-out infinite;transform-origin:center center;
+  transform-style:preserve-3d;will-change:transform;filter:drop-shadow(18px 18px 18px #17283e24);
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
+.men-entry-model{left:0;background-image:url("images/men-hero.png");animation-delay:-1.2s}
+.women-entry-model{right:0;background-image:url("images/women-hero.png");animation-delay:-4s}
+.entry-model:focus-visible{outline:3px solid #668ac0;outline-offset:-5px;border-radius:18px}
 .choose{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .men-btn{background:#203c60}.women-btn{background:#783c50}
 .entry-note{
@@ -140,6 +158,7 @@ footer p{margin-top:10px}
   .model-image,.entry-model{background-size:cover;background-position:center 28%}
   .entry{min-height:0}
   .entry-art{min-height:370px}
+  .entry-model{background-size:contain;background-position:center bottom}
   .entry-note{margin-top:22px}
   .products{grid-template-columns:1fr}
   .nav{min-height:60px}.pill{padding:9px 11px}.logo{font-size:19px}
@@ -166,7 +185,7 @@ footer p{margin-top:10px}
     <div class="entry-copy">
       <div class="eyebrow">The Subtle Co.</div>
       <h1>Refined.<br>Effortless.<br>Subtle.</h1>
-      <p>Choose Your Collection</p>
+      <p>Choose your collection.</p>
       <div class="choose">
         <button class="cta men-btn" onclick="setSection('men')">Men →</button>
         <button class="cta women-btn" onclick="setSection('women')">Women →</button>
@@ -175,7 +194,10 @@ footer p{margin-top:10px}
         <span>Everyday essentials</span><span>Clean styles</span><span>Timeless looks</span>
       </div>
     </div>
-    <div class="entry-art" aria-hidden="true"><div class="entry-model"></div></div>
+    <div class="entry-art" aria-label="Choose a collection">
+      <button type="button" class="entry-model men-entry-model" onclick="setSection('men')" aria-label="Explore men's collection"></button>
+      <button type="button" class="entry-model women-entry-model" onclick="setSection('women')" aria-label="Explore women's collection"></button>
+    </div>
   </section>
 
   <div id="store" hidden>
