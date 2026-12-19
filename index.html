@@ -52,26 +52,36 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:
 }
 .hero p,.entry p{font-size:17px;line-height:1.6;color:var(--muted)}
 .cta{margin-top:24px}
-.hero-art{position:relative;height:100%;min-height:510px;overflow:hidden;perspective:1000px}
+.hero-art{position:relative;height:100%;min-height:510px;overflow:hidden;perspective:1200px;transform-style:preserve-3d}
+.hero-art:before,.entry-art:before{
+  content:"";position:absolute;inset:9% 8% 5%;border-radius:48% 48% 24% 24%;
+  background:radial-gradient(ellipse at 50% 48%,#ffffff70,transparent 68%);
+  filter:blur(12px);transform:translateZ(-35px);pointer-events:none;
+}
 .model-image{
   position:absolute;inset:0;background-image:url("images/men-hero.png");background-repeat:no-repeat;
-  background-size:cover;background-position:center 30%;animation:modelFloat 6s ease-in-out infinite;
-  transform-origin:center bottom;
+  background-size:cover;background-position:center 30%;animation:modelFloat 7s ease-in-out infinite;
+  transform-origin:center center;transform-style:preserve-3d;will-change:transform;
+  filter:drop-shadow(18px 18px 18px #17283e24);
 }
 body.women .model-image{background-image:url("images/women-hero.png")}
 @keyframes modelFloat{
-  0%,100%{transform:translateY(0) rotateY(-1deg) scale(1.02)}
-  50%{transform:translateY(-7px) rotateY(2deg) scale(1.04)}
+  0%,100%{transform:translate3d(0,0,0) rotateY(-5deg) rotateX(1deg) scale(1.025)}
+  25%{transform:translate3d(-5px,-5px,24px) rotateY(2deg) rotateX(0deg) scale(1.045)}
+  50%{transform:translate3d(0,-12px,38px) rotateY(5deg) rotateX(-1deg) scale(1.06)}
+  75%{transform:translate3d(5px,-5px,20px) rotateY(-2deg) rotateX(0deg) scale(1.04)}
 }
 .entry{
   min-height:75vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;
   border-radius:24px;margin:20px auto;background:linear-gradient(120deg,#f8f1ed,#e8d5d0);
 }
 .entry-copy{padding:clamp(25px,5vw,65px);position:relative;z-index:2}
-.entry-art{position:relative;min-height:520px;height:100%;overflow:hidden}
+.entry-art{position:relative;min-height:520px;height:100%;overflow:hidden;perspective:1200px;transform-style:preserve-3d}
 .entry-model{
   position:absolute;inset:0;background-image:url("images/women-hero.png");background-repeat:no-repeat;
-  background-size:cover;background-position:center 30%;animation:modelFloat 6s ease-in-out infinite;
+  background-size:cover;background-position:center 30%;animation:modelFloat 7s ease-in-out infinite;
+  transform-origin:center center;transform-style:preserve-3d;will-change:transform;
+  filter:drop-shadow(18px 18px 18px #17283e24);
 }
 .choose{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .men-btn{background:#203c60}.women-btn{background:#783c50}
@@ -326,15 +336,4 @@ function renderDrawer(){
     wishlist.forEach(id=>{
       const p=products.find(x=>x.id===id);if(!p)return;
       const row=document.createElement("div");row.className="line";
-      row.innerHTML=`<strong>${p.name}</strong><p class="muted">₹${p.price}</p><div class="qty"><button class="pill" onclick="viewProduct('${p.id}')">View item</button><button class="pill" onclick="toggleWish('${p.id}')">Remove ♥</button></div>`;
-      body.appendChild(row);
-    });return;
-  }
-  if(!cart.length){body.textContent="Your shopping bag is empty.";return}
-  cart.forEach(x=>{
-    const row=document.createElement("div");row.className="line";
-    row.innerHTML=`<strong>${x.name}</strong><p class="muted">${x.colour} · Size ${x.size}</p><p>₹${x.price} × ${x.qty} = <strong>₹${x.price*x.qty}</strong></p>
-    <div class="qty"><button class="pill" onclick="changeQty('${x.key}',-1)">−</button><span>${x.qty}</span><button class="pill" onclick="changeQty('${x.key}',1)">+</button><button class="pill" onclick="removeCartItem('${x.key}')">Remove</button></div>`;
-    body.appendChild(row);
-  });
-  const total=document.createElement("div");total.className="line";total.innerHTML=`<h3>Total: ₹${cartTot
+      row.innerHTML=`<strong>${p.name}</strong><p class="muted">₹${p.price}</p><div class="qty"><button class="pill" onclick="viewProduct('${p.id}')">View item</button><button class="pill" onclick="toggleWish('${p.id}')">Remove ♥
