@@ -3,264 +3,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#193b89">
-<title>The Subtle Co. | Refined. Effortless. Subtle.</title>
+<meta name="theme-color" content="#183d91">
+<title>The Subtle Co. — Modern Clothing</title>
 
 <style>
 *{box-sizing:border-box}
-:root{
-  --blue:#193b89;
-  --navy:#10234b;
-  --cream:#f7f4ed;
-  --gold:#b9955c;
-  --muted:#687185;
-  --line:#dededc;
-}
 html{scroll-behavior:smooth}
 body{
+  --accent:#183d91;
+  --ink:#172744;
+  --paper:#f8f5ef;
+  --soft:#e8edf9;
+  --line:#d9deea;
+  --muted:#626b7b;
+  --hero1:#10265b;
+  --hero2:#3159ad;
+  --photo:#ecebe7;
   margin:0;
-  background:var(--cream);
-  color:var(--navy);
+  background:var(--paper);
+  color:var(--ink);
   font-family:Arial,Helvetica,sans-serif;
 }
-button,select{font:inherit}
-button,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
-a{color:inherit;text-decoration:none}
-button{border:0}
+body.women{
+  --accent:#984567;
+  --ink:#542d40;
+  --paper:#fff7f5;
+  --soft:#f4dfe7;
+  --line:#e9cfd9;
+  --muted:#765b69;
+  --hero1:#63334e;
+  --hero2:#c77f9c;
+  --photo:#f2e5e9;
+}
 [hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+button,a,select{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{
+  outline:3px solid #c39a58;outline-offset:3px
+}
+h1,h2,h3,p{margin:0}
+h1,h2,.wordmark,.product-name{
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:normal;
+}
+.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
 .announcement{
-  background:var(--navy);
-  color:white;text-align:center;
-  padding:10px;font-size:11px;
-  letter-spacing:2px;
+  background:var(--hero1);color:white;
+  text-align:center;padding:10px 12px;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase
 }
 header{
   position:sticky;top:0;z-index:20;
-  background:rgba(247,244,237,.96);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--line);
+  background:var(--paper);border-bottom:1px solid var(--line)
 }
 .nav{
-  max-width:1200px;margin:auto;
-  padding:16px 20px;
-  display:flex;align-items:center;
-  justify-content:space-between;gap:10px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;min-height:70px
 }
-.logo{
-  font-family:Georgia,serif;
-  font-weight:bold;font-size:23px;
-  letter-spacing:-1.5px;color:var(--blue);
+.wordmark{
+  color:var(--accent);font-size:clamp(20px,4vw,32px);
+  font-weight:bold;letter-spacing:-1.5px;white-space:nowrap
 }
-.actions{display:flex;gap:8px}
+.actions{display:flex;gap:7px}
 .pill{
-  border:1px solid #cdd3e0;
-  border-radius:30px;background:white;
-  padding:10px 13px;color:var(--blue);
-  font-size:14px;
+  border:1px solid var(--line);background:white;color:var(--accent);
+  border-radius:30px;padding:10px 13px;font-size:14px
 }
 .hero{
   position:relative;overflow:hidden;
-  margin:18px auto;
-  max-width:1160px;
-  min-height:350px;
-  border-radius:24px;
-  background:
-    radial-gradient(ellipse at 90% 10%,#6889cc,transparent 55%),
-    linear-gradient(125deg,#102654,#23499b);
-  color:white;
-  display:flex;align-items:center;
-  padding:38px;
+  display:grid;grid-template-columns:1.05fr .95fr;
+  margin-top:18px;border-radius:26px;
+  background:linear-gradient(125deg,var(--hero1),var(--hero2));
+  color:white;min-height:390px;
+  box-shadow:0 14px 35px #18274b20
 }
-.hero:after{
-  content:"";position:absolute;
-  width:420px;height:420px;
-  border:1px solid #ffffff30;
-  border-radius:50%;
-  right:-180px;bottom:-180px;
-  box-shadow:0 0 0 35px #ffffff09,
-    0 0 0 70px #ffffff08;
-  pointer-events:none;
+.hero-copy{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;padding:clamp(25px,5vw,65px)
 }
-.hero-content{position:relative;z-index:1}
 .eyebrow{
-  font-size:11px;letter-spacing:3px;
-  text-transform:uppercase;font-weight:bold;
+  font-size:11px;font-weight:bold;letter-spacing:2.5px;
+  text-transform:uppercase
 }
 .hero h1{
-  font-family:Georgia,serif;
-  font-size:clamp(42px,7vw,86px);
-  font-weight:normal;line-height:1.02;
-  margin:20px 0;
+  font-size:clamp(42px,6.5vw,84px);
+  line-height:1.02;letter-spacing:-2px;margin:18px 0
 }
-.hero p{color:#e1e8fa;line-height:1.6}
-.cta{
-  display:inline-block;
-  background:var(--cream);color:var(--blue);
-  border-radius:30px;padding:14px 24px;
-  font-weight:bold;margin-top:10px;
+.hero p{line-height:1.6;color:#ffffffdf;max-width:360px}
+.cta,.primary{
+  display:inline-flex;justify-content:center;align-items:center;
+  border:0;border-radius:30px;font-weight:bold;
+  padding:14px 21px
 }
-main{max-width:1200px;margin:auto;padding:12px 20px 35px}
+.cta{background:#fff8ed;color:var(--hero1);margin-top:23px}
+.hero-art{
+  position:relative;min-height:280px;
+  background:radial-gradient(ellipse at center,#ffffff35,transparent 70%)
+}
+.hero-art img{
+  width:100%;height:100%;position:absolute;inset:0;
+  object-fit:contain;padding:22px;
+  filter:drop-shadow(0 14px 15px #0003)
+}
+.hero-caption{
+  position:absolute;bottom:14px;right:16px;
+  background:#fff9ed;color:#26344c;border-radius:30px;
+  padding:8px 13px;font-size:11px;letter-spacing:1px
+}
+nav{
+  display:flex;align-items:center;gap:18px;
+  padding:18px 0;overflow:auto;white-space:nowrap;
+  font-size:13px;color:var(--muted)
+}
+nav a:hover{color:var(--accent)}
+main{padding-bottom:36px}
+section[id],main[id]{scroll-margin-top:85px}
 .tabs{
-  display:flex;gap:10px;margin:8px 0 28px;
+  display:flex;gap:8px;padding:6px;background:var(--soft);
+  border-radius:40px;max-width:420px;margin:10px 0 28px
 }
 .tab{
-  flex:1;padding:14px;border-radius:30px;
-  background:white;color:var(--blue);
-  border:1px solid var(--line);font-weight:bold;
+  flex:1;border:0;border-radius:30px;padding:12px;
+  background:transparent;color:var(--accent);font-weight:bold
 }
-.tab.active{background:var(--blue);color:white}
-.section-heading{
-  display:flex;align-items:center;
-  justify-content:space-between;gap:10px;
+.tab.active{background:var(--accent);color:white;box-shadow:0 3px 10px #0001}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:12px;margin-bottom:18px
 }
-h2{
-  font-family:Georgia,serif;
-  font-size:32px;font-weight:normal;
-  margin:0 0 8px;
-}
-.muted{color:var(--muted);font-size:14px;line-height:1.6}
+h2{font-size:clamp(29px,4vw,45px);letter-spacing:-1px}
+.muted{color:var(--muted);line-height:1.6;font-size:14px}
+.kicker{color:var(--accent);margin-bottom:8px}
 .products{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;margin-top:20px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px
 }
 .product{
-  background:white;border:1px solid var(--line);
-  border-radius:20px;overflow:hidden;
-  box-shadow:0 8px 24px #17294b0b;
-  transition:transform .2s;
+  overflow:hidden;background:#fff;border:1px solid var(--line);
+  border-radius:22px;box-shadow:0 6px 22px #19223d0c
 }
-.product:hover{transform:translateY(-3px)}
 .photo{
-  position:relative;aspect-ratio:4/5;
-  background:linear-gradient(145deg,#f1efeb,#dcdad5);
-  overflow:hidden;
+  position:relative;aspect-ratio:4/4.7;
+  background:radial-gradient(ellipse at 50% 35%,#fff 0%,var(--photo) 85%);
+  overflow:hidden
 }
 .photo img{
-  width:100%;height:100%;
-  object-fit:contain;display:block;
-  transition:transform .35s;
+  width:100%;height:100%;display:block;object-fit:contain;
+  padding:12px;transition:transform .3s
 }
-.product:hover img{transform:scale(1.035)}
+@media(hover:hover){.product:hover .photo img{transform:scale(1.035)}}
 .tag{
-  position:absolute;left:10px;top:10px;
-  background:#f8f4eb;color:var(--navy);
-  border-radius:20px;padding:6px 10px;
-  font-size:10px;font-weight:bold;letter-spacing:1px;
+  position:absolute;top:12px;left:12px;background:var(--hero1);
+  color:white;border-radius:25px;padding:7px 10px;
+  font-size:10px;font-weight:bold;letter-spacing:1px
 }
 .heart{
-  position:absolute;right:10px;top:10px;
-  background:white;color:var(--blue);
-  border-radius:50%;width:36px;height:36px;
-  font-size:23px;box-shadow:0 2px 8px #0001;
+  position:absolute;top:10px;right:10px;width:38px;height:38px;
+  background:white;border:1px solid var(--line);border-radius:50%;
+  color:var(--accent);font-size:24px;line-height:1
 }
-.heart.saved{color:#c22e58}
-.details{padding:16px}
-.details h3{
-  margin:0 0 7px;font-family:Georgia,serif;
-  font-size:22px;font-weight:normal;
-}
-.price{font-size:20px;font-weight:bold;color:var(--blue)}
-.swatches{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.heart.saved{color:#b32955}
+.details{padding:18px}
+.product-name{font-size:clamp(19px,3vw,28px);margin-bottom:6px}
+.price{font-size:21px;font-weight:bold;color:var(--accent)}
+.colour-label{margin-top:15px;font-size:13px;color:var(--muted)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .swatch{
-  width:24px;height:24px;border-radius:50%;
-  border:1px solid #aaa;
+  width:26px;height:26px;border-radius:50%;
+  border:1px solid #a5a5a5
 }
-.swatch.selected{outline:2px solid var(--blue);outline-offset:2px}
+.swatch.selected{outline:2px solid var(--accent);outline-offset:3px}
 select{
-  width:100%;padding:11px;border-radius:10px;
-  border:1px solid var(--line);background:white;
-  color:var(--navy);margin:8px 0;
+  width:100%;padding:12px;border:1px solid var(--line);
+  border-radius:12px;background:white;color:var(--ink);margin:8px 0
 }
 .primary{
-  background:var(--blue);color:white;
-  border-radius:12px;padding:13px;
-  width:100%;font-weight:bold;
+  width:100%;background:var(--accent);color:white;margin-top:6px
 }
 .panel{
-  background:white;border:1px solid var(--line);
-  border-radius:22px;padding:24px;margin-top:24px;
+  margin-top:26px;border:1px solid var(--line);border-radius:24px;
+  background:white;padding:clamp(20px,4vw,38px)
 }
-.about{
-  background:linear-gradient(130deg,#e4eafa,#f6f0e5);
-  border:1px solid #d9deeb;
+.story{
+  background:linear-gradient(125deg,var(--soft),var(--paper))
 }
+.story p{max-width:750px;margin-top:12px}
 .features{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;margin-top:20px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px
 }
 .feature{
-  background:white;border-radius:14px;
-  padding:16px;text-align:center;
-  border:1px solid var(--line);
+  padding:20px 12px;border-radius:16px;background:var(--soft);
+  text-align:center
 }
-.feature strong{display:block;margin:8px 0}
-.feature span{font-size:25px;color:var(--blue)}
-.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.feature span{display:block;font-size:25px;margin-bottom:8px}
+.feature strong{display:block;margin-bottom:5px}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
 .social{
-  padding:12px 17px;border-radius:30px;
-  color:white;font-weight:bold;font-size:14px;
+  display:inline-flex;align-items:center;gap:8px;
+  border-radius:30px;padding:12px 16px;color:white;font-weight:bold;font-size:14px
 }
-.ig{background:linear-gradient(120deg,#743cb0,#c72d76,#e16b37)}
-.wa{background:#187c50}
+.ig{background:linear-gradient(110deg,#7339a4,#bb326d,#c45d36)}
+.wa{background:#18774e}
 footer{
-  background:var(--navy);color:white;
-  padding:35px 20px;text-align:center;
+  background:var(--hero1);color:white;text-align:center;padding:34px 16px
 }
-footer .logo{color:white}
-footer p{color:#d5dcef;font-size:13px}
+footer .wordmark{color:white}
+footer p{margin-top:10px;font-size:13px;line-height:1.6;color:#ffffffd9}
 .overlay{
-  position:fixed;inset:0;background:#10234b88;
-  z-index:40;display:flex;justify-content:flex-end;
+  position:fixed;inset:0;z-index:40;background:#14213c80;
+  display:flex;justify-content:flex-end
 }
 .drawer{
-  width:min(420px,100%);height:100%;
-  overflow:auto;background:var(--cream);padding:20px;
+  width:min(420px,100%);height:100%;overflow:auto;
+  background:var(--paper);padding:20px
 }
-.drawer-head{
-  display:flex;align-items:center;
-  justify-content:space-between;margin-bottom:20px;
-}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .line{padding:15px 0;border-bottom:1px solid var(--line)}
 .qty{display:flex;gap:12px;align-items:center;margin-top:10px}
-.qty button{padding:7px 13px;border-radius:8px;background:white}
+.qty button{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 13px}
 #toast{
-  position:fixed;bottom:20px;left:50%;
-  transform:translateX(-50%);background:var(--navy);
-  color:white;padding:12px 20px;border-radius:25px;
-  z-index:60;white-space:nowrap;
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:white;border-radius:25px;
+  padding:12px 18px;z-index:60;text-align:center;max-width:90%
 }
-@media(min-width:850px){
-  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hero{min-height:440px;padding:60px}
-}
-@media(max-width:1199px){.hero{margin:16px 18px}}
-@media(max-width:550px){
-  .nav{padding:12px}
-  .logo{font-size:19px}
-  .pill{padding:8px;font-size:12px}
-  .hero{padding:25px;min-height:310px}
-  main{padding:8px 12px 25px}
-  .products{gap:10px}
-  .details{padding:10px}
-  .details h3{font-size:17px}
-  .price{font-size:17px}
-  .primary{font-size:13px}
+@media(max-width:650px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:26px 24px 8px}
+  .hero-art{min-height:250px}
+  .hero-art img{padding:8px 20px 25px}
+  .hero h1{font-size:48px}
+  .nav{min-height:60px}
+  .products{grid-template-columns:1fr;gap:16px}
+  .photo{aspect-ratio:4/4.2}
   .features{grid-template-columns:1fr}
-  .panel{padding:18px}
-  .tag{font-size:8px;padding:5px}
+  .pill{padding:9px 10px}
+  .section-head{align-items:start}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
 }
 </style>
 </head>
-<body>
 
-<div class="announcement">THE WINTER DROP · THE SUBTLE CO.</div>
+<body>
+<div class="announcement">✦ The winter edit · The Subtle Co.</div>
 
 <header>
-  <div class="nav">
-    <a class="logo" href="#">THE SUBTLE CO.</a>
+  <div class="wrap nav">
+    <a class="wordmark" href="#">THE SUBTLE CO.</a>
     <div class="actions">
-      <button class="pill" onclick="openDrawer('wish')">
+      <button class="pill" onclick="openDrawer('wish')" aria-label="Wishlist">
         ♡ <span id="wishCount">0</span>
       </button>
       <button class="pill" onclick="openDrawer('cart')">
@@ -270,127 +265,111 @@ footer p{color:#d5dcef;font-size:13px}
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">Winter collection</div>
-    <h1>Refined. Effortless.<br>Subtle.</h1>
-    <p>Minimal silhouettes. Everyday comfort. Timeless style.</p>
-    <a class="cta" href="#shop">Shop the collection →</a>
-  </div>
-</section>
-
-<main id="shop">
-  <div class="tabs">
-    <button id="menTab" class="tab active"
-      onclick="setSection('men')">Men</button>
-    <button id="womenTab" class="tab"
-      onclick="setSection('women')">Women</button>
-  </div>
-
-  <div class="section-heading">
-    <h2 id="sectionTitle">Men's Collection</h2>
-  </div>
-  <div class="muted" id="sectionSub">
-    Explore our latest winter essentials.
-  </div>
-
-  <div class="products" id="products"></div>
-
-  <div class="panel" id="womenSoon" hidden>
-    <div class="eyebrow">Coming soon</div>
-    <h2>Women's Collection</h2>
-    <p class="muted">
-      A new collection is on its way.
-      Follow our women's page for the latest drops.
-    </p>
-  </div>
-
-  <section class="panel about" id="about">
-    <div class="eyebrow">Our story</div>
-    <h2>About The Subtle Co.</h2>
-    <p class="muted">
-      The Subtle Co. is an emerging clothing brand
-      built around minimal design, everyday comfort
-      and effortless style.
-    </p>
-    <p class="muted">
-      We believe that great clothing doesn't need
-      to be loud. Our vision is to bring together
-      clean silhouettes, versatile colours and
-      contemporary fashion for men and women.
-    </p>
-    <strong>Refined. Effortless. Subtle.</strong>
-  </section>
-
-  <section class="panel">
-    <div class="eyebrow">Our philosophy</div>
-    <h2>Why Subtle?</h2>
-    <div class="features">
-      <div class="feature">
-        <span>◇</span>
-        <strong>Minimal Design</strong>
-        <div class="muted">Clean and timeless styling.</div>
-      </div>
-      <div class="feature">
-        <span>✧</span>
-        <strong>Everyday Comfort</strong>
-        <div class="muted">Made for easy styling.</div>
-      </div>
-      <div class="feature">
-        <span>◈</span>
-        <strong>Versatile Colours</strong>
-        <div class="muted">Easy to pair and layer.</div>
-      </div>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">The winter collection</div>
+      <h1>Refined.<br>Effortless.<br>Subtle.</h1>
+      <p>Modern layers, considered colours and everyday style.</p>
+      <a class="cta" href="#shop">Explore the collection →</a>
+    </div>
+    <div class="hero-art" id="heroArt">
+      <img src="images/IMG_20261212_002138.png" alt="Charcoal grey Ribbed Henley">
+      <span class="hero-caption">✦ Winter edit</span>
     </div>
   </section>
 
-  <section class="panel">
-    <h2>Size Guide</h2>
-    <p class="muted">
-      Available sizes depend on the product.
-      Message us before ordering for exact measurements.
-    </p>
-    <div class="swatches">
-      <strong>S</strong> · <strong>M</strong> ·
-      <strong>L</strong> · <strong>XL</strong> ·
-      <strong>XXL</strong>
-    </div>
-  </section>
+  <nav aria-label="Page navigation">
+    <a href="#shop">Shop</a>
+    <a href="#about">About us</a>
+    <a href="#guide">Size guide</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-  <section class="panel">
-    <div class="eyebrow">Stay connected</div>
-    <h2 id="contactTitle">Men's Community</h2>
-    <p class="muted">
-      Follow our latest drops or contact us for queries.
-    </p>
-    <div class="socials">
-      <a id="igLink" class="social ig" target="_blank"
-        rel="noopener">Instagram</a>
-      <a id="waLink" class="social wa" target="_blank"
-        rel="noopener">WhatsApp queries</a>
+  <main id="shop">
+    <div class="tabs">
+      <button id="menTab" class="tab active" onclick="setSection('men')">Men</button>
+      <button id="womenTab" class="tab" onclick="setSection('women')">Women</button>
     </div>
-  </section>
-</main>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow kicker">New arrivals</div>
+        <h2 id="sectionTitle">Men's Collection</h2>
+        <p class="muted">Explore the latest drop.</p>
+      </div>
+    </div>
+
+    <div id="products" class="products"></div>
+
+    <section class="panel story" id="womenSoon" hidden>
+      <div class="eyebrow kicker">Coming soon</div>
+      <h2>Women's Collection</h2>
+      <p class="muted">A new chapter of The Subtle Co. Follow our women's page for launch updates.</p>
+    </section>
+
+    <section class="panel story" id="about">
+      <div class="eyebrow kicker">Our story</div>
+      <h2>About The Subtle Co.</h2>
+      <p class="muted">The Subtle Co. is an emerging clothing brand inspired by clean silhouettes, versatile colours and effortless everyday dressing.</p>
+      <p class="muted">Our vision is to create a wardrobe of modern essentials for men and women. We believe a piece can make a statement without being loud.</p>
+      <p><strong>Refined. Effortless. Subtle.</strong></p>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow kicker">Our philosophy</div>
+      <h2>Why Subtle?</h2>
+      <div class="features">
+        <div class="feature">
+          <span>◇</span><strong>Minimal design</strong>
+          <p class="muted">Clean silhouettes.</p>
+        </div>
+        <div class="feature">
+          <span>✧</span><strong>Everyday style</strong>
+          <p class="muted">Easy to wear and layer.</p>
+        </div>
+        <div class="feature">
+          <span>◈</span><strong>Versatile colours</strong>
+          <p class="muted">A considered palette.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="guide">
+      <div class="eyebrow kicker">Shopping help</div>
+      <h2>Size guide</h2>
+      <p class="muted">Sizes vary by product. Select an available size on the product card, or message us for exact garment measurements before ordering.</p>
+    </section>
+
+    <section class="panel" id="contact">
+      <div class="eyebrow kicker">Stay connected</div>
+      <h2 id="contactTitle">Men's Community</h2>
+      <p class="muted">Follow our drops or contact us with a query.</p>
+      <div class="socials">
+        <a id="igLink" class="social ig" target="_blank" rel="noopener">◎ Instagram</a>
+        <a id="waLink" class="social wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </section>
+  </main>
+</div>
 
 <footer>
-  <div class="logo">THE SUBTLE CO.</div>
+  <div class="wordmark">THE SUBTLE CO.</div>
   <p>Refined. Effortless. Subtle.</p>
-  <p><a href="#shop">Shop</a> ·
-    <a href="#about">About Us</a></p>
-  <p>© The Subtle Co. All rights reserved.</p>
+  <p><a href="#shop">Shop</a> · <a href="#about">About</a> · <a href="#contact">Contact</a></p>
+  <p>© The Subtle Co.</p>
 </footer>
 
 <div class="overlay" id="overlay" hidden onclick="closeDrawer()">
-  <aside class="drawer" onclick="event.stopPropagation()">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" onclick="event.stopPropagation()">
     <div class="drawer-head">
-      <h2 id="drawerTitle">Shopping Bag</h2>
-      <button class="pill" onclick="closeDrawer()">✕</button>
+      <h2 id="drawerTitle">Shopping bag</h2>
+      <button class="pill" onclick="closeDrawer()" aria-label="Close">✕</button>
     </div>
     <div id="drawerBody"></div>
   </aside>
 </div>
-
-<div id="toast" hidden></div>
+<div id="toast" hidden role="status"></div>
 
 <script>
 const UPI_ID="shilapi@ptyes";
@@ -402,10 +381,7 @@ const contacts={
 
 const products=[
   {
-    id:"henley",
-    name:"Ribbed Henley",
-    section:"men",
-    price:299,
+    id:"henley",name:"Ribbed Henley",section:"men",price:299,
     sizes:["S","M","L","XL","XXL"],
     colours:[
       {name:"Charcoal Grey",hex:"#41444a",image:"images/IMG_20261212_002138.png",stock:3},
@@ -415,10 +391,7 @@ const products=[
     ]
   },
   {
-    id:"jacket",
-    name:"Quilted Hooded Jacket",
-    section:"men",
-    price:499,
+    id:"jacket",name:"Quilted Hooded Jacket",section:"men",price:499,
     sizes:["L"],
     colours:[
       {name:"Deep Teal",hex:"#174b50",image:"images/IMG_20261218_132749.png",stock:1}
@@ -426,20 +399,17 @@ const products=[
   }
 ];
 
-let section="men";
-let drawerMode="cart";
-let selected={};
-let timer;
-
+const $=id=>document.getElementById(id);
 function load(key){
   try{
     const data=JSON.parse(localStorage.getItem(key));
     return Array.isArray(data)?data:[];
   }catch(e){return []}
 }
-
 let cart=load("subtleCart");
 let wishlist=load("subtleWish");
+let section="men",drawerMode="cart",timer;
+let selected={},sizes={};
 
 function save(){
   try{
@@ -450,36 +420,33 @@ function save(){
 }
 
 function notify(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;
-  el.hidden=false;
+  $("toast").textContent=message;
+  $("toast").hidden=false;
   clearTimeout(timer);
-  timer=setTimeout(()=>el.hidden=true,2200);
+  timer=setTimeout(()=>$("toast").hidden=true,2200);
 }
 
 function setSection(value){
   section=value;
-  document.getElementById("menTab").classList.toggle("active",value==="men");
-  document.getElementById("womenTab").classList.toggle("active",value==="women");
-  document.getElementById("sectionTitle").textContent=
-    value==="men"?"Men's Collection":"Women's Collection";
-  document.getElementById("sectionSub").textContent=
-    value==="men"?"Explore our latest winter essentials.":"Our next collection is coming soon.";
-  document.getElementById("womenSoon").hidden=value!=="women";
+  document.body.classList.toggle("women",value==="women");
+  $("menTab").classList.toggle("active",value==="men");
+  $("womenTab").classList.toggle("active",value==="women");
+  $("sectionTitle").textContent=value==="men"?"Men's Collection":"Women's Collection";
+  $("womenSoon").hidden=value!=="women";
+  $("heroArt").hidden=value==="women";
+  document.querySelector(".hero").style.gridTemplateColumns=
+    value==="women"?"1fr":"";
+  $("contactTitle").textContent=value==="men"?"Men's Community":"Women's Community";
   const c=contacts[value];
-  document.getElementById("contactTitle").textContent=
-    value==="men"?"Men's Community":"Women's Community";
-  const ig=document.getElementById("igLink");
-  ig.textContent="Instagram · @"+c.instagram;
-  ig.href="https://www.instagram.com/"+c.instagram+"/";
-  document.getElementById("waLink").href=
-    "https://wa.me/"+c.whatsapp+"?text="+
-    encodeURIComponent("Hello The Subtle Co.! I have a query about the "+value+"'s collection.");
+  $("igLink").textContent="◎ @"+c.instagram;
+  $("igLink").href="https://www.instagram.com/"+c.instagram+"/";
+  $("waLink").href="https://wa.me/"+c.whatsapp+
+    "?text="+encodeURIComponent("Hello The Subtle Co.! I have a query about the "+value+"'s collection.");
   renderProducts();
 }
 
 function renderProducts(){
-  const root=document.getElementById("products");
+  const root=$("products");
   root.innerHTML="";
   products.filter(p=>p.section===section).forEach(p=>{
     const i=selected[p.id]||0;
@@ -489,31 +456,29 @@ function renderProducts(){
     card.className="product";
     card.innerHTML=`
       <div class="photo">
-        <img src="${c.image}" alt="${p.name} - ${c.name}">
+        <img src="${c.image}" alt="${p.name} in ${c.name}">
         <span class="tag">NEW DROP</span>
         <button class="heart ${saved?"saved":""}"
-          onclick="toggleWish('${p.id}')"
-          aria-label="Toggle wishlist">${saved?"♥":"♡"}</button>
+          aria-label="Toggle wishlist" aria-pressed="${saved}"
+          onclick="toggleWish('${p.id}')">${saved?"♥":"♡"}</button>
       </div>
       <div class="details">
-        <h3>${p.name}</h3>
+        <h3 class="product-name">${p.name}</h3>
         <div class="price">₹${p.price}</div>
-        <div class="muted">${c.name}</div>
+        <div class="colour-label">Colour: <strong>${c.name}</strong></div>
         <div class="swatches">
           ${p.colours.map((col,j)=>`
             <button class="swatch ${i===j?"selected":""}"
               style="background:${col.hex}"
+              aria-label="${col.name}" aria-pressed="${i===j}"
               title="${col.name}"
-              aria-label="${col.name}"
               onclick="chooseColour('${p.id}',${j})"></button>
           `).join("")}
         </div>
-        <select id="size-${p.id}" aria-label="Choose size">
-          ${p.sizes.map(s=>`<option value="${s}">Size ${s}</option>`).join("")}
+        <select aria-label="Choose size" onchange="sizes['${p.id}']=this.value">
+          ${p.sizes.map(s=>`<option value="${s}" ${(sizes[p.id]||p.sizes[0])===s?"selected":""}>Size ${s}</option>`).join("")}
         </select>
-        <button class="primary" onclick="addToCart('${p.id}')">
-          Add to bag
-        </button>
+        <button class="primary" onclick="addToCart('${p.id}')">Add to bag</button>
       </div>`;
     root.appendChild(card);
   });
@@ -530,7 +495,7 @@ function toggleWish(id){
     notify("Removed from wishlist");
   }else{
     wishlist.push(id);
-    notify("Saved to wishlist");
+    notify("♡ Saved to wishlist");
   }
   save();
   renderProducts();
@@ -538,9 +503,10 @@ function toggleWish(id){
 
 function addToCart(id){
   const p=products.find(x=>x.id===id);
+  if(!p)return;
   const i=selected[id]||0;
   const c=p.colours[i];
-  const size=document.getElementById("size-"+id).value;
+  const size=sizes[id]||p.sizes[0];
   const key=id+"-"+i+"-"+size;
   const item=cart.find(x=>x.key===key);
   if(item){
@@ -553,26 +519,30 @@ function addToCart(id){
     });
   }
   save();
-  notify("Added to bag");
+  notify("✓ Added to bag");
 }
 
 function updateCounts(){
-  document.getElementById("cartCount").textContent=
-    cart.reduce((n,x)=>n+x.qty,0);
-  document.getElementById("wishCount").textContent=wishlist.length;
+  $("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
+  $("wishCount").textContent=wishlist.length;
 }
 
 function openDrawer(mode){
   drawerMode=mode;
-  document.getElementById("overlay").hidden=false;
+  $("overlay").hidden=false;
   document.body.style.overflow="hidden";
   renderDrawer();
+  $("overlay").querySelector("button").focus();
 }
 
 function closeDrawer(){
-  document.getElementById("overlay").hidden=true;
+  $("overlay").hidden=true;
   document.body.style.overflow="";
 }
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("overlay").hidden)closeDrawer();
+});
 
 function cartTotal(){
   return cart.reduce((n,x)=>n+x.price*x.qty,0);
@@ -588,10 +558,17 @@ function changeQty(key,delta){
   renderDrawer();
 }
 
+function viewProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  closeDrawer();
+  setSection(p.section);
+  $("shop").scrollIntoView({behavior:"smooth"});
+}
+
 function renderDrawer(){
-  const body=document.getElementById("drawerBody");
-  document.getElementById("drawerTitle").textContent=
-    drawerMode==="cart"?"Shopping Bag":"Wishlist";
+  const body=$("drawerBody");
+  $("drawerTitle").textContent=drawerMode==="cart"?"Shopping bag":"Wishlist";
   body.innerHTML="";
   if(drawerMode==="wish"){
     if(!wishlist.length){body.textContent="Your wishlist is empty.";return}
@@ -601,7 +578,8 @@ function renderDrawer(){
       const row=document.createElement("div");
       row.className="line";
       row.innerHTML=`
-        <strong>${p.name}</strong><p>₹${p.price}</p>
+        <strong>${p.name}</strong>
+        <p class="muted">₹${p.price}</p>
         <button class="pill" onclick="viewProduct('${id}')">View</button>
         <button class="pill" onclick="toggleWish('${id}');renderDrawer()">Remove</button>`;
       body.appendChild(row);
@@ -614,7 +592,7 @@ function renderDrawer(){
     row.className="line";
     row.innerHTML=`
       <strong>${item.name}</strong>
-      <p class="muted">${item.colour} · ${item.size}</p>
+      <p class="muted">${item.colour} · Size ${item.size}</p>
       <strong>₹${item.price*item.qty}</strong>
       <div class="qty">
         <button onclick="changeQty('${item.key}',-1)">−</button>
@@ -625,7 +603,7 @@ function renderDrawer(){
   });
   const total=document.createElement("h2");
   total.textContent="Total: ₹"+cartTotal();
-  total.style.marginTop="20px";
+  total.style.margin="20px 0";
   body.appendChild(total);
   const pay=document.createElement("button");
   pay.className="primary";
@@ -637,38 +615,4 @@ function renderDrawer(){
   order.style.marginTop="12px";
   order.textContent="Order on WhatsApp";
   order.onclick=orderWhatsApp;
-  body.appendChild(order);
-}
-
-function viewProduct(id){
-  const p=products.find(x=>x.id===id);
-  if(!p)return;
-  closeDrawer();
-  setSection(p.section);
-  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
-}
-
-function orderWhatsApp(){
-  if(!cart.length)return;
-  const message="Hello The Subtle Co.! I would like to order:\n"+
-    cart.map(x=>`${x.name} — ${x.colour}, ${x.size}, Qty ${x.qty}`).join("\n")+
-    "\nTotal: ₹"+cartTotal();
-  window.open("https://wa.me/"+contacts.men.whatsapp+
-    "?text="+encodeURIComponent(message),"_blank");
-}
-
-function payUPI(){
-  if(!cart.length)return;
-  const url="upi://pay?pa="+encodeURIComponent(UPI_ID)
-    +"&pn="+encodeURIComponent("The Subtle Co.")
-    +"&am="+cartTotal().toFixed(2)
-    +"&cu=INR&tn="+encodeURIComponent("Subtle Co. Order");
-  window.location.href=url;
-}
-
-setSection("men");
-updateCounts();
-</script>
-
-</body>
-</html>
+  body.app
