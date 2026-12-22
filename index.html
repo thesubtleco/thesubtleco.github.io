@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e7edf5">
+<meta name="description" content="THE SUBTLE CO. — refined, effortless everyday clothing. Explore the men's and women's collections.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>The Subtle Co. | Modern Clothing</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px Arial,Helvetica,sans-serif;--bg:#f7f8fa;--surface:#fff;--ink:#17283e;--accent:#263f60;--dark:#15263d;--soft:#dce6f2;--hero:#e4eaf2;--line:#cdd6e2;--muted:#526174;background:var(--bg);color:var(--ink)}
@@ -14,7 +16,7 @@ body.women{--bg:#fff8f4;--surface:#fff;--ink:#402b35;--accent:#783c50;--dark:#51
 .moving{overflow:hidden;background:var(--dark);color:white;margin:20px 0 0;border-radius:10px;white-space:nowrap;padding:13px 0}.moving-track{display:flex;width:max-content;animation:marquee 24s linear infinite;font-size:16px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase}.moving-track span{display:block;flex:none;padding-right:35px}@keyframes marquee{to{transform:translateX(-50%)}}.moving:hover .moving-track{animation-play-state:paused}
 .switcher{padding:16px 0 0}.switcher .active{background:var(--dark);color:white}.section{margin:36px 0;scroll-margin-top:90px}h2{font:normal clamp(30px,4vw,48px) Georgia,serif;margin:10px 0}.muted{color:var(--muted);line-height:1.6}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}.product,.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}.photo{position:relative;aspect-ratio:4/4.3;background:var(--soft)}.photo img{width:100%;height:100%;object-fit:contain;display:block;padding:10px}.tag,.heart{position:absolute;top:12px;background:var(--dark);color:white;border:0;border-radius:20px;padding:7px 12px;font-size:11px}.tag{left:12px}.heart{right:12px;width:42px;height:42px;background:white;color:var(--accent);border:1px solid var(--line);font-size:25px}.details{padding:20px}.details h3{font:normal 27px Georgia,serif}.price{font-weight:bold;font-size:21px;color:var(--accent);margin:10px 0}.swatches{display:flex;gap:12px;margin:15px 0;flex-wrap:wrap}.swatch{width:30px;height:30px;border:1px solid #999;border-radius:50%}.swatch.selected{outline:2px solid var(--accent);outline-offset:3px}select,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface);color:var(--ink)}.panel{padding:clamp(20px,4vw,36px);margin:22px 0;scroll-margin-top:90px}.panel p{margin-top:10px}.social{display:inline-flex;margin:8px 8px 0 0;padding:12px 18px;border-radius:30px;color:white;font-weight:bold}.instagram{background:#974266}.whatsapp{background:#19764d}footer{background:var(--dark);color:white;padding:30px 16px;text-align:center;margin-top:35px}footer p{margin-top:10px}.overlay{position:fixed;inset:0;z-index:50;background:#17283e88;display:flex;justify-content:flex-end}.drawer{width:min(420px,100%);height:100%;overflow:auto;padding:20px;background:var(--bg)}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.line{border-bottom:1px solid var(--line);padding:16px 0}.qty{display:flex;align-items:center;gap:12px;margin-top:10px}.qty button{padding:6px 12px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:12px 20px;border-radius:25px;z-index:70;text-align:center;max-width:90%}.offer{padding:12px;background:var(--soft);border-radius:12px;margin:12px 0}.controls{margin-top:10px}.controls .secondary{flex:1}.small{font-size:13px;color:var(--muted)}
-/* NEW COLLECTION MOTION SECTIONS */
+/* COLLECTION MOTION SECTIONS */
 .collection-motion{position:relative;min-height:300px;margin:24px 0;border-radius:22px;overflow:hidden;isolation:isolate;display:grid;place-items:center;text-align:center}
 .motion-copy{position:relative;z-index:4;padding:24px}.motion-brand{font-size:10px;letter-spacing:5px;font-weight:bold;margin-bottom:17px}.motion-copy h2{font-size:clamp(34px,6vw,60px);letter-spacing:-1.5px;margin:0}.motion-copy p{font:italic 16px Georgia,serif;margin-top:14px;letter-spacing:.5px}
 .petals{background:radial-gradient(ellipse at 50% 45%,#fffdfb 0%,#f8e9e8 58%,#efd5d9 100%);color:#513440}
@@ -33,55 +35,127 @@ body.women{--bg:#fff8f4;--surface:#fff;--ink:#402b35;--accent:#783c50;--dark:#51
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a href="#" class="logo" onclick="showEntry();return false">THE SUBTLE CO.</a><nav class="links" id="mainNav" hidden><a href="#shop">Shop</a><a href="#about">About</a><a href="#guide">Size Guide</a><a href="#contact">Contact</a></nav><div class="actions"><button class="pill" onclick="openDrawer('wish')" aria-label="Wishlist">♡ <span id="wishCount">0</span></button><button class="pill" onclick="openDrawer('cart')">Bag <span id="cartCount">0</span></button></div></div></header>
-<main class="wrap">
-<section class="entry" id="entry"><div class="entry-copy"><div class="eyebrow">The Subtle Co.</div><h1>Refined.<br>Effortless.<br>Subtle.</h1><p>Choose your collection to explore.</p><div class="choose"><button class="cta men-btn" onclick="setSection('men')">Men →</button><button class="cta women-btn" onclick="setSection('women')">Women →</button></div></div><div class="entry-art" aria-hidden="true"><div class="entry-model"></div></div></section>
-<div id="store" hidden>
-<div class="switcher"><button class="pill" id="menTab" onclick="setSection('men')">Men</button><button class="pill" id="womenTab" onclick="setSection('women')">Women</button><button class="pill" onclick="showEntry()">Change collection</button></div>
+<header><div class="wrap nav"><a href="#top" class="logo" onclick="window.scrollTo(0,0);return false">THE SUBTLE CO.</a><nav class="links" id="mainNav"><a href="#shop">Shop</a><a href="#about">About</a><a href="#guide">Size Guide</a><a href="#contact">Contact</a></nav><div class="actions"><button class="pill" onclick="openDrawer('wish')" aria-label="Wishlist">♡ <span id="wishCount">0</span></button><button class="pill" onclick="openDrawer('cart')">Bag <span id="cartCount">0</span></button></div></div></header>
+<main class="wrap" id="top">
+<div id="store">
+<div class="switcher"><button class="pill" id="menTab" onclick="setSection('men')">Men</button><button class="pill" id="womenTab" onclick="setSection('women')">Women</button></div>
 <section class="hero"><div class="hero-copy"><div class="eyebrow" id="heroLabel">Men's Collection</div><h1>Refined.<br>Effortless.<br>Subtle.</h1><p id="heroText">Modern essentials. Timeless style.</p><a class="cta" href="#shop">Visit Collection →</a></div><div class="hero-art" aria-hidden="true"><div class="model-image"></div></div></section>
 <div class="moving" aria-label="The Subtle Co. winter collection"><div class="moving-track"><span>THE SUBTLE CO. ✦ WINTER COLLECTION ✦ REFINED. EFFORTLESS. SUBTLE. ✦</span><span>THE SUBTLE CO. ✦ WINTER COLLECTION ✦ REFINED. EFFORTLESS. SUBTLE. ✦</span></div></div>
-<!-- These sections sit after the campaign line and before New Arrivals. Only the selected collection is shown. -->
-<section class="collection-motion petals" id="petalMotion" hidden aria-label="Girls collection Petal Motion">
-<div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
-<div class="motion-copy"><div class="motion-brand">THE SUBTLE CO.</div><h2>Girls Collection</h2><p>Soft. Stylish. Timeless.</p></div>
-</section>
-<section class="collection-motion eclipse" id="eclipseMotion" hidden aria-label="Men's collection Eclipse">
-<div class="eclipse-orb"></div>
-<div class="motion-copy"><div class="motion-brand">THE SUBTLE CO.</div><h2>Men's Collection</h2><p>Classic. Comfortable. You.</p></div>
-</section>
+<section class="collection-motion petals" id="petalMotion" hidden aria-label="Girls collection Petal Motion"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="motion-copy"><div class="motion-brand">THE SUBTLE CO.</div><h2>Girls Collection</h2><p>Soft. Stylish. Timeless.</p></div></section>
+<section class="collection-motion eclipse" id="eclipseMotion" hidden aria-label="Men's collection Eclipse"><div class="eclipse-orb"></div><div class="motion-copy"><div class="motion-brand">THE SUBTLE CO.</div><h2>Men's Collection</h2><p>Classic. Comfortable. You.</p></div></section>
 <section class="section" id="shop"><div class="eyebrow">New arrivals</div><h2 id="sectionTitle">Men's Collection</h2><p class="muted">Explore the latest drop.</p><div class="products" id="products"></div></section>
 <section class="panel"><div class="eyebrow">Offers</div><h2>Bundle & save</h2><p class="muted">Buy 2 items: 10% off · Buy 4 items: 15% off. Applied automatically in your bag. One best offer per order.</p></section>
 <section class="panel" id="about"><div class="eyebrow">Our story</div><h2>About The Subtle Co.</h2><p class="muted">A modern clothing label inspired by clean silhouettes, versatile colours and effortless everyday fashion.</p><p><strong>Refined. Effortless. Subtle.</strong></p></section>
 <section class="panel" id="guide"><div class="eyebrow">Shopping help</div><h2>Size Guide</h2><p class="muted">Select your size on the product card. Contact us for exact garment measurements before ordering.</p></section>
-<section class="panel" id="contact"><div class="eyebrow">Stay connected</div><h2 id="contactTitle">Men's Community</h2><a class="social instagram" id="igLink" target="_blank" rel="noopener">Instagram</a><a class="social whatsapp" id="waLink" target="_blank" rel="noopener">WhatsApp</a></section>
+<section class="panel" id="contact"><div class="eyebrow">Stay connected</div><h2 id="contactTitle">Men's Community</h2><a class="social instagram" id="igLink" target="_blank" rel="noopener noreferrer">Instagram</a><a class="social whatsapp" id="waLink" target="_blank" rel="noopener noreferrer">WhatsApp</a></section>
 </div></main>
 <footer><strong>THE SUBTLE CO.</strong><p>Refined. Effortless. Subtle.</p><p>© The Subtle Co.</p></footer>
-<div class="overlay" id="overlay" hidden><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"><div class="drawer-head"><h2 id="drawerTitle">Shopping Bag</h2><button class="pill" onclick="closeDrawer()" aria-label="Close">✕</button></div><div id="drawerBody"></div></aside></div><div id="toast" hidden role="status"></div>
+<div class="overlay" id="overlay" hidden><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"><div class="drawer-head"><h2 id="drawerTitle">Shopping Bag</h2><button class="pill" onclick="closeDrawer()" aria-label="Close">✕</button></div><div id="drawerBody"></div></aside></div><div id="toast" hidden role="status" aria-live="polite"></div>
 <script>
+'use strict';
 const contacts={men:{instagram:'subtle.co.2',whatsapp:'919588230318'},women:{instagram:'the.subtle.co',whatsapp:'917877269549'}};
-const products=[{id:'henley',name:'Ribbed Henley',section:'men',price:299,sizes:['S','M','L','XL','XXL'],colours:[{name:'Charcoal Grey',hex:'#41444a',image:'images/IMG_20261212_002138.png',stock:3},{name:'Navy Blue',hex:'#182b4d',image:'images/IMG_20261212_002127.png',stock:3},{name:'Burgundy',hex:'#702735',image:'images/IMG_20261212_002102.png',stock:3},{name:'Pure White',hex:'#ffffff',image:'images/IMG_20261212_002115.png',stock:3}]},{id:'jacket',name:'Quilted Hooded Jacket',section:'men',price:499,sizes:['L'],colours:[{name:'Deep Teal',hex:'#174b50',image:'images/IMG_20261218_132749.png',stock:1}]},
-...['IMG_20261223_003139.png','IMG_20261223_003207.png','IMG_20261223_003244.png','IMG_20261223_003523.png'].map((f,i)=>({id:'w'+i,name:'Women’s Edit '+String(i+1).padStart(3,'0'),section:'women',price:null,sizes:[],colours:[{name:'As pictured',image:'images/'+f,stock:null}]}))];
+const products=[
+{id:'henley',name:'Ribbed Henley',section:'men',price:299,sizes:['S','M','L','XL','XXL'],colours:[{name:'Charcoal Grey',hex:'#41444a',image:'images/IMG_20261212_002138.png',stock:3},{name:'Navy Blue',hex:'#182b4d',image:'images/IMG_20261212_002127.png',stock:3},{name:'Burgundy',hex:'#702735',image:'images/IMG_20261212_002102.png',stock:3},{name:'Pure White',hex:'#ffffff',image:'images/IMG_20261212_002115.png',stock:3}]},
+{id:'jacket',name:'Quilted Hooded Jacket',section:'men',price:499,sizes:['L'],colours:[{name:'Deep Teal',hex:'#174b50',image:'images/IMG_20261218_132749.png',stock:1}]},
+...['IMG_20261223_003139.png','IMG_20261223_003207.png','IMG_20261223_003244.png','IMG_20261223_003523.png'].map((f,i)=>({id:'w'+i,name:'Women’s Edit '+String(i+1).padStart(3,'0'),section:'women',price:null,sizes:[],colours:[{name:'As pictured',image:'images/'+f,stock:null}]}))
+];
 const coupons={SUBTLE5:{percent:5,min:1},WELCOME5:{percent:5,min:1}};
-const $=id=>document.getElementById(id),money=n=>'₹'+Number(n).toFixed(2).replace(/\.00$/,''),find=id=>products.find(p=>p.id===id);
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Number(n).toFixed(2).replace(/\.00$/,'');
+const find=id=>products.find(p=>p.id===id);
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}};
-let cart=read('subtleCart',[]),wishlist=read('subtleWish',[]);if(!Array.isArray(cart))cart=[];if(!Array.isArray(wishlist))wishlist=[];
-cart=cart.filter(x=>x&&find(x.id)&&Number.isInteger(x.qty)&&x.qty>0&&find(x.id).price!=null&&find(x.id).colours[x.c]);wishlist=wishlist.filter(id=>find(id));
-let section='men',selected={},sizes={},mode='cart',coupon='',timer,previousFocus;
-function save(){try{localStorage.setItem('subtleCart',JSON.stringify(cart));localStorage.setItem('subtleWish',JSON.stringify(wishlist))}catch(e){}$('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);$('wishCount').textContent=wishlist.length}
-function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2300)}
-function showEntry(){$('entry').hidden=false;$('store').hidden=true;$('mainNav').hidden=true;document.body.classList.remove('women');window.scrollTo(0,0)}
-function setSection(value){if(!contacts[value])return;section=value;const w=value==='women';document.body.classList.toggle('women',w);$('entry').hidden=true;$('store').hidden=false;$('mainNav').hidden=false;$('petalMotion').hidden=!w;$('eclipseMotion').hidden=w;$('menTab').classList.toggle('active',!w);$('womenTab').classList.toggle('active',w);$('heroLabel').textContent=$('sectionTitle').textContent=w?'Women’s Collection':'Men’s Collection';$('heroText').textContent=w?'Elegant essentials. Effortless everyday style.':'Modern essentials. Timeless style.';$('contactTitle').textContent=w?'Women’s Community':'Men’s Community';const c=contacts[value];$('igLink').textContent='◎ @'+c.instagram;$('igLink').href='https://instagram.com/'+c.instagram+'/';$('waLink').href='https://wa.me/'+c.whatsapp;renderProducts();window.scrollTo(0,0)}
+let cart=read('subtleCart',[]),wishlist=read('subtleWish',[]);
+if(!Array.isArray(cart))cart=[];
+if(!Array.isArray(wishlist))wishlist=[];
+cart=cart.filter(x=>x&&find(x.id)&&Number.isInteger(x.qty)&&x.qty>0&&find(x.id).price!=null&&Number.isInteger(x.c)&&!!find(x.id).colours[x.c]&&find(x.id).sizes.includes(x.size));
+wishlist=wishlist.filter(id=>!!find(id));
+let section='men',selected={},sizes={},mode='cart',coupon='',timer=null,previousFocus=null;
+function save(){
+ try{localStorage.setItem('subtleCart',JSON.stringify(cart));localStorage.setItem('subtleWish',JSON.stringify(wishlist))}catch(e){}
+ $('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+ $('wishCount').textContent=wishlist.length;
+}
+function notify(msg){
+ $('toast').textContent=msg;$('toast').hidden=false;
+ if(timer)clearTimeout(timer);
+ timer=setTimeout(()=>$('toast').hidden=true,2300);
+}
+function setSection(value){
+ if(!Object.prototype.hasOwnProperty.call(contacts,value))return;
+ section=value;
+ const w=value==='women';
+ document.body.classList.toggle('women',w);
+ $('petalMotion').hidden=!w;
+ $('eclipseMotion').hidden=w;
+ $('menTab').classList.toggle('active',!w);
+ $('womenTab').classList.toggle('active',w);
+ $('heroLabel').textContent=w?'Women’s Collection':'Men’s Collection';
+ $('sectionTitle').textContent=w?'Women’s Collection':'Men’s Collection';
+ $('heroText').textContent=w?'Elegant essentials. Effortless everyday style.':'Modern essentials. Timeless style.';
+ $('contactTitle').textContent=w?'Women’s Community':'Men’s Community';
+ const c=contacts[value];
+ $('igLink').textContent='◎ @'+c.instagram;
+ $('igLink').href='https://instagram.com/'+c.instagram+'/';
+ $('waLink').href='https://wa.me/'+c.whatsapp;
+ renderProducts();
+}
 function wa(p,msg){return 'https://wa.me/'+contacts[p.section].whatsapp+'?text='+encodeURIComponent(msg)}
 function message(p,c,s){return 'Hello THE SUBTLE CO., I am interested in '+p.name+' / '+c+(s?' / Size '+s:'')+'. Please confirm availability and price.'}
 function link(url){window.open(url,'_blank','noopener,noreferrer')}
-function renderProducts(){const root=$('products');root.replaceChildren();products.filter(p=>p.section===section).forEach(p=>{const i=selected[p.id]||0,c=p.colours[i],saved=wishlist.includes(p.id),card=document.createElement('article');card.className='product';card.innerHTML=`<div class="photo"><img src="${c.image}" alt="${p.name} – ${c.name}" loading="lazy"><span class="tag">NEW DROP</span><button class="heart" aria-label="Toggle wishlist" aria-pressed="${saved}" onclick="toggleWish('${p.id}')">${saved?'♥':'♡'}</button></div><div class="details"><h3>${p.name}</h3><div class="price">${p.price==null?'Price on enquiry':money(p.price)}</div><p class="muted">Colour: <strong>${c.name}</strong></p><div class="swatches">${p.colours.map((v,j)=>`<button class="swatch ${i===j?'selected':''}" style="background:${v.hex||'#ddd'}" aria-label="${v.name}" aria-pressed="${i===j}" onclick="chooseColour('${p.id}',${j})"></button>`).join('')}</div>${p.sizes.length?`<p class="small">Available sizes: ${p.sizes.join(', ')}</p><select aria-label="Choose size" onchange="sizes['${p.id}']=this.value">${p.sizes.map(s=>`<option ${sizes[p.id]===s?'selected':''}>${s}</option>`).join('')}</select>`:'<p class="small">Ask us for available sizes.</p>'}${p.price!=null?`<button class="primary" onclick="addToCart('${p.id}')">Add to Bag +</button><button class="primary" onclick="buyNow('${p.id}')">Buy Now</button>`:`<button class="primary" onclick="enquire('${p.id}')">Enquire to buy</button>`}</div>`;root.append(card)});save()}
-function chooseColour(id,i){selected[id]=i;renderProducts()}
-function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();renderProducts();notify(wishlist.includes(id)?'Saved to wishlist':'Removed from wishlist');if(!$('overlay').hidden&&mode==='wish')renderDrawer()}
-function selection(id){const p=find(id),c=selected[id]||0;return {p,c,size:sizes[id]||p.sizes[0]||''}}
-function enquire(id){const {p,c,size}=selection(id);link(wa(p,message(p,p.colours[c].name,size)))}
-function addToCart(id){const {p,c,size}=selection(id);if(p.price==null)return;const total=cart.filter(x=>x.id===id&&x.c===c).reduce((s,x)=>s+x.qty,0);if(total>=p.colours[c].stock){notify('Stock limit reached');return}const item=cart.find(x=>x.id===id&&x.c===c&&x.size===size);if(item)item.qty++;else cart.push({id,c,size,qty:1});save();notify('Added to bag')}
-function buyNow(id){addToCart(id);openDrawer('cart')}
-function openDrawer(m){previousFocus=document.activeElement;mode=m;$('overlay').hidden=false;document.body.style.overflow='hidden';renderDrawer();$('overlay').querySelector('button').focus()}
-function closeDrawer(){$('overlay').hidden=true;document.body.style.overflow='';if(previousFocus&&previousFocus.isConnected)previousFocus.focus()}
-function changeQty(i,d){const x=cart[i];if(!x)return;const p=find(x.id);if(d>0&&cart.filter(v=>v.id===x.id&&v.c===x.c).reduce((s,v)=>s+v.qty,0)>=p.colours[x.c].stock){notify('Stock limit reached');return}x.qty+=d;if(x.qty<=0)cart.splice(i,1);save();renderDrawer()}
-fun
+function renderProducts(){
+ const root=$('products');root.replaceChildren();
+ products.filter(p=>p.section===section).forEach(p=>{
+  const i=Number.isInteger(selected[p.id])?selected[p.id]:0;
+  const c=p.colours[i]||p.colours[0];
+  const saved=wishlist.includes(p.id);
+  const card=document.createElement('article');card.className='product';
+  card.innerHTML=`<div class="photo"><img src="${c.image}" alt="${p.name} – ${c.name}" loading="lazy"><span class="tag">NEW DROP</span><button class="heart" aria-label="Toggle wishlist" aria-pressed="${saved}" onclick="toggleWish('${p.id}')">${saved?'♥':'♡'}</button></div><div class="details"><h3>${p.name}</h3><div class="price">${p.price==null?'Price on enquiry':money(p.price)}</div><p class="muted">Colour: <strong>${c.name}</strong></p><div class="swatches">${p.colours.map((v,j)=>`<button type="button" class="swatch ${i===j?'selected':''}" style="background:${v.hex||'#ddd'}" aria-label="${v.name}" aria-pressed="${i===j}" onclick="chooseColour('${p.id}',${j})"></button>`).join('')}</div>${p.sizes.length?`<p class="small">Available sizes: ${p.sizes.join(', ')}</p><select aria-label="Choose size" onchange="sizes['${p.id}']=this.value">${p.sizes.map(s=>`<option value="${s}" ${sizes[p.id]===s?'selected':''}>${s}</option>`).join('')}</select>`:'<p class="small">Ask us for available sizes.</p>'}${p.price!=null?`<button class="primary" onclick="addToCart('${p.id}')">Add to Bag +</button><button class="primary" onclick="buyNow('${p.id}')">Buy Now</button>`:`<button class="primary" onclick="enquire('${p.id}')">Enquire to buy</button>`}</div>`;
+  root.append(card);
+ });
+ save();
+}
+function chooseColour(id,i){
+ const p=find(id);if(!p||!Number.isInteger(i)||!p.colours[i])return;
+ selected[id]=i;renderProducts();
+}
+function toggleWish(id){
+ if(!find(id))return;
+ wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
+ save();renderProducts();notify(wishlist.includes(id)?'Saved to wishlist':'Removed from wishlist');
+ if(!$('overlay').hidden&&mode==='wish')renderDrawer();
+}
+function selection(id){
+ const p=find(id);if(!p)return null;
+ const c=Number.isInteger(selected[id])?selected[id]:0;
+ return {p,c,size:sizes[id]||p.sizes[0]||''};
+}
+function enquire(id){
+ const s=selection(id);if(!s)return;
+ link(wa(s.p,message(s.p,s.p.colours[s.c].name,s.size)));
+}
+function addToCart(id){
+ const s=selection(id);if(!s)return false;
+ const {p,c,size}=s;if(p.price==null)return false;
+ const stock=p.colours[c].stock;
+ const total=cart.filter(x=>x.id===id&&x.c===c).reduce((sum,x)=>sum+x.qty,0);
+ if(Number.isFinite(stock)&&total>=stock){notify('Stock limit reached');return false}
+ const item=cart.find(x=>x.id===id&&x.c===c&&x.size===size);
+ if(item)item.qty++;else cart.push({id,c,size,qty:1});
+ save();notify('Added to bag');return true;
+}
+function buyNow(id){if(addToCart(id))openDrawer('cart')}
+function openDrawer(m){
+ previousFocus=document.activeElement;mode=m;
+ $('overlay').hidden=false;document.body.style.overflow='hidden';renderDrawer();
+ $('overlay').querySelector('button').focus();
+}
+function closeDrawer(){
+ $('overlay').hidden=true;document.body.style.overflow='';
+ if(previousFocus&&previousFocus.isConnected)previousFocus.focus();
+}
+function changeQty(i,d){
+ const x=cart[i];if(!x)return;
+ const p=find(x.id);if(!p)return;
+ const stock=p.colours[x.c].stock;
+ const current=cart.filter(v=>v.id===x.id&&v.c===x.c).reduce((s,v)=>s+v.qty,0);
+ if(d>0&&Number.isFinite(
