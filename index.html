@@ -11,26 +11,19 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px Arial,Helvetica,sans-serif;--bg:#f7f8fa;--surface:#fff;--ink:#17283e;--accent:#263f60;--dark:#15263d;--soft:#dce6f2;--hero:#e4eaf2;--line:#cdd6e2;--muted:#526174;background:var(--bg);color:var(--ink)}
 body.women{--bg:#fff8f4;--surface:#fff;--ink:#402b35;--accent:#783c50;--dark:#51283a;--soft:#f2dce2;--hero:#f4e4db;--line:#e4cdd3;--muted:#765b66}
 [hidden]{display:none!important}a{color:inherit;text-decoration:none}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #668ac0;outline-offset:3px}h1,h2,h3,p{margin:0}
-.wrap{width:min(1200px,94%);margin:auto}header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px}.logo{font:bold clamp(19px,3vw,32px) Georgia,serif;letter-spacing:-1.5px}.actions,.choose,.switcher,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill,.secondary{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 15px;border-radius:30px}.links{display:flex;gap:16px;font-size:14px}.primary,.cta{border:0;border-radius:40px;background:var(--dark);color:white;padding:14px 22px;font-weight:bold;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:transform .2s}.primary:hover,.cta:hover{transform:translateY(-2px)}.primary{width:100%;margin-top:8px}
-.hero,.entry{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:510px;background:linear-gradient(120deg,var(--bg),var(--hero));border-radius:24px;margin-top:20px}.entry{min-height:75vh;background:linear-gradient(120deg,#f8f1ed,#e8d5d0)}.hero-copy,.entry-copy{position:relative;z-index:2;padding:clamp(24px,5vw,70px)}.eyebrow{font-size:11px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}.hero h1,.entry h1{font:normal clamp(46px,6.5vw,92px)/1.03 Georgia,serif;letter-spacing:-3px;margin:18px 0}.hero p,.entry p{font-size:17px;line-height:1.6;color:var(--muted)}.cta,.choose{margin-top:20px}.men-btn{background:#203c60}.women-btn{background:#783c50}.hero-art,.entry-art{position:relative;height:100%;min-height:510px;overflow:hidden;perspective:1000px}.model-image,.entry-model{position:absolute;inset:0;background-repeat:no-repeat;background-size:auto 125%;background-position:88% 75%;animation:modelFloat 6s ease-in-out infinite;transform-origin:center bottom}.model-image{background-image:url('images/men-hero.png')}body.women .model-image,.entry-model{background-image:url('images/women-hero.png')}@keyframes modelFloat{0%,100%{transform:translateY(0) rotateY(-1deg) scale(1.02)}50%{transform:translateY(-7px) rotateY(2deg) scale(1.04)}}
+.wrap{width:min(1200px,94%);margin:auto}header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px}.logo{font:bold clamp(19px,3vw,32px) Georgia,serif;letter-spacing:-1.5px}.actions,.switcher,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill,.secondary{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 15px;border-radius:30px}.links{display:flex;gap:16px;font-size:14px}.primary,.cta{border:0;border-radius:40px;background:var(--dark);color:white;padding:14px 22px;font-weight:bold;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:transform .2s}.primary:hover,.cta:hover{transform:translateY(-2px)}.primary{width:100%;margin-top:8px}
+.hero{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:510px;background:linear-gradient(120deg,var(--bg),var(--hero));border-radius:24px;margin-top:20px}.hero-copy{position:relative;z-index:2;padding:clamp(24px,5vw,70px)}.eyebrow{font-size:11px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}.hero h1{font:normal clamp(46px,6.5vw,92px)/1.03 Georgia,serif;letter-spacing:-3px;margin:18px 0}.hero p{font-size:17px;line-height:1.6;color:var(--muted)}.cta{margin-top:20px}.hero-art{position:relative;height:100%;min-height:510px;overflow:hidden;perspective:1000px}.model-image{position:absolute;inset:0;background-repeat:no-repeat;background-size:auto 125%;background-position:88% 75%;animation:modelFloat 6s ease-in-out infinite;transform-origin:center bottom;background-image:url('images/men-hero.png')}body.women .model-image{background-image:url('images/women-hero.png')}@keyframes modelFloat{0%,100%{transform:translateY(0) rotateY(-1deg) scale(1.02)}50%{transform:translateY(-7px) rotateY(2deg) scale(1.04)}}
 .moving{overflow:hidden;background:var(--dark);color:white;margin:20px 0 0;border-radius:10px;white-space:nowrap;padding:13px 0}.moving-track{display:flex;width:max-content;animation:marquee 24s linear infinite;font-size:16px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase}.moving-track span{display:block;flex:none;padding-right:35px}@keyframes marquee{to{transform:translateX(-50%)}}.moving:hover .moving-track{animation-play-state:paused}
 .switcher{padding:16px 0 0}.switcher .active{background:var(--dark);color:white}.section{margin:36px 0;scroll-margin-top:90px}h2{font:normal clamp(30px,4vw,48px) Georgia,serif;margin:10px 0}.muted{color:var(--muted);line-height:1.6}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}.product,.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}.photo{position:relative;aspect-ratio:4/4.3;background:var(--soft)}.photo img{width:100%;height:100%;object-fit:contain;display:block;padding:10px}.tag,.heart{position:absolute;top:12px;background:var(--dark);color:white;border:0;border-radius:20px;padding:7px 12px;font-size:11px}.tag{left:12px}.heart{right:12px;width:42px;height:42px;background:white;color:var(--accent);border:1px solid var(--line);font-size:25px}.details{padding:20px}.details h3{font:normal 27px Georgia,serif}.price{font-weight:bold;font-size:21px;color:var(--accent);margin:10px 0}.swatches{display:flex;gap:12px;margin:15px 0;flex-wrap:wrap}.swatch{width:30px;height:30px;border:1px solid #999;border-radius:50%}.swatch.selected{outline:2px solid var(--accent);outline-offset:3px}select,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface);color:var(--ink)}.panel{padding:clamp(20px,4vw,36px);margin:22px 0;scroll-margin-top:90px}.panel p{margin-top:10px}.social{display:inline-flex;margin:8px 8px 0 0;padding:12px 18px;border-radius:30px;color:white;font-weight:bold}.instagram{background:#974266}.whatsapp{background:#19764d}footer{background:var(--dark);color:white;padding:30px 16px;text-align:center;margin-top:35px}footer p{margin-top:10px}.overlay{position:fixed;inset:0;z-index:50;background:#17283e88;display:flex;justify-content:flex-end}.drawer{width:min(420px,100%);height:100%;overflow:auto;padding:20px;background:var(--bg)}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.line{border-bottom:1px solid var(--line);padding:16px 0}.qty{display:flex;align-items:center;gap:12px;margin-top:10px}.qty button{padding:6px 12px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:12px 20px;border-radius:25px;z-index:70;text-align:center;max-width:90%}.offer{padding:12px;background:var(--soft);border-radius:12px;margin:12px 0}.controls{margin-top:10px}.controls .secondary{flex:1}.small{font-size:13px;color:var(--muted)}
-/* COLLECTION MOTION SECTIONS */
+/* ECLIPSE + PETAL COLLECTION GIFS */
 .collection-motion{position:relative;min-height:300px;margin:24px 0;border-radius:22px;overflow:hidden;isolation:isolate;display:grid;place-items:center;text-align:center}
-.motion-copy{position:relative;z-index:4;padding:24px}.motion-brand{font-size:10px;letter-spacing:5px;font-weight:bold;margin-bottom:17px}.motion-copy h2{font-size:clamp(34px,6vw,60px);letter-spacing:-1.5px;margin:0}.motion-copy p{font:italic 16px Georgia,serif;margin-top:14px;letter-spacing:.5px}
-.petals{background:radial-gradient(ellipse at 50% 45%,#fffdfb 0%,#f8e9e8 58%,#efd5d9 100%);color:#513440}
-.petal{position:absolute;width:clamp(35px,6vw,76px);height:clamp(55px,9vw,112px);border-radius:5% 95% 8% 95%;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(222,157,174,.82) 55%,rgba(180,111,135,.55));box-shadow:0 12px 28px rgba(130,76,93,.12);opacity:.72;filter:blur(.25px);animation:petalDrift 13s ease-in-out infinite alternate}
-.petal:nth-child(1){top:8%;left:9%;animation-delay:-2s}.petal:nth-child(2){top:58%;left:78%;animation-delay:-6s;scale:.8}.petal:nth-child(3){top:66%;left:20%;animation-delay:-9s;scale:.65}.petal:nth-child(4){top:10%;left:86%;animation-delay:-4s;scale:.7}.petal:nth-child(5){top:38%;left:48%;animation-delay:-7s;scale:.48}
-@keyframes petalDrift{0%{translate:-12px -16px;rotate:-24deg}50%{translate:15px 10px;rotate:12deg}100%{translate:28px 24px;rotate:42deg}}
-.eclipse{background:radial-gradient(ellipse at center,#1b2d49 0%,#101b30 48%,#080e1b 100%);color:#f4f1ec}
-.eclipse-orb{position:absolute;width:clamp(145px,22vw,225px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#080d17 0 58%,#111a2a 70%,#050914 100%);box-shadow:0 0 0 2px rgba(210,225,255,.4),0 0 24px 5px rgba(174,198,239,.45),0 0 85px 22px rgba(83,117,173,.3);animation:eclipsePulse 8s ease-in-out infinite alternate}
-.eclipse-orb:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(221,233,255,.78);filter:blur(2px);animation:halo 9s ease-in-out infinite alternate}
-.eclipse-orb:after{content:"";position:absolute;inset:-36px;border-radius:50%;border:1px solid rgba(177,202,242,.25);box-shadow:0 0 28px rgba(143,174,225,.1)}
-@keyframes eclipsePulse{from{transform:scale(.96);filter:brightness(.9)}to{transform:scale(1.04);filter:brightness(1.2)}}
-@keyframes halo{from{transform:scale(.98);opacity:.55}to{transform:scale(1.035);opacity:1}}
+.motion-gif{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.motion-copy{position:relative;z-index:2;padding:24px;text-shadow:0 2px 18px rgba(0,0,0,.15)}.motion-brand{font-size:10px;letter-spacing:5px;font-weight:bold;margin-bottom:17px}.motion-copy h2{font-size:clamp(34px,6vw,60px);letter-spacing:-1.5px;margin:0}.motion-copy p{font:italic 16px Georgia,serif;margin-top:14px}
+.petals{background:#f4dfe4;color:#513440}.petals .motion-copy{text-shadow:0 1px 12px rgba(255,255,255,.8)}
+.eclipse{background:#101b30;color:#f4f1ec}.eclipse .motion-copy{text-shadow:0 2px 18px #000}
 @media(max-width:850px){.links{display:none}}
-@media(max-width:700px){.hero,.entry{grid-template-columns:1fr}.hero-copy,.entry-copy{padding:24px}.hero h1,.entry h1{font-size:clamp(44px,11vw,68px)}.hero-art,.entry-art{min-height:340px}.model-image,.entry-model{background-size:auto 135%;background-position:88% 70%}.products{grid-template-columns:1fr}.nav{min-height:60px}.pill{padding:9px 11px}.logo{font-size:19px}.collection-motion{min-height:255px;margin:18px 0}.motion-copy h2{font-size:clamp(32px,9vw,48px)}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-copy{padding:24px}.hero h1{font-size:clamp(44px,11vw,68px)}.hero-art{min-height:340px}.model-image{background-size:auto 135%;background-position:88% 70%}.products{grid-template-columns:1fr}.nav{min-height:60px}.pill{padding:9px 11px}.logo{font-size:19px}.collection-motion{min-height:255px;margin:18px 0}.motion-copy h2{font-size:clamp(32px,9vw,48px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -41,8 +34,8 @@ body.women{--bg:#fff8f4;--surface:#fff;--ink:#402b35;--accent:#783c50;--dark:#51
 <div class="switcher"><button class="pill" id="menTab" onclick="setSection('men')">Men</button><button class="pill" id="womenTab" onclick="setSection('women')">Women</button></div>
 <section class="hero"><div class="hero-copy"><div class="eyebrow" id="heroLabel">Men's Collection</div><h1>Refined.<br>Effortless.<br>Subtle.</h1><p id="heroText">Modern essentials. Timeless style.</p><a class="cta" href="#shop">Visit Collection →</a></div><div class="hero-art" aria-hidden="true"><div class="model-image"></div></div></section>
 <div class="moving" aria-label="The Subtle Co. winter collection"><div class="moving-track"><span>THE SUBTLE CO. ✦ WINTER COLLECTION ✦ REFINED. EFFORTLESS. SUBTLE. ✦</span><span>THE SUBTLE CO. ✦ WINTER COLLECTION ✦ REFINED. EFFORTLESS. SUBTLE. ✦</span></div></div>
-<section class="collection-motion petals" id="petalMotion" hidden aria-label="Girls collection Petal Motion"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="motion-copy"><div class="motion-brand">THE SUBTLE CO.</div><h2>Girls Collection</h2><p>Soft. Stylish. Timeless.</p></div></section>
-<section class="collection-motion eclipse" id="eclipseMotion" hidden aria-label="Men's collection Eclipse"><div class="eclipse-orb"></div><div class="motion-copy"><div class="motion-brand">THE SUBTLE CO.</div><h2>Men's Collection</h2><p>Classic. Comfortable. You.</p></div></section>
+<section class="collection-motion petals" id="petalMotion" hidden aria-label="Women's collection Petal Motion"><img class="motion-gif" src="videos/petal.gif" alt="" aria-hidden="true"><div class="motion-copy"><div class="motion-brand">THE SUBTLE CO.</div><h2>Girls Collection</h2><p>Soft. Stylish. Timeless.</p></div></section>
+<section class="collection-motion eclipse" id="eclipseMotion" hidden aria-label="Men's collection Eclipse"><img class="motion-gif" src="videos/eclipse.gif" alt="" aria-hidden="true"><div class="motion-copy"><div class="motion-brand">THE SUBTLE CO.</div><h2>Men's Collection</h2><p>Classic. Comfortable. You.</p></div></section>
 <section class="section" id="shop"><div class="eyebrow">New arrivals</div><h2 id="sectionTitle">Men's Collection</h2><p class="muted">Explore the latest drop.</p><div class="products" id="products"></div></section>
 <section class="panel"><div class="eyebrow">Offers</div><h2>Bundle & save</h2><p class="muted">Buy 2 items: 10% off · Buy 4 items: 15% off. Applied automatically in your bag. One best offer per order.</p></section>
 <section class="panel" id="about"><div class="eyebrow">Our story</div><h2>About The Subtle Co.</h2><p class="muted">A modern clothing label inspired by clean silhouettes, versatile colours and effortless everyday fashion.</p><p><strong>Refined. Effortless. Subtle.</strong></p></section>
@@ -70,33 +63,18 @@ if(!Array.isArray(wishlist))wishlist=[];
 cart=cart.filter(x=>x&&find(x.id)&&Number.isInteger(x.qty)&&x.qty>0&&find(x.id).price!=null&&Number.isInteger(x.c)&&!!find(x.id).colours[x.c]&&find(x.id).sizes.includes(x.size));
 wishlist=wishlist.filter(id=>!!find(id));
 let section='men',selected={},sizes={},mode='cart',coupon='',timer=null,previousFocus=null;
-function save(){
- try{localStorage.setItem('subtleCart',JSON.stringify(cart));localStorage.setItem('subtleWish',JSON.stringify(wishlist))}catch(e){}
- $('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
- $('wishCount').textContent=wishlist.length;
-}
-function notify(msg){
- $('toast').textContent=msg;$('toast').hidden=false;
- if(timer)clearTimeout(timer);
- timer=setTimeout(()=>$('toast').hidden=true,2300);
-}
+function save(){try{localStorage.setItem('subtleCart',JSON.stringify(cart));localStorage.setItem('subtleWish',JSON.stringify(wishlist))}catch(e){}$('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);$('wishCount').textContent=wishlist.length}
+function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;if(timer)clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2300)}
 function setSection(value){
  if(!Object.prototype.hasOwnProperty.call(contacts,value))return;
- section=value;
- const w=value==='women';
- document.body.classList.toggle('women',w);
- $('petalMotion').hidden=!w;
- $('eclipseMotion').hidden=w;
- $('menTab').classList.toggle('active',!w);
- $('womenTab').classList.toggle('active',w);
+ section=value;const w=value==='women';document.body.classList.toggle('women',w);
+ $('petalMotion').hidden=!w;$('eclipseMotion').hidden=w;
+ $('menTab').classList.toggle('active',!w);$('womenTab').classList.toggle('active',w);
  $('heroLabel').textContent=w?'Women’s Collection':'Men’s Collection';
  $('sectionTitle').textContent=w?'Women’s Collection':'Men’s Collection';
  $('heroText').textContent=w?'Elegant essentials. Effortless everyday style.':'Modern essentials. Timeless style.';
  $('contactTitle').textContent=w?'Women’s Community':'Men’s Community';
- const c=contacts[value];
- $('igLink').textContent='◎ @'+c.instagram;
- $('igLink').href='https://instagram.com/'+c.instagram+'/';
- $('waLink').href='https://wa.me/'+c.whatsapp;
+ const c=contacts[value];$('igLink').textContent='◎ @'+c.instagram;$('igLink').href='https://instagram.com/'+c.instagram+'/';$('waLink').href='https://wa.me/'+c.whatsapp;
  renderProducts();
 }
 function wa(p,msg){return 'https://wa.me/'+contacts[p.section].whatsapp+'?text='+encodeURIComponent(msg)}
@@ -105,57 +83,24 @@ function link(url){window.open(url,'_blank','noopener,noreferrer')}
 function renderProducts(){
  const root=$('products');root.replaceChildren();
  products.filter(p=>p.section===section).forEach(p=>{
-  const i=Number.isInteger(selected[p.id])?selected[p.id]:0;
-  const c=p.colours[i]||p.colours[0];
-  const saved=wishlist.includes(p.id);
+  const i=Number.isInteger(selected[p.id])?selected[p.id]:0,c=p.colours[i]||p.colours[0],saved=wishlist.includes(p.id);
   const card=document.createElement('article');card.className='product';
   card.innerHTML=`<div class="photo"><img src="${c.image}" alt="${p.name} – ${c.name}" loading="lazy"><span class="tag">NEW DROP</span><button class="heart" aria-label="Toggle wishlist" aria-pressed="${saved}" onclick="toggleWish('${p.id}')">${saved?'♥':'♡'}</button></div><div class="details"><h3>${p.name}</h3><div class="price">${p.price==null?'Price on enquiry':money(p.price)}</div><p class="muted">Colour: <strong>${c.name}</strong></p><div class="swatches">${p.colours.map((v,j)=>`<button type="button" class="swatch ${i===j?'selected':''}" style="background:${v.hex||'#ddd'}" aria-label="${v.name}" aria-pressed="${i===j}" onclick="chooseColour('${p.id}',${j})"></button>`).join('')}</div>${p.sizes.length?`<p class="small">Available sizes: ${p.sizes.join(', ')}</p><select aria-label="Choose size" onchange="sizes['${p.id}']=this.value">${p.sizes.map(s=>`<option value="${s}" ${sizes[p.id]===s?'selected':''}>${s}</option>`).join('')}</select>`:'<p class="small">Ask us for available sizes.</p>'}${p.price!=null?`<button class="primary" onclick="addToCart('${p.id}')">Add to Bag +</button><button class="primary" onclick="buyNow('${p.id}')">Buy Now</button>`:`<button class="primary" onclick="enquire('${p.id}')">Enquire to buy</button>`}</div>`;
   root.append(card);
- });
- save();
+ });save();
 }
-function chooseColour(id,i){
- const p=find(id);if(!p||!Number.isInteger(i)||!p.colours[i])return;
- selected[id]=i;renderProducts();
-}
-function toggleWish(id){
- if(!find(id))return;
- wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
- save();renderProducts();notify(wishlist.includes(id)?'Saved to wishlist':'Removed from wishlist');
- if(!$('overlay').hidden&&mode==='wish')renderDrawer();
-}
-function selection(id){
- const p=find(id);if(!p)return null;
- const c=Number.isInteger(selected[id])?selected[id]:0;
- return {p,c,size:sizes[id]||p.sizes[0]||''};
-}
-function enquire(id){
- const s=selection(id);if(!s)return;
- link(wa(s.p,message(s.p,s.p.colours[s.c].name,s.size)));
-}
-function addToCart(id){
- const s=selection(id);if(!s)return false;
- const {p,c,size}=s;if(p.price==null)return false;
- const stock=p.colours[c].stock;
- const total=cart.filter(x=>x.id===id&&x.c===c).reduce((sum,x)=>sum+x.qty,0);
- if(Number.isFinite(stock)&&total>=stock){notify('Stock limit reached');return false}
- const item=cart.find(x=>x.id===id&&x.c===c&&x.size===size);
- if(item)item.qty++;else cart.push({id,c,size,qty:1});
- save();notify('Added to bag');return true;
-}
+function chooseColour(id,i){const p=find(id);if(!p||!Number.isInteger(i)||!p.colours[i])return;selected[id]=i;renderProducts()}
+function toggleWish(id){if(!find(id))return;wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();renderProducts();notify(wishlist.includes(id)?'Saved to wishlist':'Removed from wishlist');if(!$('overlay').hidden&&mode==='wish')renderDrawer()}
+function selection(id){const p=find(id);if(!p)return null;const c=Number.isInteger(selected[id])?selected[id]:0;return {p,c,size:sizes[id]||p.sizes[0]||''}}
+function enquire(id){const s=selection(id);if(!s)return;link(wa(s.p,message(s.p,s.p.colours[s.c].name,s.size)))}
+function addToCart(id){const s=selection(id);if(!s)return false;const {p,c,size}=s;if(p.price==null)return false;const stock=p.colours[c].stock,total=cart.filter(x=>x.id===id&&x.c===c).reduce((sum,x)=>sum+x.qty,0);if(Number.isFinite(stock)&&total>=stock){notify('Stock limit reached');return false}const item=cart.find(x=>x.id===id&&x.c===c&&x.size===size);if(item)item.qty++;else cart.push({id,c,size,qty:1});save();notify('Added to bag');return true}
 function buyNow(id){if(addToCart(id))openDrawer('cart')}
-function openDrawer(m){
- previousFocus=document.activeElement;mode=m;
- $('overlay').hidden=false;document.body.style.overflow='hidden';renderDrawer();
- $('overlay').querySelector('button').focus();
-}
-function closeDrawer(){
- $('overlay').hidden=true;document.body.style.overflow='';
- if(previousFocus&&previousFocus.isConnected)previousFocus.focus();
-}
-function changeQty(i,d){
- const x=cart[i];if(!x)return;
- const p=find(x.id);if(!p)return;
- const stock=p.colours[x.c].stock;
- const current=cart.filter(v=>v.id===x.id&&v.c===x.c).reduce((s,v)=>s+v.qty,0);
- if(d>0&&Number.isFinite(
+function openDrawer(m){previousFocus=document.activeElement;mode=m;$('overlay').hidden=false;document.body.style.overflow='hidden';renderDrawer();$('overlay').querySelector('button').focus()}
+function closeDrawer(){$('overlay').hidden=true;document.body.style.overflow='';if(previousFocus&&previousFocus.isConnected)previousFocus.focus()}
+function changeQty(i,d){const x=cart[i];if(!x)return;const p=find(x.id);if(!p)return;const stock=p.colours[x.c].stock,current=cart.filter(v=>v.id===x.id&&v.c===x.c).reduce((s,v)=>s+v.qty,0);if(d>0&&Number.isFinite(stock)&&current>=stock){notify('Stock limit reached');return}x.qty+=d;if(x.qty<=0)cart.splice(i,1);save();renderDrawer()}
+function totals(){const count=cart.reduce((s,x)=>s+x.qty,0),subtotal=cart.reduce((s,x)=>s+find(x.id).price*x.qty,0);let rate=count>=4?15:count>=2?10:0;const offer=coupons[coupon];if(offer&&count>=offer.min)rate=Math.max(rate,offer.percent);const discount=Math.round(subtotal*rate)/100;return {count,subtotal,rate,discount,total:subtotal-discount}}
+function applyCoupon(){const code=$('couponInput').value.trim().toUpperCase();if(!Object.prototype.hasOwnProperty.call(coupons,code)){notify('Invalid coupon');return}if(totals().count<coupons[code].min){notify('Not enough items for this coupon');return}coupon=code;renderDrawer();notify('Coupon applied if better than bundle offer')}
+function checkout(){if(!cart.length)return;const groups=[...new Set(cart.map(x=>find(x.id).section))];if(groups.length>1){notify('Please order men’s and women’s items separately');return}const p=find(cart[0].id),t=totals(),lines=cart.map(x=>{const q=find(x.id);return `${q.name} / ${q.colours[x.c].name} / ${x.size} × ${x.qty}`});link(wa(p,'Hello THE SUBTLE CO., I would like to order:\n'+lines.join('\n')+'\nSubtotal: '+money(t.subtotal)+'\nDiscount: '+t.rate+'%\nTotal: '+money(t.total)+' (shipping and availability to be confirmed).'))}
+function renderDrawer(){
+ const body=$('drawerBody');body.replaceChildren();$('drawerTitle').textContent=mode==='cart'?'Shopping Bag':'Wishlist';
+ if(mode==='wish'){if(!wishlist.length){body.textContent='Your wishlist is empty.';return}wishlist.forEach(id=>{const p=find(id),row=document.createElement('div');row.className='line';const name=document.createElement('strong');name.textContent=p.name;row.append(name);const controls=document.createElement('div');controls.className='controls';const view=document.createElement('button');view.className='secondary';view.textContent='View product';view.onclick=()=>viewProduct(id);const remove=document.createElement('button');remove.className='seco
