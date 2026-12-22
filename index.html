@@ -1,431 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172b52">
-  <title>THE SUBTLE CO. — Men's Collection</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3efe6" />
+  <meta name="description" content="THE SUBTLE CO. — The Winter Archive. Thoughtful everyday clothing." />
+  <title>THE SUBTLE CO. — THE WINTER ARCHIVE</title>
   <style>
-    :root {
-      --navy:#172b52; --blue:#284879; --cream:#f7f4ed;
-      --paper:#fffefa; --line:#ddd9cf; --muted:#6b6b68;
-    }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--cream); color:var(--navy); font-family:Arial,Helvetica,sans-serif; }
-    [hidden] { display:none !important; }
-    button,select { font:inherit; }
-    button,a { -webkit-tap-highlight-color:transparent; }
-    button { cursor:pointer; touch-action:manipulation; }
-    a { color:inherit; text-decoration:none; }
-    .wrap { width:min(1160px,calc(100% - 32px)); margin:auto; }
-    .announcement { padding:10px 12px; text-align:center; background:var(--navy); color:white; font-size:10px; letter-spacing:2px; }
-    header { position:sticky; top:0; z-index:20; background:var(--cream); border-bottom:1px solid var(--line); }
-    .nav { min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .logo { font-family:Georgia,serif; font-size:24px; font-weight:bold; letter-spacing:-1px; color:var(--navy); }
-    .actions { display:flex; gap:8px; align-items:center; }
-    .pill { border:1px solid var(--line); border-radius:30px; background:white; color:var(--navy); padding:10px 14px; }
-    .pill:active,.primary:active,.cta:active { transform:scale(.97); }
-    .hero { display:grid; grid-template-columns:1fr 1fr; min-height:440px; margin:20px 0 26px; border:1px solid var(--line); background:var(--paper); overflow:hidden; }
-    .hero-copy { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:clamp(24px,5vw,64px); }
-    .eyebrow { font-size:11px; font-weight:bold; letter-spacing:2.5px; text-transform:uppercase; }
-    h1,h2,.product-name { font-family:Georgia,"Times New Roman",serif; font-weight:normal; }
-    .hero h1 { margin:20px 0; font-size:clamp(48px,7vw,84px); line-height:.92; letter-spacing:-3px; color:var(--navy); }
-    .hero-copy p { max-width:350px; color:var(--muted); line-height:1.7; font-size:14px; }
-    .hero-art { min-height:380px; background:#e9e6df; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-    .hero-art img { display:block; width:100%; height:100%; min-height:380px; object-fit:contain; padding:12px; }
-    .cta,.primary { display:inline-flex; justify-content:center; align-items:center; border:0; background:var(--navy); color:white; padding:14px 20px; font-weight:bold; }
-    .cta { margin-top:24px; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
-    .campaign { display:grid; grid-template-columns:.8fr 1.2fr; gap:20px; align-items:center; margin:24px 0 42px; padding:clamp(20px,4vw,38px); background:#e8edf4; border:1px solid #d7dfeb; }
-    .campaign h2 { margin:12px 0; font-size:clamp(34px,5vw,58px); line-height:.98; }
-    .campaign p { max-width:330px; color:var(--muted); line-height:1.7; font-size:13px; }
-    .campaign-image { min-height:250px; display:flex; justify-content:center; align-items:center; background:#f1f0eb; }
-    .campaign-image img { width:100%; height:100%; min-height:250px; object-fit:contain; padding:10px; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:12px; margin:28px 0 18px; }
-    h2 { font-size:clamp(30px,4vw,44px); }
-    .muted { color:var(--muted); font-size:14px; line-height:1.6; }
-    .products { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-    .product { background:white; border:1px solid var(--line); overflow:hidden; }
-    .photo { position:relative; aspect-ratio:4/4.6; display:flex; align-items:center; justify-content:center; background:#eeede8; }
-    .photo img { width:100%; height:100%; object-fit:contain; padding:12px; }
-    .tag { position:absolute; top:12px; left:12px; padding:7px 10px; background:var(--navy); color:white; font-size:10px; letter-spacing:1px; }
-    .heart { position:absolute; top:10px; right:10px; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:white; color:var(--navy); font-size:23px; }
-    .heart.saved { color:#b32955; }
-    .details { padding:18px; }
-    .product-name { font-size:26px; margin-bottom:8px; }
-    .price { color:var(--navy); font-weight:bold; font-size:20px; }
-    .colour-label { margin:15px 0 8px; color:var(--muted); font-size:13px; }
-    .swatches { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0; }
-    .swatch { width:29px; height:29px; border-radius:50%; border:1px solid #aaa; }
-    .swatch.selected { outline:2px solid var(--navy); outline-offset:3px; }
-    select { width:100%; margin:8px 0; padding:12px; border:1px solid var(--line); border-radius:8px; background:white; color:var(--navy); }
-    .primary { width:100%; min-height:46px; margin-top:6px; border-radius:3px; }
-    .panel { margin-top:24px; padding:clamp(20px,4vw,36px); border:1px solid var(--line); background:white; }
-    .panel p { margin-top:10px; }
-    .socials { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-    .social { display:inline-flex; padding:12px 16px; border-radius:30px; color:white; font-weight:bold; font-size:14px; }
-    .ig { background:#873e76; } .wa { background:#18774e; }
-    footer { margin-top:36px; padding:32px 16px; background:var(--navy); color:white; text-align:center; }
-    footer p { margin:9px 0 0; color:#ffffffd9; font-size:13px; }
-    .overlay { position:fixed; inset:0; z-index:40; display:flex; justify-content:flex-end; background:#14213c88; }
-    .drawer { width:min(420px,100%); height:100%; overflow:auto; padding:20px; background:var(--cream); }
-    .drawer-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
-    .line { padding:15px 0; border-bottom:1px solid var(--line); }
-    .qty { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:10px; }
-    .qty button { min-width:40px; padding:9px 13px; border:1px solid var(--line); border-radius:7px; background:white; color:var(--navy); }
-    .empty { padding:20px; background:#e8edf4; color:var(--muted); }
-    #toast { position:fixed; z-index:60; bottom:20px; left:50%; transform:translateX(-50%); max-width:90%; padding:12px 18px; border-radius:24px; background:var(--navy); color:white; font-size:13px; text-align:center; }
-    @media(max-width:650px) {
-      .hero { grid-template-columns:1fr; }
-      .hero-copy { padding:30px 22px 22px; }
-      .hero-art,.hero-art img { min-height:300px; }
-      .hero h1 { font-size:56px; }
-      .campaign { grid-template-columns:1fr; }
-      .products { grid-template-columns:1fr; gap:16px; }
-      .photo { aspect-ratio:4/4.2; }
-      .logo { font-size:20px; }
-      .pill { padding:9px 10px; }
-      .nav { min-height:60px; }
-    }
-    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+    :root{--paper:#f3efe6;--ink:#171a1d;--navy:#17283e;--navy2:#263b55;--pink:#d9b5b6;--pinkdeep:#9f6e76;--line:rgba(23,26,29,.18);--muted:#77746e;--white:#fffdf8;--mono:'DM Mono',monospace;--sans:'DM Sans',Arial,sans-serif;--serif:'Playfair Display',Georgia,serif;--shadow:0 22px 55px rgba(23,26,29,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,a,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{cursor:pointer}img{display:block;max-width:100%}.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:10px}.serif{font-family:var(--serif)}.wrap{width:min(1320px,calc(100% - 56px));margin:auto}.announcement{background:var(--navy);color:var(--paper);text-align:center;padding:9px 14px;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase}.site-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 max(28px,calc((100vw - 1320px)/2));position:relative;z-index:20;background:var(--paper)}.brand{font:600 19px var(--sans);letter-spacing:.18em;white-space:nowrap}.brand small{display:block;font:9px var(--mono);letter-spacing:.28em;margin-top:4px;color:var(--muted)}.nav{display:flex;gap:34px;align-items:center}.nav a,.nav button{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;background:none;border:0;padding:10px 0}.nav a:hover,.nav button:hover{opacity:.55}.header-actions{display:flex;gap:18px;align-items:center}.icon-btn{border:0;background:transparent;padding:8px 0;display:flex;align-items:center;gap:7px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}.count{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--navy);color:white;font:9px var(--mono)}.menu-toggle{display:none;background:none;border:0;font-size:23px}.hero{min-height:650px;background:var(--navy);color:var(--paper);position:relative;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr}.hero-copy{padding:90px 8% 75px max(28px,calc((100vw - 1320px)/2));display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}.eyebrow{font:10px var(--mono);letter-spacing:.19em;text-transform:uppercase;opacity:.8}.hero h1{font:500 clamp(58px,8vw,118px)/.88 var(--serif);letter-spacing:-.055em;margin:34px 0 26px;max-width:680px}.hero h1 em{font-weight:500}.hero-sub{font-size:13px;line-height:1.8;max-width:340px;color:rgba(243,239,230,.74)}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 19px;border:1px solid currentColor;background:transparent;color:inherit;text-transform:uppercase;letter-spacing:.12em;font:10px var(--mono);transition:.2s}.btn:hover{background:var(--paper);color:var(--navy);border-color:var(--paper)}.btn.fill{background:var(--paper);color:var(--navy);border-color:var(--paper)}.btn.fill:hover{background:transparent;color:var(--paper)}.hero-image{min-height:650px;position:relative;background:#d9d5cc}.hero-image img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;inset:0;filter:saturate(.78)}.hero-image:after{content:'THE WINTER ARCHIVE / 2026';position:absolute;bottom:28px;right:28px;color:white;font:10px var(--mono);letter-spacing:.18em;text-shadow:0 1px 8px #000}.hero-index{position:absolute;left:0;bottom:27px;font:10px var(--mono);letter-spacing:.16em;opacity:.72}.ticker{overflow:hidden;background:#e5dfd3;border-bottom:1px solid var(--line);border-top:1px solid var(--line);white-space:nowrap;padding:13px 0}.ticker-inner{display:inline-block;min-width:100%;animation:marquee 28s linear infinite;font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase}.ticker span{padding:0 32px}.ticker b{font-weight:400;color:var(--pinkdeep)}@keyframes marquee{to{transform:translateX(-45%)}}.section{padding:100px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:40px}.section-kicker{font:10px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}.section-title{font:500 clamp(42px,6vw,74px)/.96 var(--serif);letter-spacing:-.04em;margin:12px 0 0}.section-note{font-size:12px;line-height:1.7;color:var(--muted);max-width:270px}.campaign-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.campaign-card{min-height:520px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px}.campaign-men{background:var(--navy);color:var(--paper)}.campaign-women{background:#d8b5b5;color:#241d1e}.campaign-card .campaign-top{display:flex;justify-content:space-between;gap:12px;font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;position:relative;z-index:2}.campaign-card h3{font:500 clamp(52px,7vw,92px)/.83 var(--serif);letter-spacing:-.06em;margin:0;position:relative;z-index:2}.campaign-card p{font-size:12px;line-height:1.7;max-width:240px;position:relative;z-index:2}.campaign-card .campaign-bottom{display:flex;justify-content:space-between;align-items:end;position:relative;z-index:2}.campaign-card .btn{border-color:currentColor}.campaign-card .btn:hover{background:var(--paper);color:var(--ink)}.campaign-art{position:absolute;inset:0;opacity:.56;pointer-events:none}.campaign-art img{height:100%;width:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.7}.campaign-men .campaign-art:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,40,62,.9),rgba(23,40,62,.2))}.campaign-women .campaign-art{inset:12% 7% 10% 30%;opacity:.23;border:1px solid rgba(36,29,30,.35);display:grid;place-items:center}.dress-placeholder{position:absolute;inset:12% 7% 10% 30%;border:1px solid rgba(36,29,30,.3);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:rgba(36,29,30,.65)}.dress-placeholder .placeholder-inner{max-width:230px}.dress-placeholder strong{display:block;font:italic 40px var(--serif);font-weight:500;line-height:1.05;margin:18px 0}.dress-placeholder span{font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}.archive-label{position:absolute;bottom:28px;left:28px;writing-mode:vertical-rl;transform:rotate(180deg);font:9px var(--mono);letter-spacing:.18em;opacity:.7;z-index:2}.products-section{background:#e8e3d9}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}.product-card{min-width:0}.product-photo{aspect-ratio:4/5;background:#d4d0c8;position:relative;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}.product-card:hover .product-photo img{transform:scale(1.035)}.product-index{position:absolute;top:14px;left:14px;background:var(--paper);padding:7px 9px;font:9px var(--mono);letter-spacing:.12em}.heart{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(243,239,230,.92);display:grid;place-items:center;font-size:18px;color:var(--ink)}.heart.active{color:#9f3548}.product-info{padding:17px 2px}.product-title-row{display:flex;justify-content:space-between;gap:12px;align-items:start}.product-name{font:500 22px var(--serif);margin:0}.product-price{font:11px var(--mono);white-space:nowrap;padding-top:5px}.product-desc{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 14px}.option-label{display:flex;justify-content:space-between;align-items:center;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:13px 0 8px;color:#595750}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:24px;height:24px;border:1px solid rgba(0,0,0,.25);border-radius:50%;padding:2px;background:transparent;position:relative}.swatch span{display:block;width:100%;height:100%;border-radius:50%;background:var(--swatch)}.swatch.selected{outline:1px solid var(--ink);outline-offset:3px}.size-options{display:flex;gap:6px;flex-wrap:wrap}.size-chip{min-width:35px;height:29px;border:1px solid var(--line);background:transparent;font:9px var(--mono)}.size-chip.selected{background:var(--navy);color:var(--paper);border-color:var(--navy)}.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:17px}.product-actions .btn{padding:12px 8px;font-size:9px;color:var(--ink);border-color:var(--ink)}.product-actions .btn.primary{background:var(--navy);color:var(--paper);border-color:var(--navy)}.product-actions .btn:hover{background:var(--pink);color:var(--ink);border-color:var(--pink)}.text-link{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:4px;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase}.women-section{background:#d9b7b7;padding:100px 0}.women-feature{display:grid;grid-template-columns:.95fr 1.05fr;min-height:530px;background:#ead5d1}.women-copy{padding:65px 8%;display:flex;flex-direction:column;justify-content:center}.women-copy h2{font:500 clamp(56px,7vw,88px)/.86 var(--serif);letter-spacing:-.06em;margin:24px 0}.women-copy p{font-size:12px;line-height:1.8;max-width:340px;color:#594b4a}.women-image-slot{background:#c99fa0;position:relative;display:grid;place-items:center;min-height:400px;overflow:hidden}.women-image-slot:before,.women-image-slot:after{content:'';position:absolute;border:1px solid rgba(45,31,32,.28);width:70%;height:76%;transform:rotate(-7deg)}.women-image-slot:after{transform:rotate(7deg);width:64%;height:70%}.women-image-slot .slot-copy{position:relative;z-index:1;text-align:center;padding:25px;max-width:280px}.slot-copy strong{display:block;font:italic 43px var(--serif);font-weight:500;margin:15px 0}.slot-copy small{font:9px var(--mono);letter-spacing:.15em;text-transform:uppercase;line-height:1.8}.women-copy .btn{align-self:flex-start;color:#332526;border-color:#332526;margin-top:18px}.women-copy .btn:hover{background:#332526;color:#ead5d1}.about-section{background:var(--navy);color:var(--paper)}.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center}.about-statement{font:500 clamp(40px,5vw,65px)/1.02 var(--serif);letter-spacing:-.04em;margin:0}.about-text{font-size:13px;line-height:1.9;color:rgba(243,239,230,.74);max-width:430px}.about-text .mono{color:var(--paper);display:block;margin-bottom:18px}.contact-section{padding:80px 0}.contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}.contact-box{border-top:1px solid var(--line);padding-top:18px}.contact-box h4{font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;margin:0 0 18px}.contact-box a,.contact-box p{font-size:12px;line-height:1.9;color:var(--muted);margin:0}.contact-box a:hover{color:var(--ink)}footer{background:#e5dfd3;padding:25px 0;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6f6b64}.footer-links{display:flex;gap:18px}.footer-links a:hover{color:var(--ink)}
+    .overlay{position:fixed;inset:0;background:rgba(10,15,20,.48);z-index:50;opacity:0;visibility:hidden;transition:.25s}.overlay.open{opacity:1;visibility:visible}.drawer{position:fixed;z-index:51;right:0;top:0;height:100dvh;width:min(470px,100%);background:var(--paper);transform:translateX(102%);transition:transform .3s ease;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.drawer-head{padding:23px 25px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.drawer-head h3{font:500 29px var(--serif);margin:0}.close-btn{border:0;background:none;font-size:25px}.drawer-body{padding:20px 25px;overflow:auto;flex:1}.drawer-foot{padding:20px 25px;border-top:1px solid var(--line)}.cart-row{display:grid;grid-template-columns:82px 1fr auto;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-row img{width:82px;height:100px;object-fit:cover;background:#ddd}.cart-row h4{font:500 18px var(--serif);margin:0 0 6px}.cart-row p{font:9px var(--mono);line-height:1.7;color:var(--muted);margin:0}.cart-row strong{font:11px var(--mono)}.cart-controls{display:flex;align-items:center;gap:9px;margin-top:10px}.cart-controls button{width:25px;height:25px;border:1px solid var(--line);background:transparent}.remove{border:0!important;text-decoration:underline;font:9px var(--mono);width:auto!important}.total-row{display:flex;justify-content:space-between;font:11px var(--mono);margin-bottom:16px}.checkout-btn{width:100%;background:var(--navy);color:var(--paper);border:1px solid var(--navy);padding:15px;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase}.checkout-btn:hover{background:transparent;color:var(--navy)}.empty-state{text-align:center;padding:60px 15px;color:var(--muted);font-size:12px;line-height:1.8}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--navy);color:var(--paper);padding:13px 18px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:18px;background:rgba(10,15,20,.6)}.modal.open{display:grid}.modal-panel{width:min(480px,100%);background:var(--paper);padding:28px;position:relative}.modal-panel h3{font:500 34px var(--serif);margin:0 0 10px}.modal-panel p{font-size:12px;line-height:1.7;color:var(--muted)}.modal-panel input{width:100%;padding:13px;border:1px solid var(--line);background:transparent;margin:8px 0 13px}.size-guide{width:100%;border-collapse:collapse;margin-top:20px;font:10px var(--mono)}.size-guide td,.size-guide th{padding:11px 7px;border-bottom:1px solid var(--line);text-align:left}
+    @media(max-width:900px){.hero{grid-template-columns:1fr .85fr;min-height:560px}.hero-copy{padding:70px 25px}.hero-image{min-height:560px}.campaign-card{min-height:450px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.women-feature{grid-template-columns:1fr 1fr}.about-layout{gap:5%}}
+    @media(max-width:650px){.wrap{width:calc(100% - 32px)}.announcement{font-size:8px}.site-header{height:66px;padding:0 16px}.brand{font-size:16px}.brand small{font-size:8px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:65px;left:0;right:0;background:var(--paper);padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:12px}.nav.open{display:flex}.header-actions{gap:12px}.icon-btn span:not(.count){display:none}.hero{display:flex;flex-direction:column;min-height:0}.hero-copy{padding:68px 22px 52px;min-height:420px}.hero h1{font-size:68px;margin:27px 0 20px}.hero-image{min-height:380px}.hero-index{display:none}.section{padding:70px 0}.section-head{display:block;margin-bottom:26px}.section-note{margin-top:15px}.campaign-grid{grid-template-columns:1fr;gap:12px}.campaign-card{min-height:460px;padding:22px}.campaign-card h3{font-size:78px}.product-grid{grid-template-columns:1fr 1fr;gap:25px 11px}.product-name{font-size:19px}.product-desc{font-size:10px}.product-actions{grid-template-columns:1fr;gap:6px}.product-actions .btn{padding:11px 5px}.product-photo{aspect-ratio:3/4}.women-section{padding:70px 0}.women-feature{grid-template-columns:1fr}.women-copy{padding:48px 25px}.women-image-slot{min-height:340px}.about-layout{grid-template-columns:1fr;gap:30px}.contact-grid{grid-template-columns:1fr 1fr;gap:26px 16px}.contact-box:last-child{grid-column:1/-1}.footer-inner{flex-direction:column;align-items:flex-start}.footer-links{flex-wrap:wrap}.dress-placeholder{inset:10% 5%}.campaign-women .campaign-art{inset:10% 5%}.archive-label{left:18px;bottom:20px}}
+    @media(max-width:390px){.product-grid{grid-template-columns:1fr}.product-actions{grid-template-columns:1fr 1fr}.hero h1{font-size:60px}.header-actions{gap:9px}}
   </style>
 </head>
 <body>
-  <div class="announcement">THE WINTER ARCHIVE · THE SUBTLE CO.</div>
-  <header>
-    <div class="wrap nav">
-      <a class="logo" href="#top">THE SUBTLE CO.</a>
-      <div class="actions">
-        <button class="pill" type="button" onclick="openDrawer('wish')" aria-label="Open wishlist">♡ <span id="wishCount">0</span></button>
-        <button class="pill" type="button" onclick="openDrawer('cart')" aria-label="Open shopping bag">Bag <span id="cartCount">0</span></button>
-      </div>
+  <div class="announcement">THE WINTER ARCHIVE — OPEN FOR ORDERS · INDIA</div>
+  <header class="site-header">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <a class="brand" href="#home">THE SUBTLE CO.<small>SUBTLE BY DESIGN</small></a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#men">Men</a><a href="#women">Women</a><a href="#about">The Story</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="wishlistOpen" aria-label="Open wishlist"><svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 8.8 2.4Z"/></svg><span>Saved</span><b class="count" id="wishCount">0</b></button>
+      <button class="icon-btn" id="cartOpen" aria-label="Open shopping bag"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.2 12H5.2L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Bag</span><b class="count" id="cartCount">0</b></button>
     </div>
   </header>
 
-  <main class="wrap" id="top">
+  <main id="home">
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow">MEN / 001</div>
-        <h1>THE<br>WINTER<br>ARCHIVE.</h1>
-        <p>Everyday essentials. Clean silhouettes. A new perspective on everyday style.</p>
-        <a class="cta" href="#shop">Explore men's collection →</a>
+        <div class="eyebrow">An independent clothing label · Est. 2026</div>
+        <h1>THE<br><em>WINTER</em><br>ARCHIVE.</h1>
+        <p class="hero-sub">Everyday pieces. Considered details. A quieter kind of statement. Explore the first archive from THE SUBTLE CO.</p>
+        <div class="hero-actions"><a class="btn fill" href="#men">Explore the archive <span>↗</span></a><a class="btn" href="#campaigns">View campaigns <span>↘</span></a></div>
+        <div class="hero-index">VOL. 01 &nbsp; / &nbsp; 2026—27</div>
       </div>
-      <div class="hero-art">
-        <img src="images/IMG_20261212_002138.png" alt="THE SUBTLE CO. men's collection — Ribbed Henley">
-      </div>
+      <div class="hero-image"><img src="images/IMG_20261212_002138.png" alt="THE SUBTLE CO. men's ribbed Henley collection" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#9a9a91,#333d4b)'" /></div>
     </section>
+    <div class="ticker"><div class="ticker-inner"><span>THE WINTER ARCHIVE</span><b>✳</b><span>SUBTLE BY DESIGN</span><b>✳</b><span>CAMPAIGN / 001</span><b>✳</b><span>MADE FOR EVERYDAY</span><b>✳</b><span>THE WINTER ARCHIVE</span><b>✳</b><span>SUBTLE BY DESIGN</span><b>✳</b><span>CAMPAIGN / 001</span><b>✳</b><span>MADE FOR EVERYDAY</span></div></div>
 
-    <section class="campaign">
-      <div>
-        <div class="eyebrow">CAMPAIGN / 001</div>
-        <h2>REFINED.<br>EFFORTLESS.<br>SUBTLE.</h2>
-        <p>A collection built around everyday essentials, considered colours and effortless style.</p>
-        <a class="cta" href="#shop">Discover the edit →</a>
-      </div>
-      <div class="campaign-image">
-        <img src="images/IMG_20261218_132749.png" alt="THE SUBTLE CO. men's Quilted Hooded Jacket">
-      </div>
-    </section>
-
-    <section id="shop">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">NEW ARRIVALS · MEN</div>
-          <h2>Men's Collection</h2>
-          <p class="muted">The latest drop from THE SUBTLE CO.</p>
-        </div>
-      </div>
-      <div class="products" id="products"></div>
-    </section>
-
-    <section class="panel" id="about">
-      <div class="eyebrow">OUR STORY</div>
-      <h2>About THE SUBTLE CO.</h2>
-      <p class="muted">A modern clothing label inspired by clean silhouettes, versatile colours and effortless everyday fashion.</p>
-      <p><strong>Refined. Effortless. Subtle.</strong></p>
-    </section>
-
-    <section class="panel" id="size-guide">
-      <div class="eyebrow">SHOPPING HELP</div>
-      <h2>Size Guide</h2>
-      <p class="muted">Choose your size on each product card. For exact garment measurements or fit questions, message us before ordering.</p>
-    </section>
-
-    <section class="panel" id="contact">
-      <div class="eyebrow">STAY CONNECTED</div>
-      <h2>Men's Community</h2>
-      <p class="muted">Follow the latest drops or contact us for orders and product questions.</p>
-      <div class="socials">
-        <a class="social ig" href="https://www.instagram.com/subtle.co.2/" target="_blank" rel="noopener">Instagram · @Subtle.co.2</a>
-        <a class="social wa" href="https://wa.me/919588230318" target="_blank" rel="noopener">WhatsApp · 9588230318</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <strong>THE SUBTLE CO.</strong>
-    <p>Refined. Effortless. Subtle.</p>
-    <p>© THE SUBTLE CO.</p>
-  </footer>
-
-  <div class="overlay" id="overlay" hidden>
-    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-      <div class="drawer-head">
-        <h2 id="drawerTitle">Shopping Bag</h2>
-        <button class="pill" type="button" onclick="closeDrawer()" aria-label="Close drawer">✕</button>
-      </div>
-      <div id="drawerBody"></div>
-    </aside>
-  </div>
-  <div id="toast" role="status" hidden></div>
-
-  <script>
-    "use strict";
-
-    // Keep this UPI ID only if it is still the correct payment ID for your store.
-    const UPI_ID = "shilapi@ptyes";
-    const WHATSAPP_NUMBER = "919588230318";
-
-    const products = [
-      {
-        id:"henley",
-        name:"Ribbed Henley",
-        price:299,
-        sizes:["S","M","L","XL","XXL"],
-        colours:[
-          {name:"Charcoal Grey",hex:"#41444a",image:"images/IMG_20261212_002138.png",stock:3},
-          {name:"Navy Blue",hex:"#182b4d",image:"images/IMG_20261212_002127.png",stock:3},
-          {name:"Burgundy",hex:"#702735",image:"images/IMG_20261212_002102.png",stock:3},
-          {name:"Pure White",hex:"#ffffff",image:"images/IMG_20261212_002115.png",stock:3}
-        ]
-      },
-      {
-        id:"jacket",
-        name:"Quilted Hooded Jacket",
-        price:499,
-        sizes:["L"],
-        colours:[
-          {name:"Deep Teal",hex:"#174b50",image:"images/IMG_20261218_132749.png",stock:1}
-        ]
-      }
-    ];
-
-    const $ = id => document.getElementById(id);
-    const readStorage = key => {
-      try {
-        const value = JSON.parse(localStorage.getItem(key) || "[]");
-        return Array.isArray(value) ? value : [];
-      } catch (error) {
-        return [];
-      }
-    };
-
-    let cart = readStorage("subtleCart").filter(item =>
-      item && products.some(product => product.id === item.id) &&
-      Number.isInteger(item.qty) && item.qty > 0 &&
-      Number.isFinite(item.price) && typeof item.key === "string"
-    );
-    let wishlist = readStorage("subtleWish").filter(id =>
-      typeof id === "string" && products.some(product => product.id === id)
-    );
-    let selectedColour = {};
-    let selectedSize = {};
-    let drawerMode = "cart";
-    let toastTimer = null;
-    let lastFocus = null;
-
-    function updateCounts() {
-      $("cartCount").textContent = cart.reduce((sum,item) => sum + item.qty, 0);
-      $("wishCount").textContent = wishlist.length;
-    }
-
-    function saveStore() {
-      try {
-        localStorage.setItem("subtleCart", JSON.stringify(cart));
-        localStorage.setItem("subtleWish", JSON.stringify(wishlist));
-      } catch (error) {
-        // The shop still works for this visit if browser storage is unavailable.
-      }
-      updateCounts();
-    }
-
-    function notify(message) {
-      $("toast").textContent = message;
-      $("toast").hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { $("toast").hidden = true; }, 2200);
-    }
-
-    function renderProducts() {
-      const root = $("products");
-      root.innerHTML = "";
-
-      products.forEach(product => {
-        const colourIndex = Number.isInteger(selectedColour[product.id]) ? selectedColour[product.id] : 0;
-        const colour = product.colours[colourIndex] || product.colours[0];
-        const saved = wishlist.includes(product.id);
-        const card = document.createElement("article");
-        card.className = "product";
-
-        const swatches = product.colours.map((item,index) =>
-          '<button type="button" class="swatch '+(index === colourIndex ? "selected" : "")+'" '+
-          'style="background:'+item.hex+'" title="'+item.name+'" aria-label="Choose '+item.name+'" '+
-          'aria-pressed="'+(index === colourIndex)+'" onclick="chooseColour(\''+product.id+'\','+index+')"></button>'
-        ).join("");
-
-        const sizes = product.sizes.map(size =>
-          '<option value="'+size+'" '+((selectedSize[product.id] || product.sizes[0]) === size ? "selected" : "")+'>Size '+size+'</option>'
-        ).join("");
-
-        card.innerHTML =
-          '<div class="photo">'+
-            '<img src="'+colour.image+'" alt="'+product.name+' — '+colour.name+'" loading="lazy">'+
-            '<span class="tag">NEW DROP</span>'+
-            '<button type="button" class="heart '+(saved ? "saved" : "")+'" aria-label="Toggle wishlist" aria-pressed="'+saved+'" onclick="toggleWishlist(\''+product.id+'\')">'+(saved ? "♥" : "♡")+'</button>'+
-          '</div>'+
-          '<div class="details">'+
-            '<div class="product-name">'+product.name+'</div>'+
-            '<div class="price">₹'+product.price+'</div>'+
-            '<p class="colour-label">Colour: <strong>'+colour.name+'</strong></p>'+
-            '<div class="swatches">'+swatches+'</div>'+
-            '<select aria-label="Choose size for '+product.name+'" onchange="chooseSize(\''+product.id+'\',this.value)">'+sizes+'</select>'+
-            '<button type="button" class="primary" onclick="addToCart(\''+product.id+'\')">Add to Bag +</button>'+
-          '</div>';
-
-        root.appendChild(card);
-      });
-      updateCounts();
-    }
-
-    function chooseColour(id,index) {
-      const product = products.find(item => item.id === id);
-      if (!product || !product.colours[index]) return;
-      selectedColour[id] = index;
-      renderProducts();
-    }
-
-    function chooseSize(id,size) {
-      const product = products.find(item => item.id === id);
-      if (product && product.sizes.includes(size)) selectedSize[id] = size;
-    }
-
-    function toggleWishlist(id) {
-      if (!products.some(product => product.id === id)) return;
-      wishlist = wishlist.includes(id) ? wishlist.filter(item => item !== id) : [...wishlist,id];
-      saveStore();
-      renderProducts();
-      if (!$("overlay").hidden && drawerMode === "wish") renderDrawer();
-      notify(wishlist.includes(id) ? "Saved to wishlist" : "Removed from wishlist");
-    }
-
-    function addToCart(id) {
-      const product = products.find(item => item.id === id);
-      if (!product) return;
-      const index = Number.isInteger(selectedColour[id]) ? selectedColour[id] : 0;
-      const colour = product.colours[index];
-      const size = selectedSize[id] || product.sizes[0];
-      const key = id+"-"+index+"-"+size;
-      const sameColourCount = cart.filter(item => item.id === id && item.colour === colour.name)
-        .reduce((sum,item) => sum + item.qty, 0);
-
-      if (sameColourCount >= colour.stock) {
-        notify("Stock limit reached");
-        return;
-      }
-
-      const existing = cart.find(item => item.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          key:key, id:id, name:product.name, colour:colour.name, size:size,
-          price:product.price, image:colour.image, qty:1, stock:colour.stock
-        });
-      }
-      saveStore();
-      notify("Added to your bag");
-    }
-
-    function openDrawer(mode) {
-      lastFocus = document.activeElement;
-      drawerMode = mode === "wish" ? "wish" : "cart";
-      $("overlay").hidden = false;
-      document.body.style.overflow = "hidden";
-      renderDrawer();
-      $("overlay").querySelector("button").focus();
-    }
-
-    function closeDrawer() {
-      $("overlay").hidden = true;
-      document.body.style.overflow = "";
-      if (lastFocus && lastFocus.isConnected) lastFocus.focus();
-    }
-
-    function cartTotal() {
-      return cart.reduce((sum,item) => sum + item.price * item.qty, 0);
-    }
-
-    function changeQuantity(key,delta) {
-      const item = cart.find(entry => entry.key === key);
-      if (!item) return;
-
-      if (delta > 0) {
-        const count = cart.filter(entry => entry.id === item.id && entry.colour === item.colour)
-          .reduce((sum,entry) => sum + entry.qty, 0);
-        if (count >= item.stock) {
-          notify("Stock limit reached");
-          return;
-        }
-      }
-
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(entry => entry.key !== key);
-      saveStore();
-      renderDrawer();
-    }
-
-    function removeFromCart(key) {
-      cart = cart.filter(item => item.key !== key);
-      saveStore();
-      renderDrawer();
-    }
-
-    function renderDrawer() {
-      const body = $("drawerBody");
-      body.innerHTML = "";
-      $("drawerTitle").textContent = drawerMode === "wish" ? "Wishlist" : "Shopping Bag";
-
-      if (drawerMode === "wish") {
-        if (!wishlist.length) {
-          body.innerHTML = '<p class="empty">Your wishlist is empty.</p>';
-          return;
-        }
-        wishlist.forEach(id => {
-          const product = products.find(item => item.id === id);
-          if (!product) return;
-          const row = document.createElement("div");
-          row.className = "line";
-          row.innerHTML = '<strong>'+product.name+'</strong><p class="muted">₹'+product.price+'</p>'+
-            '<button class="pill" type="button" onclick="toggleWishlist(\''+id+'\')">Remove ♥</button>';
-          body.appendChild(row);
-        });
-        return;
-      }
-
-      if (!cart.length) {
-        body.innerHTML = '<p class="empty">Your shopping bag is empty.</p>';
-        return;
-      }
-
-      cart.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "line";
-        row.innerHTML =
-          '<strong>'+item.name+'</strong>'+
-          '<p class="muted">'+item.colour+' · Size '+item.size+'</p>'+
-          '<p>₹'+item.price+' × '+item.qty+' = <strong>₹'+(item.price*item.qty)+'</strong></p>'+
-          '<div class="qty">'+
-            '<button type="button" onclick="changeQuantity(\''+item.key+'\',-1)">−</button>'+
-            '<span>'+item.qty+'</span>'+
-            '<button type="button" onclick="changeQuantity(\''+item.key+'\',1)">+</button>'+
-            '<button type="button" onclick="removeFromCart(\''+item.key+'\')">Remove</button>'
+    <section class="section" id="campaigns">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-kicker">01 — The campaigns</div><h2 class="section-title">Two sides. One point of view.</h2></div><p class="section-note">Explore the current men's archive and the women's campaign space. Each collection has its own visual language.</p></div>
+        <div class="campaign-grid">
+          <article class="campaign-card campaign-men">
+            <div class="campaign-art"><img src="images/IMG_20261218_132749.png" alt="Men's winter jacket campaign" onerror="this.style.display='none'" /></div>
+            <div class="campaign-top"><span>CAMPAIGN / 001</span><span>THE WINTER EDIT</span></div>
+            <div><span class="mono">01 / THE SUBTLE CO.</span><h3>MEN<br>/ 001</h3><p>Clean layers. Strong silhouettes. Everyday essentials, without the noise.</p></div>
+            <div class="campaign-bottom"><a class="btn" href="#men">Explore me
