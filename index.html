@@ -5,939 +5,245 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Subtle Co. | Modern clothing for men and women</title>
 <meta name="description" content="Refined, effortless everyday clothing for men and women. Delivery all over India.">
-
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-margin:0;
-font:16px/1.6 Inter,Arial,sans-serif;
---bg:#eef2f8;
---ink:#172942;
---accent:#263f64;
---soft:#dce5f1;
-background:var(--bg);
-color:var(--ink)
-}
-body.women{
---bg:#fbf0f2;
---ink:#472d39;
---accent:#8c4964;
---soft:#f1dce3
-}
+body{margin:0;font:16px/1.6 Inter,Arial,sans-serif;--bg:#eef2f8;--ink:#172942;--accent:#263f64;--soft:#dce5f1;background:var(--bg);color:var(--ink)}
+body.women{--bg:#fbf0f2;--ink:#472d39;--accent:#8c4964;--soft:#f1dce3}
 [hidden]{display:none!important}
-h1,h2,h3{
-font-family:'Cormorant Garamond',Georgia,serif;
-line-height:1.15;
-margin:12px 0
-}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15;margin:12px 0}
 h1{font-size:clamp(40px,9vw,80px)}
 a{color:inherit}
 button,input,select,textarea{font:inherit}
-button,.btn{
-border:0;
-background:var(--accent);
-color:#fff;
-padding:10px 16px;
-border-radius:999px;
-cursor:pointer;
-font-size:14px;
-text-decoration:none;
-display:inline-block
-}
-button:active,.btn:active{transform:scale(.97)}
+button,.btn{border:0;background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
 .alt{background:var(--soft);color:var(--ink)}
-input,select,textarea{
-padding:11px 14px;
-border:1px solid #bbb;
-border-radius:14px;
-background:#fff;
-color:#222;
-width:100%
-}
-.row{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-align-items:center
-}
+input,select,textarea{padding:11px 14px;border:1px solid #bbb;border-radius:14px;background:#fff;color:#222;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .center{justify-content:center}
-header{
-position:sticky;
-top:0;
-z-index:5;
-background:var(--bg);
-padding:10px 4%;
-border-bottom:1px solid var(--soft);
-justify-content:space-between
-}
-.brand img{
-width:40px;
-height:40px;
-border-radius:50%;
-vertical-align:middle;
-margin-right:8px
-}
-.brand{
-font-family:Cinzel,Georgia,serif;
-letter-spacing:.18em;
-font-weight:700
-}
-main{
-max-width:1100px;
-margin:auto;
-padding:16px 4%
-}
-.gate{
-min-height:100vh;
-display:grid;
-place-content:center;
-text-align:center;
-padding:24px
-}
-.box{
-background:var(--soft);
-border-radius:18px;
-padding:20px;
-margin-bottom:24px
-}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 4%;border-bottom:1px solid var(--soft);justify-content:space-between}
+.brand img{width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-right:8px}
+.brand{font-family:Cinzel,Georgia,serif;letter-spacing:.18em;font-weight:700}
+main{max-width:1100px;margin:auto;padding:16px 4%}
+.gate{min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px}
+.box{background:var(--soft);border-radius:18px;padding:20px;margin-bottom:24px}
 .center-text{text-align:center}
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));
-gap:20px;
-margin-bottom:30px
-}
-.product{
-background:#fff;
-color:#222;
-border-radius:18px;
-overflow:hidden;
-padding-bottom:14px
-}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:20px;margin-bottom:30px}
+.product{background:#fff;color:#222;border-radius:18px;overflow:hidden;padding-bottom:14px}
 .product>div{padding:0 14px}
+.product>.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0}
+.slides img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:contain;background:#eee;scroll-snap-align:start;cursor:zoom-in}
 .product .row{margin-top:8px}
 .product select{width:auto;padding:8px}
-.swatch{
-width:30px;
-height:30px;
-padding:0;
-border:2px solid #aaa
-}
-.swatch.on{
-outline:2px solid var(--accent);
-outline-offset:2px
-}
-.panel{
-position:fixed;
-inset:0;
-background:#0008;
-z-index:20;
-display:flex;
-justify-content:flex-end
-}
-.drawer{
-width:min(420px,100%);
-height:100%;
-overflow:auto;
-background:var(--bg);
-padding:18px
-}
-.item{
-display:flex;
-gap:12px;
-background:#fff;
-color:#222;
-border-radius:14px;
-padding:12px;
-margin-bottom:12px
-}
-.item img{
-width:80px;
-height:106px;
-object-fit:cover;
-border-radius:8px
-}
+.swatch{width:30px;height:30px;padding:0;border:2px solid #aaa}
+.panel{position:fixed;inset:0;background:#0008;z-index:20;display:flex;justify-content:flex-end}
+.drawer{width:min(420px,100%);height:100%;overflow:auto;background:var(--bg);padding:18px}
+.item{display:flex;gap:12px;background:#fff;color:#222;border-radius:14px;padding:12px;margin-bottom:12px}
+.item img{width:80px;height:106px;object-fit:cover;border-radius:8px}
 .drawer input,.drawer textarea{margin-bottom:10px}
-.zoom{
-position:fixed;
-inset:0;
-z-index:40;
-background:#000e;
-display:grid;
-place-items:center;
-padding:12px
-}
-.zoom img{max-width:100%;max-height:90vh}
-.notice{
-position:fixed;
-bottom:16px;
-left:50%;
-transform:translateX(-50%);
-z-index:30;
-background:#172942;
-color:#fff;
-padding:12px 18px;
-border-radius:12px;
-width:max-content;
-max-width:90%
-}
-.switch{
-display:flex;
-width:max-content;
-margin:14px auto 0;
-padding:4px;
-border-radius:999px;
-background:var(--soft)
-}
-.switch button{
-min-width:120px;
-background:transparent;
-color:var(--ink)
-}
-.switch button.on{
-background:var(--accent);
-color:#fff
-}
-.emblem{
-position:relative;
-width:min(340px,100%);
-aspect-ratio:1;
-margin:16px auto;
-border-radius:50%;
-overflow:hidden;
-background:#04060f
-}
-.emblem img{
-width:100%;
-height:100%;
-display:block;
-object-fit:cover
-}
-.emblem span{
-position:absolute;
-inset:0;
-display:grid;
-place-content:center;
-padding:18%;
-color:#fff;
-font:500 clamp(20px,5.8vw,28px)/1.6 Cinzel,Georgia,serif;
-text-transform:uppercase;
-letter-spacing:.14em;
-text-shadow:0 2px 6px #000,0 0 18px #000
-}
-.product>.slides{
-display:flex;
-overflow-x:auto;
-scroll-snap-type:x mandatory;
-padding:0
-}
-.slides img{
-flex:0 0 100%;
-width:100%;
-aspect-ratio:3/4;
-object-fit:contain;
-background:#eee;
-scroll-snap-align:start;
-cursor:zoom-in
-}
-.eclipse{
-position:absolute;
-inset:0;
-background:radial-gradient(circle,#04060f 30%,#9cd9ff 32%,#3165ff 36%,#04060f 57%);
-animation:glow 5s ease-in-out infinite
-}
-@keyframes glow{
-0%,100%{transform:scale(1);filter:brightness(1)}
-50%{transform:scale(1.08);filter:brightness(1.3)}
-}
-.petal{
-position:absolute;
-top:-15%;
-width:18px;
-height:28px;
-border-radius:80% 15% 80% 15%;
-background:linear-gradient(135deg,#ffe0ea,#c86c91);
-animation:fall 7s linear infinite
-}
-@keyframes fall{
-0%{transform:translateY(0) rotate(0)}
-100%{transform:translateY(390px) rotate(360deg)}
-}
-@media(prefers-reduced-motion:reduce){
-*{animation-duration:.01ms!important;scroll-behavior:auto!important}
-}
+.zoom{position:fixed;inset:0;z-index:40;background:#000e;display:grid;place-items:center;padding:12px}
+.zoom img{max-width:100%;max-height:95vh}
+.notice{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:30;background:#172942;color:#fff;padding:12px 18px;border-radius:12px;width:max-content;max-width:90%}
+.switch{display:flex;width:max-content;margin:14px auto 0;padding:4px;border-radius:999px;background:var(--soft)}
+.switch button{min-width:120px;background:transparent;color:var(--ink)}
+.switch button.on{background:var(--accent);color:#fff}
+.emblem{position:relative;width:min(340px,100%);aspect-ratio:1;margin:16px auto;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#04060f 55%,var(--accent),#04060f 75%)}
+.emblem span{position:absolute;inset:0;display:grid;place-content:center;padding:18%;color:#fff;font:500 clamp(20px,5.8vw,28px)/1.6 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.14em}
 </style>
 </head>
-
 <body>
-
-<noscript>
-<p>Enable JavaScript to open the collection.</p>
-</noscript>
-
 <div id="gate" class="gate">
-<div class="brand">THE SUBTLE CO.</div>
-<h1>Choose your<br>collection.</h1>
-<p>Refined. Effortless. Subtle.</p>
-<div class="row center">
-<button type="button" onclick="enter('men')"
-style="min-width:130px;background:#263f64">Men</button>
-<button type="button" onclick="enter('women')"
-style="min-width:130px;background:#8c4964">Women</button>
-</div>
+  <div class="brand">THE SUBTLE CO.</div>
+  <h1>Choose your<br>collection.</h1>
+  <p>Refined. Effortless. Subtle.</p>
+  <div class="row center">
+    <button onclick="enter('men')" style="min-width:130px;background:#263f64">Men</button>
+    <button onclick="enter('women')" style="min-width:130px;background:#8c4964">Women</button>
+  </div>
 </div>
 
 <div id="store" hidden>
-
-<header class="row">
-<div class="brand">
-<img id="logo" alt="The Subtle Co. logo" hidden>
-THE SUBTLE CO.
-</div>
-<div class="row">
-<button class="alt" onclick="openPanel('me')">Sign in</button>
-<button class="alt" onclick="openPanel('wish')">
-♡ <span id="wc">0</span>
-</button>
-<button class="alt" onclick="openPanel('cart')">
-Bag <span id="bc">0</span>
-</button>
-</div>
-</header>
-
-<div class="switch">
-<button id="swMen" onclick="enter('men')">Men</button>
-<button id="swWomen" onclick="enter('women')">Women</button>
-</div>
-
-<main>
-
-<div class="box center-text">
-<h1>Refined.<br>Effortless.<br>Subtle.</h1>
-<div class="emblem">
-<div id="effect"></div>
-<span id="shopTitle"></span>
-</div>
-</div>
-
-<div class="row" style="margin-bottom:12px">
-<input id="q" type="search"
-placeholder="Search products" oninput="render()">
-<select id="sort" onchange="render()">
-<option value="">Featured</option>
-<option value="low">Price: low to high</option>
-<option value="high">Price: high to low</option>
-</select>
-</div>
-
-<div class="row" id="cats" style="margin-bottom:14px"></div>
-<div class="products" id="products"></div>
-
-<div class="box">
-<h2>About us</h2>
-<p>The Subtle Co. brings together modern clothing and effortless everyday style for men and women.</p>
-</div>
-
-<div class="box">
-<h2>Size guide</h2>
-<p>Sizes vary by design. Message us for exact garment measurements before ordering.</p>
-</div>
-
-<div class="box">
-<h2>Questions</h2>
-<details>
-<summary>How do I order?</summary>
-<p>Add items to your bag, sign in with your delivery details, then send your order on WhatsApp.</p>
-</details>
-<details>
-<summary>What is the delivery charge?</summary>
-<p>A flat ₹50 shipping charge is added to your order.</p>
-</details>
-</div>
-
-<div class="box">
-<h2>Contact</h2>
-<p id="contactText"></p>
-<div class="row">
-<a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>
-<a class="btn" id="ig" target="_blank" rel="noopener">Instagram</a>
-</div>
-</div>
-
-<p class="center-text">© 2026 The Subtle Co. · All-India delivery</p>
-
-</main>
+  <header class="row">
+    <div class="brand"><img id="logo" alt="" onerror="this.hidden=true">THE SUBTLE CO.</div>
+    <div class="row">
+      <button class="alt" onclick="openPanel('me')">Sign in</button>
+      <button class="alt" onclick="openPanel('wish')">♡ <span id="wc">0</span></button>
+      <button class="alt" onclick="openPanel('cart')">Bag <span id="bc">0</span></button>
+    </div>
+  </header>
+  <div class="switch">
+    <button id="swMen" onclick="enter('men')">Men</button>
+    <button id="swWomen" onclick="enter('women')">Women</button>
+  </div>
+  <main>
+    <div class="box center-text">
+      <h1>Refined.<br>Effortless.<br>Subtle.</h1>
+      <div class="emblem"><span id="shopTitle"></span></div>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <input id="q" type="search" placeholder="Search products" oninput="render()">
+      <select id="sort" onchange="render()">
+        <option value="">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div class="row" id="cats" style="margin-bottom:14px"></div>
+    <div class="products" id="products"></div>
+    <div class="box"><h2>About us</h2><p>The Subtle Co. brings together modern clothing and effortless everyday style for men and women.</p></div>
+    <div class="box"><h2>Size guide</h2><p>Sizes vary by design. Message us for exact garment measurements before ordering.</p></div>
+    <div class="box"><h2>Questions</h2>
+      <details><summary>How do I order?</summary><p>Add items to your bag, sign in with your delivery details, then send your order on WhatsApp.</p></details>
+      <details><summary>What is the delivery charge?</summary><p>A flat ₹50 shipping charge is added to your order.</p></details>
+    </div>
+    <div class="box"><h2>Contact</h2><p>Message us on WhatsApp or Instagram.</p>
+      <div class="row"><a class="btn" id="wa" target="_blank">WhatsApp</a><a class="btn" id="ig" target="_blank">Instagram</a></div>
+    </div>
+    <p class="center-text">© 2026 The Subtle Co. · All-India delivery</p>
+  </main>
 </div>
 
 <div class="panel" id="panel" hidden>
-<div class="drawer">
-<div class="row" style="justify-content:space-between">
-<h2 id="panelTitle"></h2>
-<button class="alt" onclick="closePanel()">Close ×</button>
+  <div class="drawer">
+    <div class="row" style="justify-content:space-between"><h2 id="panelTitle"></h2><button class="alt" onclick="closePanel()">Close ×</button></div>
+    <div id="panelBody"></div>
+  </div>
 </div>
-<div id="panelBody"></div>
-</div>
-</div>
-
-<div class="zoom" id="zoom" hidden>
-<button class="alt" onclick="closeZoom()"
-style="position:absolute;top:12px;right:12px">Close ×</button>
-<img id="zoomImg" alt="Product image">
-</div>
-
 <div class="notice" id="notice" hidden></div>
 
 <script>
-const UPI_ID='';
-
-const P=(id,name,price,image,sizes=[],cat='',colors)=>({
-id,name,price,sizes,cat,
-colors:colors||[['Original','#c78c9e',image]]
-});
-
+const UPI_ID=''; // put your UPI ID between the quotes
+const SHIP=50;
+const cfg={
+men:{title:'Men’s collection',phone:'919588230318',ig:'subtle.co.2',logo:'logo_men.jpg'},
+women:{title:'Women’s collection',phone:'919588230318',ig:'the.subtle.co',logo:'logo_women.jpg'}
+};
+const P=(id,name,price,cat,colors,sizes=[],was)=>({id,name,price,cat,colors,sizes,was});
+const I=n=>'IMG_20261223_'+n+'.png';
 const data={
 men:[
-P('spider','Crimson Web Sweatshirt',599,'',[],'winter',[
-['Black','#111216','IMG_20261223_122727.png']
-]),
-
-P('henley','Ribbed Henley',299,'',
-['S','M','L','XL','XXL'],'henleys',[
-['Charcoal Grey','#41444a','IMG_20261223_202057.png'],
-['Navy Blue','#182b4d','IMG_20261223_202117.png'],
-['Burgundy','#702735','IMG_20261223_202108.png'],
-['Black','#111216','IMG_20261223_202125.png'],
-['Off White','#e9e4d8','IMG_20261223_122752.png']
-]),
-
-P('leather','Midnight Rider Jacket',999,'',[],'winter',[
-['Black','#111216','IMG_20261223_122716.png']
-]),
-
-P('check','Indigo Checked Shirt',499,'',[],'shirts',[
-['Blue / White','#27457a','IMG_20261223_122739.png']
-]),
-
-{
-...P('redjacket','Inferno Rider Jacket',550,'',[],'winter',[
-['Red / Black','#a3121f','IMG_20261223_202045.png']
-]),
-was:1000
-},
-
-P('racer','Scarlet Circuit Jacket',null,'',[],'winter',[
-['Black / Red','#a3121f','racer_jacket.png']
-]),
-
-P('redsolo','Red Jacket',550,'',[],'winter',[
-['Red','#b3141f','red_jacket.png']
-])
+P('spider','Crimson Web Sweatshirt',599,'winter',[['Black','#111216',I('122727')]]),
+P('henley','Ribbed Henley',299,'henleys',[['Charcoal Grey','#41444a',I('202057')],['Navy Blue','#182b4d',I('202117')],['Burgundy','#702735',I('202108')],['Black','#111216',I('202125')],['Off White','#e9e4d8',I('122752')]],['S','M','L','XL','XXL']),
+P('leather','Midnight Rider Jacket',999,'winter',[['Black','#111216',I('122716')]]),
+P('check','Indigo Checked Shirt',499,'shirts',[['Blue / White','#27457a',I('122739')]]),
+P('redjacket','Inferno Rider Jacket',550,'winter',[['Red / Black','#a3121f',I('202045')]],[],1000),
+P('racer','Scarlet Circuit Jacket',null,'winter',[['Black / Red','#a3121f','racer_jacket.png']]),
+P('redsolo','Red Jacket',550,'winter',[['Red','#b3141f','red_jacket.png']])
 ],
-
 women:[
-P('w1','Rose Aurora Gown',550,'',[],'dresses',[
-['Blush','#d9a9a9','IMG_20261223_003139.png']
-]),
-
-P('w2','Blooming Reverie Gown',550,'',[],'dresses',[
-['Ivory Floral','#f3e3df','IMG_20261223_003207.png']
-]),
-
-P('w4','Crimson Enchantress Gown',550,'',[],'dresses',[
-['Maroon','#6b1f33','IMG_20261223_003523.png']
-]),
-
-P('w5','Pink Porcelain Dream Gown',550,'',[],'dresses',[
-['Pink Marble','#eca0b4','IMG_20261223_212403.png']
-]),
-
-P('w6','Scarlet Symphony Gown',550,'',[],'dresses',[
-['Wine Satin','#7a1626','IMG_20261223_212626.png']
-]),
-
-P('w7','Wild Empress Gown',550,'',[],'dresses',[
-['Leopard','#8a5a34','IMG_20261223_212725.png']
-]),
-
-P('w8','Midnight Muse Gown',550,'',[],'dresses',[
-['Black','#111216','IMG_20261223_213307.png']
-]),
-
-P('w3','Sweetheart Soirée Top',499,'',[],'tops',[
-['Pink','#f0a8c0','IMG_20261223_003244.png']
-]),
-
-P('w9','Silver Mist Sweatshirt',null,'',[],'winter',[
-['Grey','#a5a6a8','IMG_20261223_213506.png']
-]),
-
-P('w10','Noir Monarch Coat',null,'',[],'winter',[
-['Black','#111216','IMG_20261223_214123.png']
-]),
-
-P('w11','Celestial Cloud Sweater',null,'',[],'winter',[
-['Powder Blue','#a9c2e0','IMG_20261223_214252.png']
-])
-]
-};
-
-const cfg={
-men:{
-title:'Men’s collection',
-phone:'919588230318',
-ig:'subtle.co.2',
-logo:''
-},
-women:{
-title:'Women’s collection',
-phone:'917877269549',
-ig:'the.subtle.co',
-logo:''
-}
-};
+P('w1','Rose Aurora Gown',550,'dresses',[['Blush','#d9a9a9',I('003139')]]),
+P('w2','Blooming Reverie Gown',550,'dresses',[['Ivory Floral','#f3e3df',I('003207')]]),
+P('w4','Crimson Enchantress Gown',550,'dresses',[['Maroon','#6b1f33',I('003523')]]),
+P('w5','Pink Porcelain Dream Gown',550,'dresses',[['Pink Marble','#eca0b4',I('212403')]]),
+P('w6','Scarlet Symphony Gown',550,'dresses',[['Wine Satin','#7a1626',I('212626')]]),
+P('w7','Wild Empress Gown',550,'dresses',[['Leopard','#8a5a34',I('212725')]]),
+P('w8','Midnight Muse Gown',550,'dresses',[['Black','#111216',I('213307')]]),
+P('w3','Sweetheart Soirée Top',499,'tops',[['Pink','#f0a8c0',I('003244')]]),
+P('w9','Silver Mist Sweatshirt',null,'winter',[['Grey','#a5a6a8',I('213506')]]),
+P('w10','Noir Monarch Coat',null,'winter',[['Black','#111216',I('214123')]]),
+P('w11','Celestial Cloud Sweater',null,'winter',[['Powder Blue','#a9c2e0',I('214252')]])
+]};
 
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let shop='men',cat='',panel='',timer;
+let cart=load('sc_cart',[]),wish=load('sc_wish',[]),me=load('sc_me',{}),orders=load('sc_orders',[]);
+const all=[...data.men,...data.women];
+const find=id=>all.find(p=>p.id===id);
+const wa=text=>'https://wa.me/'+cfg[shop].phone+'?text='+encodeURIComponent(text);
+function say(t){const n=$('notice');n.textContent=t;n.hidden=false;clearTimeout(timer);timer=setTimeout(()=>n.hidden=true,2500)}
 
-let current='men';
-let category='all';
-let cart=[];
-let wishes=[];
-let selected={};
-let customer={name:'',phone:'',address:''};
-let activePanel='';
-let noticeTimer;
-
-function save(){
-try{
-localStorage.setItem('subtleCart',JSON.stringify(cart));
-localStorage.setItem('subtleWishes',JSON.stringify(wishes));
-localStorage.setItem('subtleCustomer',JSON.stringify(customer));
-}catch(e){}
+function enter(s){
+  shop=s;cat='';
+  document.body.className=s;
+  $('gate').hidden=true;$('store').hidden=false;
+  $('swMen').className=s==='men'?'on':'';
+  $('swWomen').className=s==='women'?'on':'';
+  $('shopTitle').textContent=cfg[s].title;
+  $('logo').hidden=false;$('logo').src=cfg[s].logo;
+  $('wa').href=wa('Hi The Subtle Co.');
+  $('ig').href='https://instagram.com/'+cfg[s].ig;
+  $('q').value='';
+  render();scrollTo(0,0);
 }
 
-function load(){
-try{
-cart=JSON.parse(localStorage.getItem('subtleCart')||'[]');
-wishes=JSON.parse(localStorage.getItem('subtleWishes')||'[]');
-customer=JSON.parse(localStorage.getItem('subtleCustomer')||
-'{"name":"","phone":"","address":""}');
-if(!Array.isArray(cart))cart=[];
-if(!Array.isArray(wishes))wishes=[];
-}catch(e){
-cart=[];
-wishes=[];
+function card(p){
+  return `<div class="product">
+  <div class="slides" id="s-${p.id}">${p.colors.map(c=>`<img src="${c[2]}" alt="${p.name}, ${c[0]}" onclick="zoom(this.src)">`).join('')}</div>
+  <div><h3>${p.name}</h3>
+  <b>${p.price?'₹'+p.price:'Price on request'}</b> ${p.was?`<s>₹${p.was}</s>`:''}
+  <div class="row">${p.colors.map((c,i)=>`<button class="swatch" title="${c[0]}" aria-label="${c[0]}" style="background:${c[1]}" onclick="colour('${p.id}',${i})"></button>`).join('')}</div>
+  <div class="row">${p.sizes.length?`<select id="z-${p.id}"><option value="">Size</option>${p.sizes.map(z=>`<option>${z}</option>`).join('')}</select>`:''}
+  ${p.price?`<button onclick="add('${p.id}')">Add to bag</button>`:`<a class="btn" target="_blank" href="${wa('Hi, what is the price of '+p.name+'?')}">Ask price</a>`}
+  <button class="alt" onclick="like('${p.id}')">${wish.includes(p.id)?'♥':'♡'}</button></div></div></div>`;
 }
-}
-
-function esc(s){
-return String(s??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-}
-
-function imgPath(file){
-return 'images/'+file;
-}
-
-function priceText(p){
-return p.price===null?'Price on request':'₹'+p.price;
-}
-
-function findProduct(id){
-return [...data.men,...data.women].find(p=>p.id===id);
-}
-
-function collectionOf(id){
-return data.men.some(p=>p.id===id)?'men':'women';
-}
-
-function toast(message){
-$('notice').textContent=message;
-$('notice').hidden=false;
-clearTimeout(noticeTimer);
-noticeTimer=setTimeout(()=>{
-$('notice').hidden=true;
-},2200);
-}
-
-function enter(type){
-if(!cfg[type])return;
-
-current=type;
-category='all';
-
-document.body.classList.toggle('women',type==='women');
-
-$('gate').hidden=true;
-$('store').hidden=false;
-
-$('swMen').classList.toggle('on',type==='men');
-$('swWomen').classList.toggle('on',type==='women');
-
-$('shopTitle').textContent=cfg[type].title;
-
-$('q').value='';
-$('sort').value='';
-
-if(cfg[type].logo){
-$('logo').src=cfg[type].logo;
-$('logo').hidden=false;
-}else{
-$('logo').hidden=true;
-}
-
-drawEffect();
-
-$('wa').href='https://wa.me/'+cfg[type].phone;
-$('ig').href='https://instagram.com/'+cfg[type].ig;
-$('contactText').textContent='Instagram: @'+cfg[type].ig;
-
-closePanel();
-renderCats();
-render();
-window.scrollTo(0,0);
-}
-
-function drawEffect(){
-const effect=$('effect');
-effect.innerHTML='';
-
-if(current==='men'){
-effect.className='eclipse';
-}else{
-effect.className='';
-effect.style.cssText='position:absolute;inset:0;background:radial-gradient(circle,#efb4ca,#8c4964);overflow:hidden';
-for(let i=0;i<22;i++){
-const p=document.createElement('i');
-p.className='petal';
-p.style.left=(i*17%100)+'%';
-p.style.animationDelay=-(i*.37)+'s';
-p.style.animationDuration=(5+i%4)+'s';
-effect.appendChild(p);
-}
-}
-
-if(current==='men'){
-effect.style.cssText='position:absolute;inset:0';
-}
-}
-
-function renderCats(){
-const cats=['all',...new Set(data[current].map(p=>p.cat))];
-$('cats').innerHTML=cats.map(c=>
-`<button class="${category===c?'':'alt'}"
-onclick="setCat('${c}')">${c==='all'?'All':c[0].toUpperCase()+c.slice(1)}</button>`
-).join('');
-}
-
-function setCat(c){
-category=c;
-renderCats();
-render();
-}
+function colour(id,i){const s=$('s-'+id);s.scrollTo({left:s.clientWidth*i,behavior:'smooth'})}
 
 function render(){
-const query=$('q').value.trim().toLowerCase();
-let list=data[current].filter(p=>
-(category==='all'||p.cat===category)&&
-(p.name+' '+p.cat+' '+p.colors.map(c=>c[0]).join(' '))
-.toLowerCase().includes(query)
-);
-
-const sort=$('sort').value;
-if(sort==='low')list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
-if(sort==='high')list.sort((a,b)=>(b.price??-1)-(a.price??-1));
-
-$('products').innerHTML=list.map(p=>{
-const ci=selected[p.id]||0;
-const color=p.colors[ci]||p.colors[0];
-const liked=wishes.some(w=>w.id===p.id&&w.ci===ci);
-
-return `
-<article class="product">
-<div class="slides">
-<img src="${esc(imgPath(color[2]))}"
-alt="${esc(p.name)}"
-onclick="zoomImage(this.src)">
-</div>
-<div>
-<h3>${esc(p.name)}</h3>
-<p>
-<strong>${priceText(p)}</strong>
-${p.was?` <del>₹${p.was}</del>`:''}
-</p>
-
-<div class="row">
-${p.colors.map((c,i)=>`
-<button class="swatch ${ci===i?'on':''}"
-style="background:${c[1]}"
-title="${esc(c[0])}"
-aria-label="${esc(c[0])}"
-onclick="chooseColor('${p.id}',${i})"></button>
-`).join('')}
-</div>
-
-<p>Colour: ${esc(color[0])}</p>
-
-${p.sizes.length?`
-<select id="size-${p.id}">
-${p.sizes.map(s=>`<option>${esc(s)}</option>`).join('')}
-</select>`:''}
-
-<div class="row">
-<button onclick="addBag('${p.id}',false)">Add to Bag</button>
-<button class="alt" onclick="toggleWish('${p.id}')">
-${liked?'♥':'♡'}
-</button>
-<button onclick="addBag('${p.id}',true)">Buy Now</button>
-</div>
-</div>
-</article>`;
-}).join('');
-
-if(!list.length){
-$('products').innerHTML='<p>No products found.</p>';
+  const list=data[shop];
+  $('cats').innerHTML=['',...new Set(list.map(p=>p.cat))].map(c=>`<button class="${c===cat?'':'alt'}" onclick="cat='${c}';render()">${c||'all'}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
+  const out=list.filter(p=>(!cat||p.cat===cat)&&p.name.toLowerCase().includes(q));
+  if(s)out.sort((a,b)=>(a.price===null)-(b.price===null)||(s==='low'?a.price-b.price:b.price-a.price));
+  $('products').innerHTML=out.map(card).join('')||'<p>No products found.</p>';
+  counts();
 }
-counts();
+function counts(){$('wc').textContent=wish.length;$('bc').textContent=cart.length}
+
+function add(id){
+  const p=find(id),z=$('z-'+id);
+  if(p.sizes.length&&!(z&&z.value))return say(z?'Please choose a size':'Open the collection to choose a size');
+  const s=$('s-'+id),i=s?Math.round(s.scrollLeft/(s.clientWidth||1)):0;
+  cart.push({id,colour:p.colors[i][0],img:p.colors[i][2],size:z?z.value:''});
+  save('sc_cart',cart);counts();say('Added to bag');
 }
-
-function chooseColor(id,i){
-const p=findProduct(id);
-if(!p||!p.colors[i])return;
-selected[id]=i;
-render();
+function like(id){
+  wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];
+  save('sc_wish',wish);render();if(panel==='wish')openPanel('wish');
 }
+function removeItem(i){cart.splice(i,1);save('sc_cart',cart);counts();openPanel('cart')}
 
-function counts(){
-$('wc').textContent=wishes.length;
-$('bc').textContent=cart.reduce((n,x)=>n+x.qty,0);
+function openPanel(k){
+  panel=k;let h='';
+  if(k==='cart'){
+    const sum=cart.reduce((t,x)=>t+find(x.id).price,0);
+    h=cart.map((x,i)=>`<div class="item"><img src="${x.img}" alt=""><div><b>${find(x.id).name}</b><br>${x.colour} ${x.size}<br>₹${find(x.id).price}<br><button class="alt" onclick="removeItem(${i})">Remove</button></div></div>`).join('');
+    h=cart.length?h+`<p>Items ₹${sum} + shipping ₹${SHIP}<br><b>Total ₹${sum+SHIP}</b></p>
+    ${UPI_ID?`<div class="row"><button onclick="pay('phonepe://pay')">PhonePe</button><button onclick="pay('paytmmp://pay')">Paytm</button></div><br>`:''}
+    <button onclick="order()">Send order on WhatsApp</button>`:'<p>Your bag is empty.</p>';
+  }
+  if(k==='wish')h=wish.map(id=>{const p=find(id);return `<div class="item"><img src="${p.colors[0][2]}" alt=""><div><b>${p.name}</b><br>${p.price?'₹'+p.price:'Price on request'}<br><button class="alt" onclick="like('${id}')">Remove</button></div></div>`}).join('')||'<p>No favourites yet.</p>';
+  if(k==='me')h=`<input id="n" placeholder="Name" value="${esc(me.name||'')}">
+    <input id="m" type="tel" placeholder="10-digit mobile number" value="${esc(me.mobile||'')}">
+    <textarea id="a" placeholder="Full address with PIN code">${esc(me.address||'')}</textarea>
+    <button onclick="signIn()">Save details</button><h3>Your orders</h3>`+(orders.map(o=>`<div class="item"><div><b>${o.id}</b><br>${esc(o.items)}<br>₹${o.total}</div></div>`).join('')||'<p>No orders yet.</p>');
+  $('panelTitle').textContent={cart:'Your bag',wish:'Favourites',me:'Your details'}[k];
+  $('panelBody').innerHTML=h;$('panel').hidden=false;
 }
-
-function toggleWish(id){
-const ci=selected[id]||0;
-const i=wishes.findIndex(w=>w.id===id&&w.ci===ci);
-if(i>=0){
-wishes.splice(i,1);
-toast('Removed from wishlist');
-}else{
-wishes.push({id,ci});
-toast('Added to wishlist');
+function closePanel(){panel='';$('panel').hidden=true}
+function signIn(){
+  const v={name:$('n').value.trim(),mobile:$('m').value.trim(),address:$('a').value.trim()};
+  if(!v.name||!/^[6-9]\d{9}$/.test(v.mobile)||!/\b\d{6}\b/.test(v.address))return say('Enter name, valid mobile and address with PIN');
+  me=v;save('sc_me',me);say('Details saved');openPanel(cart.length?'cart':'me');
 }
-save();
-render();
+const total=()=>cart.reduce((t,x)=>t+find(x.id).price,0)+SHIP;
+function pay(base){
+  if(!me.name)return openPanel('me');
+  location.href=base+'?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('The Subtle Co')+'&am='+total()+'&cu=INR';
 }
-
-function addBag(id,buy){
-const p=findProduct(id);
-if(!p)return;
-
-const ci=selected[id]||0;
-const size=p.sizes.length?$('size-'+id).value:'Not specified';
-
-const existing=cart.find(x=>
-x.id===id&&x.ci===ci&&x.size===size
-);
-
-if(existing)existing.qty++;
-else cart.push({id,ci,size,qty:1});
-
-save();
-counts();
-
-if(buy)openPanel('cart');
-else toast('Added to bag');
+function order(){
+  if(!me.name){say('Add your delivery details first');return openPanel('me')}
+  const id='SC'+Date.now().toString().slice(-8);
+  const items=cart.map(x=>`${find(x.id).name} (${[x.colour,x.size].filter(Boolean).join(', ')}) ₹${find(x.id).price}`).join('; ');
+  const t=total();
+  const url=wa(`Order ${id}\n${items}\nShipping ₹${SHIP}\nTotal ₹${t}\n\n${me.name}\n${me.mobile}\n${me.address}`);
+  orders.unshift({id,items,total:t});save('sc_orders',orders);
+  cart=[];save('sc_cart',cart);counts();
+  location.href=url;closePanel();
 }
-
-function changeQty(i,delta){
-if(!cart[i])return;
-cart[i].qty+=delta;
-if(cart[i].qty<=0)cart.splice(i,1);
-save();
-counts();
-openPanel('cart');
-}
-
-function removeWish(i){
-wishes.splice(i,1);
-save();
-counts();
-openPanel('wish');
-render();
-}
-
-function wishToBag(i){
-const w=wishes[i];
-if(!w)return;
-const p=findProduct(w.id);
-if(!p)return;
-selected[w.id]=w.ci;
-enter(collectionOf(w.id));
-render();
-const el=$('size-'+w.id);
-if(el)el.scrollIntoView({block:'center'});
-toast('Select size and add to bag');
-}
-
-function openPanel(type){
-activePanel=type;
-$('panel').hidden=false;
-const body=$('panelBody');
-
-if(type==='me'){
-$('panelTitle').textContent='Sign in';
-body.innerHTML=`
-<p>Save your delivery details on this device.</p>
-<input id="custName" placeholder="Full name"
-value="${esc(customer.name)}">
-<input id="custPhone" type="tel" placeholder="Phone number"
-value="${esc(customer.phone)}">
-<textarea id="custAddress" rows="4"
-placeholder="Delivery address and PIN code">${esc(customer.address)}</textarea>
-<button onclick="saveCustomer()">Save details</button>`;
-}
-
-if(type==='wish'){
-$('panelTitle').textContent='Wishlist';
-body.innerHTML=wishes.length?wishes.map((w,i)=>{
-const p=findProduct(w.id);
-if(!p)return '';
-const c=p.colors[w.ci]||p.colors[0];
-return `
-<div class="item">
-<img src="${esc(imgPath(c[2]))}" alt="">
-<div>
-<strong>${esc(p.name)}</strong>
-<p>${esc(c[0])}</p>
-<p>${priceText(p)}</p>
-<button onclick="wishToBag(${i})">View</button>
-<button class="alt" onclick="removeWish(${i})">Remove</button>
-</div>
-</div>`;
-}).join(''):'<p>Your wishlist is empty.</p>';
-}
-
-if(type==='cart'){
-$('panelTitle').textContent='Shopping bag';
-
-if(!cart.length){
-body.innerHTML='<p>Your bag is empty.</p>';
-return;
-}
-
-let total=0;
-let unknown=false;
-
-body.innerHTML=cart.map((x,i)=>{
-const p=findProduct(x.id);
-if(!p)return '';
-const c=p.colors[x.ci]||p.colors[0];
-
-if(p.price===null)unknown=true;
-else total+=p.price*x.qty;
-
-return `
-<div class="item">
-<img src="${esc(imgPath(c[2]))}" alt="">
-<div>
-<strong>${esc(p.name)}</strong>
-<p>${esc(c[0])} · ${esc(x.size)}</p>
-<p>${priceText(p)}</p>
-<div class="row">
-<button class="alt" onclick="changeQty(${i},-1)">−</button>
-<span>${x.qty}</span>
-<button class="alt" onclick="changeQty(${i},1)">+</button>
-</div>
-</div>
-</div>`;
-}).join('')+`
-<p>Shipping: ₹50</p>
-<p><strong>${unknown?'Known subtotal':'Total'}: ₹${total+50}</strong></p>
-${unknown?'<p>Some prices need confirmation.</p>':''}
-<button onclick="openPanel('me')">Delivery details</button>
-<button onclick="checkout()">Order on WhatsApp</button>`;
-}
-}
-
-function saveCustomer(){
-customer={
-name:$('custName').value.trim(),
-phone:$('custPhone').value.trim(),
-address:$('custAddress').value.trim()
-};
-save();
-closePanel();
-toast('Delivery details saved');
-}
-
-function checkout(){
-if(!cart.length)return;
-
-if(!customer.name||!customer.phone||!customer.address){
-openPanel('me');
-toast('Please save delivery details first');
-return;
-}
-
-const groups={men:[],women:[]};
-
-cart.forEach(x=>{
-const p=findProduct(x.id);
-if(p)groups[collectionOf(x.id)].push(x);
-});
-
-if(groups.men.length&&groups.women.length){
-toast('Order Men and Women collections separately');
-return;
-}
-
-const type=groups.men.length?'men':'women';
-let total=50;
-let unknown=false;
-
-let message='THE SUBTLE CO. — New Order\n\n';
-
-groups[type].forEach(x=>{
-const p=findProduct(x.id);
-const c=p.colors[x.ci]||p.colors[0];
-
-message+=p.name+'\n';
-message+='Colour: '+c[0]+'\n';
-message+='Size: '+x.size+'\n';
-message+='Quantity: '+x.qty+'\n';
-message+='Price: '+priceText(p)+'\n\n';
-
-if(p.price===null)unknown=true;
-else total+=p.price*x.qty;
-});
-
-message+='Shipping: ₹50\n';
-message+=(unknown?'Known subtotal: ₹':'Total: ₹')+total+'\n';
-if(unknown)message+='Please confirm remaining prices.\n';
-
-message+='\nName: '+customer.name;
-message+='\nPhone: '+customer.phone;
-message+='\nAddress: '+customer.address;
-
-if(UPI_ID)message+='\nUPI: '+UPI_ID;
-
-window.open(
-'https://wa.me/'+cfg[type].phone+'?text='+encodeURIComponent(message),
-'_blank'
-);
-}
-
-function closePanel(){
-$('panel').hidden=true;
-activePanel='';
-}
-
-function zoomImage(src){
-$('zoomImg').src=src;
-$('zoom').hidden=
+function zoom(src){const d=document.createElement('div');d.className='zoom';d.innerHTML='<img alt="">';d.firstChild.src=src;d.onclick=()=>d.remove();document.body.appendChild(d)}
+</script>
+</body>
+</html>
