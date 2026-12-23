@@ -52,6 +52,8 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
 .product>img[src*="17980"]{aspect-ratio:7/8;object-fit:cover;object-position:top}
 .item img[src*="17980"]{height:92px;object-position:top}
 .zoom img[src*="17980"]{width:min(100%,80vh);aspect-ratio:7/8;object-fit:cover;object-position:top}
+.product>.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0}
+.slides img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:contain;background:#eee;scroll-snap-align:start;cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -121,13 +123,13 @@ const UPI_ID=''; // put your UPI ID between the quotes
 const P=(id,name,price,image,sizes=[],cat='',colors)=>({id,name,price,sizes,cat,colors:colors||[['Original','#c78c9e',image]]});
 const data={
 men:[
-P('spider','Crimson Web Sweatshirt',null,'',[],'winter',[['Black','#111216','IMG_20261223_122727.png']]),
+P('spider','Crimson Web Sweatshirt',599,'',[],'winter',[['Black','#111216','IMG_20261223_122727.png']]),
 P('henley','Ribbed Henley',299,'',['S','M','L','XL','XXL'],'henleys',[
 ['Charcoal Grey','#41444a','1798019577638.png'],
 ['Navy Blue','#182b4d','1798019715788.png'],
 ['Burgundy','#702735','1798019620488.png'],
 ['Black','#111216','../videos/1798019729723.png']]),
-P('leather','Midnight Rider Jacket',null,'',[],'winter',[['Black','#111216','IMG_20261223_122716.png']]),
+P('leather','Midnight Rider Jacket',999,'',[],'winter',[['Black','#111216','IMG_20261223_122716.png']]),
 P('check','Indigo Checked Shirt',499,'',[],'shirts',[['Blue / White','#27457a','IMG_20261223_122739.png']])
 ],
 women:[
@@ -192,8 +194,13 @@ const s=picks[p.id]||(picks[p.id]={color:0,size:p.sizes[0]||''});
 const [colour,,file]=p.colors[s.color];
 const el=document.createElement('article');el.className='product';
 el.innerHTML=`<img src="images/${file}" alt="${p.name}"><div><h3>${p.name}</h3><b>${p.price===null?'Ask for price':'₹'+p.price}</b><br><small>${colour}${/dress|17980/.test(file)?' · AI model image':''}</small></div>`;
-el.querySelector('img').onclick=()=>{const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="images/${file}" alt="">`;z.onclick=()=>z.remove();document.body.append(z)};
-const body=el.querySelector('div');
+const zoom=img=>img.onclick=()=>{const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${img.getAttribute('src')}" alt="">`;z.onclick=()=>z.remove();document.body.append(z)};
+if(p.id==='leather'){const main=el.querySelector('img'),slides=document.createElement('div');slides.className='slides';
+const detail=new Image();detail.src='images/IMG_20261223_122705.png';detail.alt=p.name+' details';
+main.replaceWith(slides);slides.append(main,detail);
+const hint=document.createElement('small');hint.textContent='Swipe photo for details →';el.querySelector('div:not(.slides)').prepend(hint)}
+el.querySelectorAll('img').forEach(zoom);
+const body=el.querySelector('div:not(.slides)');
 const row=()=>{const r=document.createElement('div');r.className='row';r.style.padding=0;body.append(r);return r};
 if(p.colors.length>1){const r=row();p.colors.forEach((c,i)=>{const b=btn('',()=>{s.color=i;render()},'swatch'+(i===s.color?' on':''));b.style.background=c[1];b.title=c[0];r.append(b)})}
 if(p.sizes.length){const t=document.createElement('select');p.sizes.forEach(z=>t.add(new Option('Size '+z,z)));t.value=s.size;t.onchange=()=>s.size=t.value;row().append(t)}
