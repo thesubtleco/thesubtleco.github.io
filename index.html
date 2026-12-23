@@ -1,197 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d35">
-  <meta name="description" content="The Subtle Co. — Refined. Effortless. Subtle.">
-  <title>The Subtle Co. | Modern Clothing</title>
-  <style>
-    :root {
-      --ink: #172033;
-      --muted: #70798a;
-      --paper: #f5f6f8;
-      --white: #fff;
-      --navy: #101d35;
-      --navy-soft: #e9eef6;
-      --rose: #a85d71;
-      --rose-soft: #f7e9ec;
-      --line: rgba(23,32,51,.12);
-      --shadow: 0 18px 55px rgba(20,30,50,.10);
-      --radius: 22px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; }
-    body.locked { overflow: hidden; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button { font: inherit; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    .announcement { padding: 9px 14px; color: #fff; background: var(--navy); text-align: center; font-size: 10px; letter-spacing: .23em; text-transform: uppercase; }
-    .site-header { position: sticky; z-index: 30; top: 0; background: rgba(247,248,250,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
-    .header-inner { width: min(1220px, calc(100% - 36px)); min-height: 76px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .brand { display: inline-flex; flex-direction: column; gap: 4px; min-width: 150px; }
-    .brand-name { font-family: Georgia, 'Times New Roman', serif; font-size: 21px; line-height: 1; letter-spacing: .11em; }
-    .brand-caption { color: var(--muted); font-size: 8px; letter-spacing: .3em; text-transform: uppercase; }
-    .main-nav { display: flex; align-items: center; gap: 27px; }
-    .main-nav a { color: #4d5667; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; transition: color .2s ease; }
-    .main-nav a:hover { color: var(--rose); }
-    .header-actions { display: flex; align-items: center; gap: 9px; }
-    .icon-button { position: relative; width: 40px; height: 40px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer; transition: .2s ease; }
-    .icon-button:hover { color: white; background: var(--navy); border-color: var(--navy); }
-    .icon-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .count { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 20px; display: grid; place-items: center; color: white; background: var(--rose); font-size: 9px; }
-    .menu-toggle { display: none; }
-    .hero { position: relative; overflow: hidden; min-height: 520px; color: white; background: var(--navy); isolation: isolate; }
-    .hero::before { content: ''; position: absolute; z-index: -2; inset: 0; background: radial-gradient(circle at 78% 42%, rgba(132,157,198,.27), transparent 28%), linear-gradient(112deg, #101d35 0%, #182c4e 55%, #263c5f 100%); }
-    .hero::after { content: 'THE SUBTLE CO.'; position: absolute; z-index: -1; right: -2vw; bottom: -5vw; color: rgba(255,255,255,.035); font: clamp(70px,15vw,220px)/.8 Georgia,serif; white-space: nowrap; letter-spacing: -.04em; }
-    .hero-inner { width: min(1220px, calc(100% - 40px)); min-height: 520px; margin: auto; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 35px; padding: 62px 0; }
-    .eyebrow { margin: 0 0 18px; color: #bdc9dc; font-size: 10px; letter-spacing: .32em; text-transform: uppercase; }
-    .hero h1 { max-width: 660px; margin: 0; font: 500 clamp(45px,7.4vw,92px)/.98 Georgia, 'Times New Roman', serif; letter-spacing: -.045em; }
-    .hero h1 em { color: #c4d1e4; font-weight: 400; }
-    .hero-copy { max-width: 420px; margin: 23px 0 28px; color: #d0d8e5; font-size: 13px; line-height: 1.8; }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
-    .button { min-height: 45px; padding: 0 21px; border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; transition: transform .2s ease, background .2s ease, color .2s ease; }
-    .button:hover { transform: translateY(-2px); }
-    .button-light { color: var(--navy); background: white; }
-    .button-outline-light { color: white; border-color: rgba(255,255,255,.45); background: transparent; }
-    .button-dark { color: white; background: var(--navy); }
-    .button-dark:hover { background: #263d61; }
-    .button-soft { color: var(--ink); border-color: var(--line); background: white; }
-    .hero-visual { position: relative; min-height: 350px; display: grid; place-items: center; }
-    .hero-orbit { position: absolute; width: min(340px,75vw); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; animation: slow-spin 30s linear infinite; }
-    .hero-orbit::before,.hero-orbit::after { content: ''; position: absolute; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; }
-    .hero-orbit::before { inset: 28px; }
-    .hero-orbit::after { inset: 58px; }
-    .hero-stamp { position: relative; z-index: 1; width: min(280px,65vw); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.025)); border: 1px solid rgba(255,255,255,.23); box-shadow: 0 25px 80px rgba(0,0,0,.22), inset 0 0 40px rgba(255,255,255,.06); text-align: center; }
-    .hero-stamp span { display: block; color: #e9edf4; font: 34px Georgia,serif; letter-spacing: .06em; }
-    .hero-stamp small { display: block; margin-top: 9px; color: #bcc8da; font-size: 8px; letter-spacing: .32em; }
-    @keyframes slow-spin { to { transform: rotate(360deg); } }
-    .marquee { overflow: hidden; color: white; background: #263c5f; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
-    .marquee-track { width: max-content; display: flex; gap: 40px; padding: 15px 0; animation: marquee 28s linear infinite; }
-    .marquee span { font: 14px Georgia,serif; letter-spacing: .2em; white-space: nowrap; }
-    .marquee b { color: #aebed5; font-size: 12px; font-weight: 400; }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-    .collection-switch-wrap { width: min(1220px,calc(100% - 36px)); margin: 43px auto 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .section-kicker { margin: 0 0 8px; color: var(--muted); font-size: 9px; letter-spacing: .28em; text-transform: uppercase; }
-    .section-heading { margin: 0; font: 400 clamp(32px,4vw,49px)/1.05 Georgia,serif; letter-spacing: -.03em; }
-    .collection-tabs { display: flex; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 40px; background: white; }
-    .collection-tab { min-width: 94px; min-height: 38px; padding: 0 17px; border: 0; border-radius: 30px; color: var(--muted); background: transparent; cursor: pointer; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; transition: .2s ease; }
-    .collection-tab[aria-selected="true"] { color: white; background: var(--navy); }
-    .collection-tab[data-collection="women"][aria-selected="true"] { background: var(--rose); }
-    .collection-panel { display: none; }
-    .collection-panel.active { display: block; animation: panel-in .32s ease both; }
-    @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .collection-intro { width: min(1220px,calc(100% - 36px)); margin: 30px auto 30px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: end; }
-    .collection-intro p { max-width: 470px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .men-panel .section-heading em { color: #526b91; }
-    .women-panel { --accent: var(--rose); }
-    .women-panel .section-heading em { color: var(--rose); }
-    .women-panel .collection-tab[aria-selected="true"] { background: var(--rose); }
-    .product-grid { width: min(1220px,calc(100% - 36px)); margin: 0 auto 62px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
-    .product-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 5px 25px rgba(20,30,50,.035); transition: transform .25s ease, box-shadow .25s ease; }
-    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .product-image-wrap { position: relative; overflow: hidden; aspect-ratio: 4/4.7; background: #e9edf2; }
-    .women-panel .product-image-wrap { background: #f3e8eb; }
-    .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
-    .product-card:hover .product-image { transform: scale(1.035); }
-    .image-fallback { position: absolute; inset: 0; display: none; place-items: center; padding: 18px; color: #667083; background: linear-gradient(145deg,#e9edf2,#dce3ed); text-align: center; font-size: 10px; line-height: 1.6; letter-spacing: .08em; }
-    .women-panel .image-fallback { background: linear-gradient(145deg,#f7eaed,#ead7dd); }
-    .image-fallback.show { display: grid; }
-    .product-tag { position: absolute; z-index: 2; top: 13px; left: 13px; padding: 7px 10px; color: var(--ink); background: rgba(255,255,255,.9); font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
-    .heart-button { position: absolute; z-index: 3; top: 11px; right: 11px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(23,32,51,.12); border-radius: 50%; color: var(--ink); background: rgba(255,255,255,.92); cursor: pointer; }
-    .heart-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; }
-    .heart-button.active { color: #b44d69; }
-    .heart-button.active svg { fill: #b44d69; }
-    .product-info { padding: 18px; }
-    .product-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 8px; letter-spacing: .17em; text-transform: uppercase; }
-    .product-title { margin: 9px 0 6px; font: 22px Georgia,serif; }
-    .product-price { margin: 0 0 14px; color: var(--ink); font-size: 13px; font-weight: 700; }
-    .product-note { min-height: 17px; margin: -6px 0 12px; color: var(--muted); font-size: 10px; }
-    .option-label { margin: 14px 0 8px; color: #737d8e; font-size: 8px; letter-spacing: .19em; text-transform: uppercase; }
-    .swatches,.sizes { display: flex; flex-wrap: wrap; gap: 7px; }
-    .swatch { position: relative; width: 25px; height: 25px; padding: 0; border: 2px solid white; border-radius: 50%; outline: 1px solid transparent; cursor: pointer; box-shadow: 0 0 0 1px rgba(23,32,51,.17); }
-    .swatch[aria-pressed="true"] { outline: 1px solid var(--ink); outline-offset: 2px; }
-    .swatch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-    .size-button { min-width: 34px; height: 32px; padding: 0 8px; border: 1px solid var(--line); color: #5c6574; background: white; cursor: pointer; font-size: 9px; transition: .2s ease; }
-    .size-button[aria-pressed="true"] { color: white; border-color: var(--navy); background: var(--navy); }
-    .women-panel .size-button[aria-pressed="true"] { border-color: var(--rose); background: var(--rose); }
-    .product-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
-    .product-actions .button { min-height: 42px; padding: 0 9px; font-size: 8px; letter-spacing: .11em; }
-    .product-actions .button:first-child { grid-column: 1 / -1; }
-    .women-panel .product-actions .button:first-child { color: white; background: var(--rose); }
-    .women-panel .product-actions .button:first-child:hover { background: #864456; }
-    .motion-section { overflow: hidden; position: relative; width: min(1220px,calc(100% - 36px)); min-height: 245px; margin: 0 auto 72px; padding: 28px 34px; display: grid; grid-template-columns: 1fr 250px; gap: 20px; align-items: center; border-radius: 22px; color: white; background: linear-gradient(112deg,#13233f,#2a4167); }
-    .women-panel .motion-section { color: #573443; background: linear-gradient(112deg,#f2dfe5,#f8eef0 65%,#edd8df); }
-    .motion-copy { position: relative; z-index: 2; }
-    .motion-copy .section-kicker { color: rgba(255,255,255,.62); }
-    .women-panel .motion-copy .section-kicker { color: #926778; }
-    .motion-copy h3 { margin: 0 0 9px; font: 34px Georgia,serif; }
-    .motion-copy p { max-width: 420px; margin: 0; color: rgba(255,255,255,.72); font-size: 11px; line-height: 1.8; }
-    .women-panel .motion-copy p { color: #805f6b; }
-    .motion-art { position: relative; min-height: 185px; display: grid; place-items: center; }
-    .motion-art .gif-layer { position: absolute; z-index: 3; width: 155px; height: 155px; object-fit: contain; mix-blend-mode: normal; }
-    .eclipse-art { position: relative; width: 165px; height: 165px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; animation: slow-spin 28s linear infinite; }
-    .eclipse-art::before { content: ''; position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; }
-    .eclipse-core { position: absolute; top: 50%; left: 50%; width: 95px; height: 95px; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle at 35% 32%,#e8edf6 0%,#98a9c1 22%,#364b6a 52%,#091326 72%); box-shadow: 0 0 28px rgba(177,198,228,.48), 0 0 70px rgba(150,179,222,.2); }
-    .eclipse-shadow { position: absolute; z-index: 2; top: 50%; left: 57%; width: 95px; height: 95px; border-radius: 50%; transform: translate(-50%,-50%); background: #111e35; box-shadow: -12px 0 24px rgba(0,0,0,.36); animation: eclipse-shift 5s ease-in-out infinite alternate; }
-    @keyframes eclipse-shift { to { transform: translate(-61%,-50%); } }
-    .petal-orbit { position: relative; width: 165px; height: 165px; border: 1px solid rgba(168,93,113,.28); border-radius: 50%; animation: slow-spin 24s linear infinite; }
-    .petal-center { position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; border-radius: 50%; transform: translate(-50%,-50%); background: #c17b91; box-shadow: 0 0 26px rgba(193,123,145,.5); }
-    .petal { position: absolute; top: 50%; left: 50%; width: 24px; height: 43px; border-radius: 80% 20% 80% 20%; transform-origin: 0 0; background: linear-gradient(145deg,#d99bad,#a85d71); opacity: .9; }
-    .petal:nth-child(2) { transform: rotate(0deg) translate(0,-58px); }
-    .petal:nth-child(3) { transform: rotate(60deg) translate(0,-58px); }
-    .petal:nth-child(4) { transform: rotate(120deg) translate(0,-58px); }
-    .petal:nth-child(5) { transform: rotate(180deg) translate(0,-58px); }
-    .petal:nth-child(6) { transform: rotate(240deg) translate(0,-58px); }
-    .petal:nth-child(7) { transform: rotate(300deg) translate(0,-58px); }
-    .size-guide-section { padding: 34px 0; background: #edf0f4; }
-    .size-guide-inner { width: min(1220px,calc(100% - 36px)); margin: auto; display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: center; }
-    .size-guide-copy { padding-left: 28px; border-left: 1px solid rgba(23,32,51,.15); }
-    .size-guide-copy p { margin: 7px 0; color: #626d7e; font-size: 11px; line-height: 1.8; }
-    .size-guide-copy strong { color: var(--ink); }
-    .size-guide-copy .size-guide-footnote { color: #8992a0; font-size: 9px; }
-    .feature-strip { width: min(1220px,calc(100% - 36px)); margin: 0 auto 75px; display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .feature { padding: 22px 18px; text-align: center; }
-    .feature + .feature { border-left: 1px solid var(--line); }
-    .feature strong { display: block; margin-bottom: 7px; font: 17px Georgia,serif; }
-    .feature span { color: var(--muted); font-size: 9px; letter-spacing: .08em; }
-    .about-section { padding: 70px 18px; color: white; background: #17263f; }
-    .about-inner { width: min(900px,100%); margin: auto; text-align: center; }
-    .about-inner .section-kicker { color: #aebbd0; }
-    .about-inner h2 { margin: 0 0 19px; font: 400 clamp(34px,5vw,55px)/1.08 Georgia,serif; }
-    .about-inner p { max-width: 640px; margin: auto; color: #c6d0df; font-size: 12px; line-height: 2; }
-    .contact-section { width: min(1220px,calc(100% - 36px)); margin: 70px auto; display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; }
-    .contact-copy h2 { margin: 0 0 15px; font: 42px Georgia,serif; }
-    .contact-copy p { max-width: 350px; color: var(--muted); font-size: 12px; line-height: 1.9; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .contact-card { padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: white; }
-    .contact-card small { color: var(--muted); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
-    .contact-card h3 { margin: 10px 0 13px; font: 21px Georgia,serif; }
-    .contact-card a { display: block; width: fit-content; margin-top: 8px; color: #53617a; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
-    .upi-note { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
-    .upi-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    .site-footer { padding: 25px 18px; color: #c4cddd; background: #101d35; text-align: center; }
-    .site-footer strong { color: white; font: 19px Georgia,serif; letter-spacing: .12em; }
-    .site-footer p { margin: 9px 0 0; font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
-
-    /* Drawers and dialogs */
-    .overlay { position: fixed; z-index: 60; inset: 0; display: none; background: rgba(10,17,29,.5); }
-    .overlay.open { display: block; }
-    .drawer { position: fixed; z-index: 61; top: 0; right: 0; width: min(430px,100%); height: 100dvh; padding: 22px; display: flex; flex-direction: column; background: #fff; box-shadow: -15px 0 55px rgba(0,0,0,.16); transform: translateX(105%); transition: transform .28s ease; }
-    .drawer.open { transform: translateX(0); }
-    .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
-    .drawer-header h2 { margin: 0; font: 28px Georgia,serif; }
-    .close-button { width: 37px; height: 37px; border: 1px solid var(--line); border-radius: 50%; background: white; cursor: pointer; font-size: 21px; }
-    .drawer-list { flex: 1; overflow-y: auto; padding: 13px 0; }
-    .drawer-empty { padding: 35px 8px; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.8; }
-    .cart-row { display: grid; grid-template-columns: 66px 1fr auto; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: center; }
-    .cart-row img { width: 66px; height: 78px; object-fit: cover; background: #edf0f4; }
-    .cart-row h4 { margin: 0 0 6px; font: 16px Georgia,serif; }
-    .cart-row p { margin: 0 0 6px; color: var(--muted); font-size: 9px; line-height: 1.5; }
-    .quantity-controls { display: flex; align-items: center; gap: 9px; }
-    .quantity-controls button { width: 24px; height: 24px; border: 1px solid var(--line); background: white; cursor: pointer; }
-    .remove-item { margin-top: 7px; padding: 0; border: 0; color: #a14c63; background: none; cursor: pointer; font-size: 9px; text-decoration: underline; }
-    .drawer-footer { padding-top: 16px; border-top: 1px solid var(--line); }
-    .drawer-footer p { color: var(--muted); font-size: 10px; line-h
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Subtle Co.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;background:var(--bg);color:var(--ink);--bg:#eef2f8;--ink:#172942;--accent:#263f64;--soft:#dce5f1}body.women{--bg:#fbf0f2;--ink:#472d39;--accent:#8c4964;--soft:#f1dce3}button,a{font:inherit;cursor:pointer}button{border:0;background:var(--accent);color:white;padding:11px 16px;border-radius:10px}button:focus-visible,a:focus-visible{outline:3px solid #df963d;outline-offset:2px}a{color:inherit}button.alt{background:var(--soft);color:var(--ink)}[hidden]{display:none!important}header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--soft);padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:2px;font-size:20px}nav,.actions,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav a{text-decoration:none;padding:6px;font-size:14px}main{max-width:1200px;margin:auto;padding:20px 4%}h1{font-size:clamp(38px,7vw,88px);line-height:1.02;letter-spacing:-.045em;margin:16px 0}h2{font-size:32px;margin:10px 0 20px}.eyebrow{font-size:12px;letter-spacing:3px;font-weight:bold}.hero{position:relative;overflow:hidden;border-radius:22px;background:var(--soft);min-height:320px;display:grid;grid-template-columns:1fr 1fr;align-items:center}.hero .copy{padding:24px;z-index:1}.hero img.model{width:100%;height:clamp(320px,48vw,560px);object-fit:cover;display:block}.effect{position:absolute;width:110px;height:110px;object-fit:contain;right:8px;top:8px;pointer-events:none}.marquee{overflow:hidden;background:var(--accent);color:white;padding:12px;margin:16px 0 30px;border-radius:8px}.track{display:flex;width:max-content;animation:slide 20s linear infinite}.track span{white-space:nowrap;padding-right:30px;letter-spacing:2px;font-size:13px}@keyframes slide{to{transform:translateX(-50%)}}section{scroll-margin-top:130px;margin-bottom:36px}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}.product{background:white;color:#222;border-radius:18px;overflow:hidden;padding:12px;box-shadow:0 3px 14px #0000000d}.product img{width:100%;height:290px;object-fit:cover;border-radius:12px;background:#eee}.product h3{margin:10px 0 4px}.product p{margin:6px 0}.swatch{width:30px;height:30px;padding:0;border:2px solid #aaa;border-radius:50%}.swatch.active{outline:2px solid var(--accent);outline-offset:2px}select{padding:9px;border:1px solid #aaa;border-radius:8px;background:white;color:#222;font:inherit}.product .row{margin-top:10px}.product button{font-size:14px}.gate{min-height:100vh;display:grid;place-content:center;text-align:center;padding:25px;background:#edf1f7;color:#172942}.gate .row{justify-content:center}.gate button{min-width:130px;background:#263f64}.gate button:last-child{background:#8c4964}.panel{position:fixed;inset:0;background:#0008;z-index:20;display:flex;justify-content:flex-end}.drawer{width:min(420px,100%);background:var(--bg);padding:20px;overflow:auto;height:100%;color:var(--ink)}.item{padding:14px 0;border-bottom:1px solid var(--soft)}.muted{opacity:.75;font-size:14px}.info{background:var(--soft);padding:20px;border-radius:16px}.notice{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:30;background:#172942;color:white;padding:12px 18px;border-radius:12px;max-width:90%;text-align:center}footer{padding:20px 0;border-top:1px solid var(--soft)}@media(max-width:600px){.hero{grid-template-columns:1fr}.hero .copy{padding:18px}.hero img.model{height:300px}.effect{width:75px;height:75px}header{gap:6px}nav{width:100%}main{padding:12px 3%}.product img{height:320px}}@media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="gate" class="gate"><div class="eyebrow">THE SUBTLE CO.</div><h1>Choose your<br>collection.</h1><p>Refined. Effortless. Subtle.</p><div class="row"><button onclick="enter('men')">Men</button><button onclick="enter('women')">Women</button></div></div>
+<div id="store" hidden>
+<header><div class="brand">THE SUBTLE CO.</div><div class="actions"><button class="alt" onclick="openPanel('wish')">♡ Wishlist <span id="wc">0</span></button><button class="alt" onclick="openPanel('cart')">Bag <span id="bc">0</span></button></div><nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#size">Size guide</a><a href="#contact">Contact</a><button class="alt" onclick="changeCollection()">Change collection</button></nav></header>
+<main><div class="hero"><div class="copy"><div class="eyebrow" id="label"></div><h1>Refined.<br>Effortless.<br>Subtle.</h1><button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Explore collection</button></div><img class="model" id="hero" alt="Collection campaign"><img class="effect" id="effect" alt="" aria-hidden="true"></div>
+<div class="marquee"><div class="track"><span id="marq1"></span><span id="marq2"></span></div></div>
+<section id="shop"><div class="eyebrow">CAMPAIGN / ARCHIVE</div><h2 id="shopTitle"></h2><div class="products" id="products"></div></section>
+<section id="about" class="info"><h2>About us</h2><p>The Subtle Co. brings together modern clothing and effortless everyday style for men and women.</p></section>
+<section id="size" class="info"><h2>Size guide</h2><p>Sizes vary by design. Select your size on the product card, or message us for exact garment measurements before ordering.</p></section>
+<section id="contact" class="info"><h2>Contact</h2><p id="contactText"></p><div class="row"><a id="wa" target="_blank" rel="noopener">WhatsApp</a><a id="ig" target="_blank" rel="noopener">Instagram</a></div></section>
+<footer>© The Subtle Co.</footer></main></div>
+<div class="panel" id="panel" hidden><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><div class="row" style="justify-content:space-between"><h2 id="panelTitle"></h2><button class="alt" onclick="closePanel()">Close ×</button></div><div id="panelBody"></div></div></div>
+<div class="notice" id="notice" role="status" hidden></div>
+<script>
+const img='images/';
+const data={
+men:[
+{id:'henley',name:'Ribbed Henley',price:299,sizes:['S','M','L','XL','XXL'],colors:[['Charcoal Grey','#41444a','IMG_20261212_002138.png'],['Navy Blue','#182b4d','IMG_20261212_002127.png'],['Burgundy','#702735','IMG_20261212_002102.png'],['Pure White','#ffffff','IMG_20261212_002115.png']]},
+{id:'jacket',name:'Quilted Hooded Jacket',price:499,sizes:['L'],colors:[['Deep Teal','#18535a','IMG_20261218_132749.png']]}],
+women:[
+{id:'w1',name:'Dress 001',price:null,sizes:[],colors:[['Original','#c78c9e','IMG_20261223_003139.png']]},
+{id:'w2',name:'Dress 002',price:null,sizes:[],colors:[['Original','#c78c9e','IMG_20261223_003207.png']]},
+{id:'w3',name:'Dress 003',price:null,sizes:[],colors:[['Original','#c78c9e','IMG_20261223_003244.png']]},
+{id:'w4',name:'Pink Jacket Style',price:null,sizes:[],colors:[['Original','#c78c9e','IMG_20261223_003523.png']]}]};
+const cfg={men:{hero:'file_000000003f988211bef99d7f143a45b5.webp',effect:'videos/eclipse.gif',phone:'919588230318',ig:'subtle.co.2'},women:{hero:'file_00000000b10c821197a0c51683a4f68b.webp',effect:'videos/petal.gif',phone:'917877269549',ig:'the.subtle.co'}};
+let gender='men',cart=[],wish=[],selection={},panelType='',timer;
+const $=id=>document.getElementById(id);
+function enter(g){gender=g;document.body.className=g;$('gate').hidden=true;$('store').hidden=false;let c=cfg[g];$('hero').src=img+c.hero;$('effect').src=c.effect;$('label').textContent=g==='men'?'MEN / 001':'WOMEN / 001';$('shopTitle').textContent=g==='men'?'Men’s collection':'Women’s collection';let m='THE SUBTLE CO. ✦ '+g.toUpperCase()+' COLLECTION ✦ CAMPAIGN 001 ✦ ';$('marq1').textContent=m;$('marq2').textContent=m;$('wa').href='https://wa.me/'+c.phone;$('ig').href='https://instagram.com/'+c.ig;$('contactText').textContent='WhatsApp: +'+c.phone+' · @'+c.ig;render();window.scrollTo(0,0)}
+function changeCollection(){closePanel();$('store').hidden=true;$('gate').hidden=false;document.body.className='';window.scrollTo(0,0)}
+function sel(p){return selection[p.id]||(selection[p.id]={color:0,size:p.sizes[0]||''})}
+function render(){let root=$('products');root.replaceChildren();data[gender].forEach((p,i)=>{let s=sel(p),el=document.createElement('article');el.className='product';el.innerHTML=`<img src="${img+p.colors[s.color][2]}" alt="${p.name}"><div class="eyebrow">${gender.toUpperCase()} / 00${i+1}</div><h3>${p.name}</h3><p>${p.price===null?'Ask for price':'₹'+p.price}</p><p class="muted">${p.colors[s.color][0]}</p><div class="row" id="colors-${p.id}"></div><div class="row" id="sizes-${p.id}"></div><div class="row"><button class="alt" id="heart-${p.id}">♡ Wishlist</button><button id="add-${p.id}">${p.price===null?'Enquire':'Add to bag'}</button><button id="buy-${p.id}">Buy now</button></div>`;root.appendChild(el);
+p.colors.forEach((c,j)=>{let b=document.createElement('button');b.className='swatch'+(j===s.color?' active':'');b.style.background=c[1];b.title=c[0];b.setAttribute('aria-label',c[0]);b.onclick=()=>{s.color=j;render()};$('colors-'+p.id).appendChild(b)});
+if(p.sizes.length){let t=document.createElement('select');t.setAttribute('aria-label','Size');p.sizes.forEach(z=>{let o=document.createElement('option');o.value=z;o.textContent=z;t.appendChild(o)});t.value=s.size;t.onchange=()=>{s.size=t.value;render()};$('sizes-'+p.id).append('Size ',t)}
+let key=p.id+'-'+s.color+'-'+s.size;let h=$('heart-'+p.id);h.textContent=wish.some(x=>x.key===key)?'♥ Saved':'♡ Wishlist';h.onclick=()=>{let n=wish.findIndex(x=>x.key===key);if(n>=0)wish.splice(n,1);else wish.push(item(p));render();notify('Wishlist updated')};
+$('add-'+p.id).onclick=()=>{if(p.price===null){enquire(item(p));return}cart.push(item(p));counts();notify('Added to bag')};$('buy-'+p.id).onclick=()=>enquire(item(p));
+});counts()}
+function item(p){let s=sel(p);return {key:p.id+'-'+s.color+'-'+s.size,name:p.name,color:p.colors[s.color][0],size:s.size,price:p.price,gender}}
+function counts(){$('wc').textContent=wish.length;$('bc').textContent=cart.length}
+function notify(t){$('notice').textContent=t;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,1800)}
+function message(x){return x.name+' | '+x.color+(x.size?' | Size '+x.size:'')+(x.price!==null?' | ₹'+x.price:' | Please share price and availability')}
+function enquire(x){window.open('https://wa.me/'+cfg[x.gender].phone+'?text='+encodeURIComponent('Hello, I want to order: '+message(x)),'_blank','noopener')}
+function openPanel(type){panelType=type;$('panelTitle').textContent=type==='cart'?'Your bag':'Wishlist';let body=$('panelBody');body.replaceChildren();let arr=type==='cart'?cart:wish;if(!arr.length)body.textContent='Nothing here yet.';arr.forEach((x,i)=>{let d=document.createElement('div');d.className='item';let p=document.createElement('p');p.textContent=message(x);d.appendChild(p);let b=document.createElement('button');b.textContent='Remove';b.className='alt';b.onclick=()=>{arr.splice(i,1);counts();render();openPanel(type)};d.appendChild(b);let q=document.createElement('button');q.textContent='Order / enquire';q.onclick=()=>enquire(x);d.appendChild(q);body.appendChild(d)});if(type==='cart'&&arr.length){let p=document.createElement('p');p.textContent='Total: ₹'+arr.reduce((a,x)=>a+(x.price||0),0);body.appendChild(p);['men','women'].forEach(g=>{let list=arr.filter(x=>x.gender===g);if(!list.length)return;let b=document.createElement('button');b.textContent='Order '+g+' items on WhatsApp';b.onclick=()=>window.open('https://wa.me/'+cfg[g].phone+'?text='+encodeURIComponent('Hello, I want to order:\n'+list.map(message).join('\n')),'_blank','noopener');body.appendChild(b)})}$('panel').hidden=false}
+function closePanel(){$('panel').hidden=true}
+$('panel').addEventListener('click',e=>{if(e.target===$('panel'))closePanel()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
+</script></body></html>
