@@ -43,6 +43,12 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
 .zoom{position:fixed;inset:0;z-index:40;background:#000e;display:grid;place-items:center;padding:12px}
 .zoom img{max-width:100%;max-height:95vh}
 .notice{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:30;background:#172942;color:#fff;padding:12px 18px;border-radius:12px;width:max-content;max-width:90%}
+.switch{display:flex;width:max-content;margin:14px auto 0;padding:4px;border-radius:999px;background:var(--soft)}
+.switch button{min-width:120px;background:transparent;color:var(--ink)}
+.switch button.on{background:var(--accent);color:#fff}
+.emblem{position:relative;width:min(340px,100%);aspect-ratio:1;margin:16px auto;border-radius:50%;overflow:hidden}
+.emblem img{width:100%;height:100%;display:block}
+.emblem span{position:absolute;inset:0;display:grid;place-content:center;padding:18%;color:#fff;font:500 clamp(20px,5.8vw,28px)/1.6 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.14em;text-shadow:0 2px 6px #000,0 0 18px #000}
 </style>
 </head>
 <body>
@@ -64,13 +70,16 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
       <button class="alt" onclick="openPanel('me')">Sign in</button>
       <button class="alt" onclick="openPanel('wish')">♡ <span id="wc">0</span></button>
       <button class="alt" onclick="openPanel('cart')">Bag <span id="bc">0</span></button>
-      <button class="alt" onclick="changeCollection()">Change</button>
     </div>
   </header>
+  <div class="switch">
+    <button id="swMen" onclick="enter('men')">Men</button>
+    <button id="swWomen" onclick="enter('women')">Women</button>
+  </div>
   <main>
     <div class="box center-text">
       <h1>Refined.<br>Effortless.<br>Subtle.</h1>
-      <h2 id="shopTitle"></h2>
+      <div class="emblem"><img id="effect" alt=""><span id="shopTitle"></span></div>
     </div>
     <div class="row" style="margin-bottom:12px">
       <input id="q" type="search" placeholder="Search products" oninput="render()">
@@ -122,13 +131,11 @@ women:[
 P('w1','Peony Mist',499,'IMG_20261223_003139.png'),
 P('w2','Rosé Velvet',499,'IMG_20261223_003207.png'),
 P('w3','Blush Reverie',499,'IMG_20261223_003244.png'),
-P('w5','Hibiscus Bloom',499,'hibiscus-dress.png',['S','L']),
-P('w6','Rose Shimmer',499,'shimmer-dress.png',['S','M']),
 P('w4','Petal Luxe Jacket',499,'IMG_20261223_003523.png')
 ]};
 const cfg={
-men:{title:'Men’s collection',phone:'919588230318',ig:'subtle.co.2'},
-women:{title:'Women’s collection',phone:'917877269549',ig:'the.subtle.co'}
+men:{effect:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 270'%3E%3Cdefs%3E%3CradialGradient id='b'%3E%3Cstop offset='.55' stop-color='%238fd0ff'/%3E%3Cstop offset='1' stop-color='%232f62ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='270' height='270' fill='%2304060f'/%3E%3Cg opacity='1'%3E%3Cellipse cx='135' cy='135' rx='132' ry='104' fill='url%28%23b%29'/%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 135 135' to='360 135 135' dur='7s' repeatCount='indefinite'/%3E%3C/g%3E%3Cg opacity='0.8'%3E%3Cellipse cx='135' cy='135' rx='102' ry='130' fill='url%28%23b%29'/%3E%3CanimateTransform attributeName='transform' type='rotate' from='360 135 135' to='0 135 135' dur='5s' repeatCount='indefinite'/%3E%3C/g%3E%3Ccircle cx='135' cy='135' r='86' fill='%2304060f' stroke='%23e6f6ff' stroke-width='2'/%3E%3C/svg%3E",title:'Men’s collection',phone:'919588230318',ig:'subtle.co.2'},
+women:{effect:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 270 270'%3E%3Cdefs%3E%3CradialGradient id='m'%3E%3Cstop offset='.5' stop-color='%23ff9fba'/%3E%3Cstop offset='1' stop-color='%23ff9fba' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='270' height='270' fill='%231c0a12'/%3E%3Cg%3E%3Ccircle cx='135' cy='135' r='112' fill='url%28%23m%29'/%3E%3Ccircle cx='153' cy='125' r='100' fill='%231c0a12'/%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 135 135' to='360 135 135' dur='8s' repeatCount='indefinite'/%3E%3C/g%3E%3Cpath d='M65 75l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23ffe9d0'%3E%3Canimate attributeName='opacity' values='0%3B1%3B0' dur='1.8s' repeatCount='indefinite'/%3E%3C/path%3E%3Cpath d='M210 175l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23ffe9d0'%3E%3Canimate attributeName='opacity' values='1%3B0%3B1' dur='2.4s' repeatCount='indefinite'/%3E%3C/path%3E%3Cpath d='M200 70l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23ffe9d0'%3E%3Canimate attributeName='opacity' values='0%3B1%3B0' dur='3s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E",title:'Women’s collection',phone:'917877269549',ig:'the.subtle.co'}
 };
 const coupons={
 SUBTLE5:{pct:5,min:1},SUBTLE10:{pct:10,min:2},SUBTLE15:{pct:15,min:3},SUBTLE20:{pct:20,min:4},
@@ -144,7 +151,7 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let me=load('tsc_me',null),cart=load('tsc_cart',[]),wish=load('tsc_wish',[]);
 let gender='men',cat='all',code='',panelType='',timer,picks={};
-const valid=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.image&&x.name&&x.qty);
+const valid=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.image&&x.name&&x.qty&&!/hibiscus|shimmer/.test(x.image));
 cart=valid(cart);wish=valid(wish);
 
 function note(t){$('notice').textContent=t;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,2500)}
@@ -155,12 +162,15 @@ gender=g;cat='all';$('q').value='';$('sort').value='';
 document.body.className=g;$('gate').hidden=true;$('store').hidden=false;
 const c=cfg[g];
 $('shopTitle').textContent=c.title;
+$('effect').src=c.effect;
+$('swMen').className=g==='men'?'on':'';
+$('swWomen').className=g==='women'?'on':'';
+closePanel();
 $('wa').href='https://wa.me/'+c.phone;
 $('ig').href='https://instagram.com/'+c.ig;
 $('contactText').textContent='WhatsApp: +'+c.phone+' · @'+c.ig;
 render();scrollTo(0,0);
 }
-function changeCollection(){closePanel();$('store').hidden=true;$('gate').hidden=false;document.body.className='';scrollTo(0,0)}
 
 function btn(text,fn,cls){const b=document.createElement('button');b.textContent=text;b.onclick=fn;if(cls)b.className=cls;return b}
 
