@@ -22,13 +22,14 @@ input,select,textarea{padding:11px 14px;border:1px solid #bbb;border-radius:14px
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .center{justify-content:center}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 4%;border-bottom:1px solid var(--soft);justify-content:space-between}
-.brand img{width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-right:8px}
+#logo{width:44px;height:44px;border-radius:50%;object-fit:cover}
+@media(max-width:640px){header>.row:nth-of-type(2){order:3;width:100%;justify-content:flex-end}}
 .brand{font-family:Cinzel,Georgia,serif;letter-spacing:.18em;font-weight:700}
 main{max-width:1100px;margin:auto;padding:16px 4%}
 .gate{min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px}
 .box{background:var(--soft);border-radius:18px;padding:20px;margin-bottom:24px}
 .center-text{text-align:center}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:20px;margin-bottom:30px}
+.products{scroll-margin-top:80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:20px;margin-bottom:30px}
 .product{background:#fff;color:#222;border-radius:18px;overflow:hidden;padding-bottom:14px}
 .product>div{padding:0 14px}
 .product>.gallery{position:relative;padding:0}
@@ -37,6 +38,11 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
 .slides img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:contain;background:#eee;scroll-snap-align:start;cursor:zoom-in}
 .product .row{margin-top:8px}
 .product select{width:auto;padding:8px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:#000a;width:36px;height:36px;padding:0;font-size:22px;line-height:1}
+.arrow.prev{left:8px}.arrow.next{right:8px}
+.menu-btn{background:transparent;color:var(--ink);font-size:28px;padding:0 10px 0 0;line-height:1}
+.drawer .menu-item{display:block;width:100%;text-align:left;margin-bottom:10px}
+.panel.left{justify-content:flex-start}
 .swatch{width:30px;height:30px;padding:0;border:2px solid #aaa}
 .panel{position:fixed;inset:0;background:#0008;z-index:20;display:flex;justify-content:flex-end}
 .drawer{width:min(420px,100%);height:100%;overflow:auto;background:var(--bg);padding:18px}
@@ -66,12 +72,13 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
 
 <div id="store" hidden>
   <header class="row">
-    <div class="brand"><img id="logo" alt="">THE SUBTLE CO.</div>
+    <div class="row" style="flex-wrap:nowrap"><button class="menu-btn" aria-label="Open menu" onclick="openPanel('menu')">☰</button><div class="brand">THE SUBTLE CO.</div></div>
     <div class="row">
       <button class="alt" onclick="openPanel('me')">Sign in</button>
       <button class="alt" onclick="openPanel('wish')">♡ <span id="wc">0</span></button>
       <button class="alt" onclick="openPanel('cart')">Bag <span id="bc">0</span></button>
     </div>
+    <img id="logo" alt="The Subtle Co. logo">
   </header>
   <div class="switch">
     <button id="swMen" onclick="enter('men')">Men</button>
@@ -115,7 +122,11 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
 
 <script>
 // if a picture is not beside index.html, look in the images folder
-document.addEventListener('error',e=>{const g=e.target;if(g.tagName!=='IMG')return;const src=g.getAttribute('src')||'',n=+g.dataset.try||0,dirs=['images/','Images/','image/'];if(!src||n>=dirs.length){if(g.id==='logo')g.hidden=true;const b=g.parentNode;if(b.classList.contains('slides')&&g!==b.firstElementChild){g.remove();count(b)}return}g.dataset.try=n+1;g.src=dirs[n]+src.split('/').pop()},true);
+document.addEventListener('error',e=>{const g=e.target;if(g.tagName!=='IMG')return;const src=g.getAttribute('src')||'';if(!src)return;
+const n=+g.dataset.try||0,base=g.dataset.base||(g.dataset.base=src.split('/').pop()),stem=base.replace(/\.\w+$/,''),tries=[];
+['','images/','Images/','image/'].forEach(d=>[base,...['.png','.jpg','.jpeg','.PNG','.JPG'].map(x=>stem+x)].forEach(f=>tries.includes(d+f)||d+f===base||tries.push(d+f)));
+if(n<tries.length){g.dataset.try=n+1;g.src=tries[n];return}
+if(g.id==='logo')g.hidden=true;const b=g.parentNode;if(b.classList.contains('slides')&&g!==b.firstElementChild){g.remove();count(b)}},true);
 const UPI_ID=''; // put your UPI ID between the quotes
 const SHIP=50;
 const cfg={
@@ -131,7 +142,8 @@ P('henley','Ribbed Henley',299,'henleys',[['Charcoal Grey','#41444a',I('202057')
 P('leather','Midnight Rider Jacket',999,'winter',[['Black','#111216',I('122716')]]),
 P('check','Indigo Checked Shirt',499,'shirts',[['Blue / White','#27457a',I('122739')]]),
 P('redjacket','Inferno Rider Jacket',550,'winter',[['Red / Black','#a3121f',I('202045')]],[],1000),
-P('racer','Scarlet Circuit Jacket',null,'winter',[['Black / Red','#a3121f','racer_jacket.png']]),
+// HIDDEN FOR NOW (delete the // to show again)
+// P('racer','Scarlet Circuit Jacket',null,'winter',[['Black / Red','#a3121f','racer_jacket.png']]),
 P('redsolo','Ruby Blaze Jacket',550,'winter',[['Red','#b3141f','red_jacket.png']])
 ],
 women:[
@@ -165,7 +177,7 @@ w10:['coat_2.png','coat_3.png'],
 w11:['sweater_2.png','sweater_3.png'],
 };
 const pics=p=>[...p.colors.map(c=>[c[2],c[0]]),...(MORE[p.id]||[]).map((f,i)=>[f,'view '+(i+2)])];
-function count(el){const c=el.parentNode.querySelector('.num');if(c)c.hidden=el.children.length<2;if(c)c.textContent=Math.round(el.scrollLeft/(el.clientWidth||1))+1+' / '+el.children.length}
+function count(el){el.parentNode.querySelectorAll('.arrow').forEach(a=>a.hidden=el.children.length<2);const c=el.parentNode.querySelector('.num');if(c)c.hidden=el.children.length<2;if(c)c.textContent=Math.round(el.scrollLeft/(el.clientWidth||1))+1+' / '+el.children.length}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
@@ -174,6 +186,7 @@ let shop='men',cat='',panel='',timer;
 let cart=load('sc_cart',[]),wish=load('sc_wish',[]),me=load('sc_me',{}),orders=load('sc_orders',[]);
 const all=[...data.men,...data.women];
 const find=id=>all.find(p=>p.id===id);
+cart=cart.filter(x=>find(x.id));wish=wish.filter(find);
 const wa=text=>'https://wa.me/'+cfg[shop].phone+'?text='+encodeURIComponent(text);
 function say(t){const n=$('notice');n.textContent=t;n.hidden=false;clearTimeout(timer);timer=setTimeout(()=>n.hidden=true,2500)}
 
@@ -184,7 +197,7 @@ function enter(s){
   $('swMen').className=s==='men'?'on':'';
   $('swWomen').className=s==='women'?'on':'';
   $('shopTitle').textContent=cfg[s].title;
-  $('logo').hidden=false;$('logo').dataset.try=0;$('logo').src=cfg[s].logo;
+  $('logo').hidden=false;$('logo').dataset.try=0;delete $('logo').dataset.base;$('logo').src=cfg[s].logo;
   $('wa').href=wa('Hi The Subtle Co.');
   $('ig').href='https://instagram.com/'+cfg[s].ig;
   $('q').value='';
@@ -193,7 +206,7 @@ function enter(s){
 
 function card(p){
   return `<div class="product">
-  <div class="gallery"><div class="slides" id="s-${p.id}" onscroll="count(this)">${pics(p).map(c=>`<img src="${c[0]}" alt="${p.name}, ${c[1]}" onclick="zoom(this.src)">`).join('')}</div>${pics(p).length>1?`<span class="num">1 / ${pics(p).length}</span>`:''}</div>
+  <div class="gallery"><div class="slides" id="s-${p.id}" onscroll="count(this)">${pics(p).map(c=>`<img src="${c[0]}" alt="${p.name}, ${c[1]}" onclick="zoom(this.src)">`).join('')}</div>${pics(p).length>1?`<button class="arrow prev" aria-label="Previous photo" onclick="slide('${p.id}',-1)">‹</button><button class="arrow next" aria-label="Next photo" onclick="slide('${p.id}',1)">›</button><span class="num">1 / ${pics(p).length}</span>`:''}</div>
   <div><h3>${p.name}</h3>
   <b>${p.price?p.price+'/-':'Price on request'}</b> ${p.was?`<s>${p.was}/-</s>`:''}
   <div class="row">${p.colors.map((c,i)=>`<button class="swatch" title="${c[0]}" aria-label="${c[0]}" style="background:${c[1]}" onclick="colour('${p.id}',${i})"></button>`).join('')}</div>
@@ -202,6 +215,10 @@ function card(p){
   <button class="alt" onclick="like('${p.id}')">${wish.includes(p.id)?'♥':'♡'}</button></div></div></div>`;
 }
 function colour(id,i){const s=$('s-'+id);s.scrollTo({left:s.clientWidth*i,behavior:'smooth'})}
+
+function slide(id,d){const s=$('s-'+id),n=s.children.length,i=(Math.round(s.scrollLeft/(s.clientWidth||1))+d+n)%n;s.scrollTo({left:s.clientWidth*i,behavior:'smooth'})}
+
+function pick(c){cat=c;$('q').value='';closePanel();render();$('products').scrollIntoView()}
 
 function render(){
   const list=data[shop];
@@ -229,6 +246,11 @@ function removeItem(i){cart.splice(i,1);save('sc_cart',cart);counts();openPanel(
 
 function openPanel(k){
   panel=k;let h='';
+  if(k==='menu'){
+    const names={shirts:'All shirts',winter:'Winter collection',henleys:'Henleys',dresses:'Dresses',tops:'Tops'},other=shop==='men'?'women':'men';
+    h=['',...new Set(data[shop].map(p=>p.cat))].map(c=>`<button class="menu-item ${c===cat?'':'alt'}" onclick="pick('${c}')">${c?names[c]||c:'All products'}</button>`).join('')
+      +`<hr><button class="menu-item" onclick="closePanel();enter('${other}')">Switch to ${other==='men'?'Men':'Women'}</button>`;
+  }
   if(k==='cart'){
     const sum=cart.reduce((t,x)=>t+find(x.id).price,0);
     h=cart.map((x,i)=>`<div class="item"><img src="${x.img}" alt=""><div><b>${find(x.id).name}</b><br>${x.colour} ${x.size}<br>${find(x.id).price}/-<br><button class="alt" onclick="removeItem(${i})">Remove</button></div></div>`).join('');
@@ -241,8 +263,8 @@ function openPanel(k){
     <input id="m" type="tel" placeholder="10-digit mobile number" value="${esc(me.mobile||'')}">
     <textarea id="a" placeholder="Full address with PIN code">${esc(me.address||'')}</textarea>
     <button onclick="signIn()">Save details</button><h3>Your orders</h3>`+(orders.map(o=>`<div class="item"><div><b>${o.id}</b><br>${esc(o.items)}<br>${o.total}/-</div></div>`).join('')||'<p>No orders yet.</p>');
-  $('panelTitle').textContent={cart:'Your bag',wish:'Favourites',me:'Your details'}[k];
-  $('panelBody').innerHTML=h;$('panel').hidden=false;
+  $('panelTitle').textContent={menu:'Menu',cart:'Your bag',wish:'Favourites',me:'Your details'}[k];
+  $('panelBody').innerHTML=h;$('panel').classList.toggle('left',k==='menu');$('panel').hidden=false;
 }
 function closePanel(){panel='';$('panel').hidden=true}
 function signIn(){
