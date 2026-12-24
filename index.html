@@ -22,7 +22,7 @@ input,select,textarea{padding:11px 14px;border:1px solid #bbb;border-radius:14px
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .center{justify-content:center}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 4%;border-bottom:1px solid var(--soft);justify-content:space-between}
-#logo{width:44px;height:44px;border-radius:50%;object-fit:cover}
+#logo{width:40px;height:40px;border-radius:50%;object-fit:cover}
 @media(max-width:640px){header>.row:nth-of-type(2){order:3;width:100%;justify-content:flex-end}}
 .brand{font-family:Cinzel,Georgia,serif;letter-spacing:.18em;font-weight:700}
 main{max-width:1100px;margin:auto;padding:16px 4%}
@@ -55,8 +55,40 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
 .switch{display:flex;width:max-content;margin:14px auto 0;padding:4px;border-radius:999px;background:var(--soft)}
 .switch button{min-width:120px;background:transparent;color:var(--ink)}
 .switch button.on{background:var(--accent);color:#fff}
-.emblem{position:relative;width:min(340px,100%);aspect-ratio:1;margin:16px auto;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#04060f 55%,var(--accent),#04060f 75%)}
-.emblem span{position:absolute;inset:0;display:grid;place-content:center;padding:18%;color:#fff;font:500 clamp(20px,5.8vw,28px)/1.6 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.14em}
+.emblem{position:relative;width:230px;max-width:100%;aspect-ratio:1;margin:16px auto}
+.emblem::before,.emblem::after{content:"";position:absolute;border-radius:50%}
+.emblem::before{inset:0;background:conic-gradient(var(--accent),#fff,#ffd98a,var(--accent),#fff,var(--accent));box-shadow:0 0 28px var(--accent);animation:spin 5s linear infinite}
+.emblem::after{inset:7px;background:#04060f;animation:eclipse 6s ease-in-out infinite alternate}
+.emblem span{position:absolute;inset:0;z-index:1;display:grid;place-content:center;padding:12%;color:#fff;font:500 19px/1.6 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.1em}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes eclipse{from{transform:translate(-6px,-4px)}to{transform:translate(6px,4px)}}
+.women .emblem::before{background:radial-gradient(circle at 56% 44%,#04060f 55%,var(--accent) 68%,#04060f 80%);animation:spin 4s linear infinite}
+.women .emblem::after{display:none}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--accent);color:#fff;padding:7px 0;font-size:14px}
+.ticker div{display:inline-block;animation:move 18s linear infinite}
+.ticker span{padding-right:40px}
+@keyframes move{to{transform:translateX(-50%)}}
+/* MEN ECLIPSE */
+.men .emblem{margin:30px auto}
+.men .emblem::before{inset:-12px;background:conic-gradient(#2f6fd6,#cfe4ff,#2f6fd6,#0b1a38,#ffd98a,#fff6dc,#2f6fd6);filter:blur(9px);box-shadow:none;animation:spin 7s linear infinite}
+.men .emblem::after{inset:4px;background:radial-gradient(circle,#0b1020,#000 70%);box-shadow:0 0 0 2px #fff4d6,0 0 18px 4px #7fb2ff,inset 0 0 30px #1d3d73;animation:pulse 3s ease-in-out infinite alternate}
+.men .emblem span::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 2%,#fff 0 4px,#ffe7a8 7px,#ffd98a55 14px,transparent 26px);animation:spin 5s linear infinite}
+@keyframes pulse{to{box-shadow:0 0 0 2px #fff,0 0 34px 10px #7fb2ff,inset 0 0 40px #2a559c}}
+/* MEN ECLIPSE: orbit ring and stars */
+.men .emblem{width:220px;margin:46px auto}
+.men .emblem span::before{content:"";position:absolute;inset:-28px;border-radius:50%;border:1.5px dashed #2f6fd688;background:radial-gradient(circle at 50% 6px,#2f6fd6 0 5px,transparent 6px),radial-gradient(circle at 50% calc(100% - 5px),#e0a93a 0 4px,transparent 5px);background-origin:border-box;background-repeat:no-repeat;animation:spin 12s linear infinite reverse}
+.men .box.center-text{position:relative;overflow:hidden}
+.men .box.center-text::after{content:"✦";position:absolute;left:9%;bottom:220px;color:#2f6fd6;font-size:22px;text-shadow:72vw -20px #e0a93a,4vw 170px #e0a93a,70vw 180px #2f6fd6;animation:twinkle 1.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes twinkle{from{opacity:.15}to{opacity:1}}
+/* WOMEN: blooming flower */
+.women .emblem{width:220px;margin:52px auto}
+.women .emblem::before{display:block;inset:-34px;border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='%23e8719b' fill-opacity='.65'%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(0 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(30 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(60 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(90 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(120 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(150 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(180 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(210 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(240 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(270 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(300 100 100)'/%3E%3Cellipse cx='100' cy='36' rx='21' ry='34' transform='rotate(330 100 100)'/%3E%3C/svg%3E") center/contain no-repeat;animation:spin 24s linear infinite}
+.women .emblem::after{display:block;inset:14px;background:radial-gradient(circle,#7a2b4c,#3a1025 75%);box-shadow:0 0 0 4px #fff,0 0 0 7px #e0a17f,0 0 30px 8px #f48fb1;animation:breathe 3s ease-in-out infinite alternate}
+.women .emblem span::before{content:"";position:absolute;inset:-14px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='%23f6b8cd' fill-opacity='.65'%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(0 100 100)'/%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(36 100 100)'/%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(72 100 100)'/%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(108 100 100)'/%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(144 100 100)'/%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(180 100 100)'/%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(216 100 100)'/%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(252 100 100)'/%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(288 100 100)'/%3E%3Cellipse cx='100' cy='38' rx='21' ry='36' transform='rotate(324 100 100)'/%3E%3C/svg%3E") center/contain no-repeat;animation:spin 18s linear infinite reverse;-webkit-mask:radial-gradient(circle closest-side,transparent 83%,#000 84%);mask:radial-gradient(circle closest-side,transparent 83%,#000 84%)}
+.women .box.center-text{position:relative;overflow:hidden}
+.women .box.center-text::after{content:"♥";position:absolute;left:10%;bottom:-30px;font-size:22px;color:#e0528a;text-shadow:74vw 90px #c9788f,6vw 190px #f48fb1,70vw 260px #e0528a;animation:rise 7s linear infinite;pointer-events:none}
+@keyframes breathe{to{transform:scale(1.05)}}
+@keyframes rise{to{transform:translateY(-620px);opacity:0}}
 </style>
 </head>
 <body>
@@ -97,6 +129,7 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
         <option value="high">Price: high to low</option>
       </select>
     </div>
+    <div class="ticker" style="margin-bottom:12px;border-radius:999px"><div id="ticker"></div></div>
     <div class="row" id="cats" style="margin-bottom:14px"></div>
     <div class="products" id="products"></div>
     <div class="box"><h2>About us</h2><p>The Subtle Co. brings together modern clothing and effortless everyday style for men and women.</p></div>
@@ -129,12 +162,15 @@ if(n<tries.length){g.dataset.try=n+1;g.src=tries[n];return}
 if(g.id==='logo')g.hidden=true;const b=g.parentNode;if(b.classList.contains('slides')&&g!==b.firstElementChild){g.remove();count(b)}},true);
 const UPI_ID=''; // put your UPI ID between the quotes
 const SHIP=50;
+// MOVING LINE: change the words between the quotes
+const LINE='Refined. Effortless. Subtle.  •  All-India delivery  •  Flat 50/- shipping  •';
 const cfg={
 men:{title:'Men’s collection',phone:'919588230318',ig:'subtle.co.2',logo:'logo_men.jpg'},
 women:{title:'Women’s collection',phone:'919588230318',ig:'the.subtle.co',logo:'logo_women.jpg'}
 };
 const P=(id,name,price,cat,colors,sizes=[],was)=>({id,name,price,cat,colors,sizes,was});
-const I=n=>'IMG_20261223_'+n+'.png';
+const I=n=>'images/IMG_20261223_'+n+'.png';
+const J=n=>'images/IMG_20261224_'+n+'.png';
 const data={
 men:[
 P('spider','Crimson Web Sweatshirt',599,'winter',[['Black','#111216',I('122727')]]),
@@ -144,7 +180,12 @@ P('check','Indigo Checked Shirt',499,'shirts',[['Blue / White','#27457a',I('1227
 P('redjacket','Inferno Rider Jacket',550,'winter',[['Red / Black','#a3121f',I('202045')]],[],1000),
 // HIDDEN FOR NOW (delete the // to show again)
 // P('racer','Scarlet Circuit Jacket',null,'winter',[['Black / Red','#a3121f','racer_jacket.png']]),
-P('redsolo','Ruby Blaze Jacket',550,'winter',[['Red','#b3141f','red_jacket.png']])
+P('m1','Urban Legend Sweatshirt',null,'winter',[['Black','#111216',J('104214')],['Maroon','#5e1522',J('103231')],['Navy Blue','#182b4d',J('103318')],['Coffee Brown','#4a2c20',J('104225')]]),
+P('m2','Crimson Outlaw Leather Jacket',null,'winter',[['Oxblood','#4f1a1c','images/1798089796719.png']]),
+P('m3','Shadow Storm Puffer',null,'winter',[['Black','#111216',J('105305')]]),
+P('m4','Silver Bullet Quarter Zip',null,'winter',[['Grey','#a5a6a8',J('111258')]]),
+// HIDDEN: no photo of this jacket in GitHub yet
+// P('redsolo','Ruby Blaze Jacket',550,'winter',[['Red','#b3141f','red_jacket.png']])
 ],
 women:[
 P('w1','Rose Aurora Gown',550,'dresses',[['Blush','#d9a9a9',I('003139')]]),
@@ -157,28 +198,37 @@ P('w8','Midnight Muse Gown',550,'dresses',[['Black','#111216',I('213307')]]),
 P('w3','Sweetheart Soirée Top',550,'tops',[['Pink','#f0a8c0',I('003244')]]),
 P('w9','Silver Mist Sweatshirt',550,'winter',[['Grey','#a5a6a8',I('213506')]]),
 P('w10','Noir Monarch Coat',550,'winter',[['Black','#111216',I('214123')]]),
-P('w11','Celestial Cloud Sweater',550,'winter',[['Powder Blue','#a9c2e0',I('214252')]])
+P('w11','Celestial Cloud Sweater',550,'winter',[['Powder Blue','#a9c2e0',I('214252')]]),
+P('w12','Velvet Ember Dress',550,'dresses',[['Maroon','#5e1224',J('110514')]]),
+P('w13','Ivory Bow Noir Gown',550,'dresses',[['Black / White','#17171a',J('110841')]]),
+P('w14','Cocoa Silk Muse Gown',550,'dresses',[['Dark Brown','#3b221c',J('111241')]]),
+P('w15','Polka Daydream Gown',550,'dresses',[['Cream / Brown','#efe3b8',J('111341')]]),
+P('w16','Indigo Denim Jacket',550,'winter',[['Dark Blue','#1f3354',I('214613')]]),
+P('w17','Midnight Bomber Jacket',550,'winter',[['Black','#111216',J('105636')]]),
+P('w18','New York Varsity Sweatshirt',550,'winter',[['Red','#c01f26',J('105655')]]),
+P('w19','Sweet Hearts Sweater',550,'winter',[['Black / White','#1b1d29',J('105708')]]),
+P('w20','Starlight Raglan Sweatshirt',550,'winter',[['Grey / Navy','#9a9da3',J('105856')]]),
+P('w21','Boba Girl Sweatshirt',550,'winter',[['Grey','#b3b4b8',J('110000')]]),
+P('w22','Caramel Monogram Sweater',550,'winter',[['Caramel','#a9672f',J('110302')]])
 ]};
 
-// EXTRA PHOTOS: add file names between the brackets, e.g. leather:['back.png','side.png'],
+// EXTRA PHOTOS: ['file', colour number]. Only different views (back, side, close-up, flat).
+const X=n=>[I(n),0];
 const MORE={
-leather:['leather_2.png'],
-redsolo:['red_jacket_2.png'],
-w1:['rose_2.png','rose_3.png'],
-w2:['blooming_2.png','blooming_3.png'],
-w4:['crimson_2.png','crimson_3.png'],
-w5:['pink_2.png','pink_3.png'],
-w6:['scarlet_2.png','scarlet_3.png'],
-w7:['wild_2.png','wild_3.png'],
-w8:['midnight_2.png','midnight_3.png'],
-w3:['top_2.png','top_3.png'],
-w9:['silver_2.png','silver_3.png'],
-w10:['coat_2.png','coat_3.png'],
-w11:['sweater_2.png','sweater_3.png'],
+leather:[X('122705')],
+redjacket:[X('122650')],
+w7:[X('212955'),X('212858')],
+w8:[X('213315'),X('213327')],
+w10:[X('214112'),X('214102')],
+w12:[[J('110530'),0]],
+w13:[['images/1798090648615.png',0]],
+w15:[[J('111522'),0]],
+w17:[[J('105646'),0]]
 };
-const pics=p=>[...p.colors.map(c=>[c[2],c[0]]),...(MORE[p.id]||[]).map((f,i)=>[f,'view '+(i+2)])];
+const pics=p=>[...p.colors.map((c,i)=>[c[2],c[0],i]),...(MORE[p.id]||[]).map(([f,c],i)=>[f,'view '+(i+2),c])];
 function count(el){el.parentNode.querySelectorAll('.arrow').forEach(a=>a.hidden=el.children.length<2);const c=el.parentNode.querySelector('.num');if(c)c.hidden=el.children.length<2;if(c)c.textContent=Math.round(el.scrollLeft/(el.clientWidth||1))+1+' / '+el.children.length}
 const $=id=>document.getElementById(id);
+$('ticker').innerHTML=('<span>'+LINE+'</span>').repeat(8);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -206,88 +256,4 @@ function enter(s){
 
 function card(p){
   return `<div class="product">
-  <div class="gallery"><div class="slides" id="s-${p.id}" onscroll="count(this)">${pics(p).map(c=>`<img src="${c[0]}" alt="${p.name}, ${c[1]}" onclick="zoom(this.src)">`).join('')}</div>${pics(p).length>1?`<button class="arrow prev" aria-label="Previous photo" onclick="slide('${p.id}',-1)">‹</button><button class="arrow next" aria-label="Next photo" onclick="slide('${p.id}',1)">›</button><span class="num">1 / ${pics(p).length}</span>`:''}</div>
-  <div><h3>${p.name}</h3>
-  <b>${p.price?p.price+'/-':'Price on request'}</b> ${p.was?`<s>${p.was}/-</s>`:''}
-  <div class="row">${p.colors.map((c,i)=>`<button class="swatch" title="${c[0]}" aria-label="${c[0]}" style="background:${c[1]}" onclick="colour('${p.id}',${i})"></button>`).join('')}</div>
-  <div class="row">${p.sizes.length?`<select id="z-${p.id}"><option value="">Size</option>${p.sizes.map(z=>`<option>${z}</option>`).join('')}</select>`:''}
-  ${p.price?`<button onclick="add('${p.id}')">Add to bag</button>`:`<a class="btn" target="_blank" href="${wa('Hi, what is the price of '+p.name+'?')}">Ask price</a>`}
-  <button class="alt" onclick="like('${p.id}')">${wish.includes(p.id)?'♥':'♡'}</button></div></div></div>`;
-}
-function colour(id,i){const s=$('s-'+id);s.scrollTo({left:s.clientWidth*i,behavior:'smooth'})}
-
-function slide(id,d){const s=$('s-'+id),n=s.children.length,i=(Math.round(s.scrollLeft/(s.clientWidth||1))+d+n)%n;s.scrollTo({left:s.clientWidth*i,behavior:'smooth'})}
-
-function pick(c){cat=c;$('q').value='';closePanel();render();$('products').scrollIntoView()}
-
-function render(){
-  const list=data[shop];
-  $('cats').innerHTML=['',...new Set(list.map(p=>p.cat))].map(c=>`<button class="${c===cat?'':'alt'}" onclick="cat='${c}';render()">${c||'all'}</button>`).join('');
-  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
-  const out=list.filter(p=>(!cat||p.cat===cat)&&p.name.toLowerCase().includes(q));
-  if(s)out.sort((a,b)=>(a.price===null)-(b.price===null)||(s==='low'?a.price-b.price:b.price-a.price));
-  $('products').innerHTML=out.map(card).join('')||'<p>No products found.</p>';
-  counts();
-}
-function counts(){$('wc').textContent=wish.length;$('bc').textContent=cart.length}
-
-function add(id){
-  const p=find(id),z=$('z-'+id);
-  if(p.sizes.length&&!(z&&z.value))return say(z?'Please choose a size':'Open the collection to choose a size');
-  const s=$('s-'+id),n=s?Math.round(s.scrollLeft/(s.clientWidth||1)):0,i=n<p.colors.length?n:0;
-  cart.push({id,colour:p.colors[i][0],img:p.colors[i][2],size:z?z.value:''});
-  save('sc_cart',cart);counts();say('Added to bag');
-}
-function like(id){
-  wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];
-  save('sc_wish',wish);render();if(panel==='wish')openPanel('wish');
-}
-function removeItem(i){cart.splice(i,1);save('sc_cart',cart);counts();openPanel('cart')}
-
-function openPanel(k){
-  panel=k;let h='';
-  if(k==='menu'){
-    const names={shirts:'All shirts',winter:'Winter collection',henleys:'Henleys',dresses:'Dresses',tops:'Tops'},other=shop==='men'?'women':'men';
-    h=['',...new Set(data[shop].map(p=>p.cat))].map(c=>`<button class="menu-item ${c===cat?'':'alt'}" onclick="pick('${c}')">${c?names[c]||c:'All products'}</button>`).join('')
-      +`<hr><button class="menu-item" onclick="closePanel();enter('${other}')">Switch to ${other==='men'?'Men':'Women'}</button>`;
-  }
-  if(k==='cart'){
-    const sum=cart.reduce((t,x)=>t+find(x.id).price,0);
-    h=cart.map((x,i)=>`<div class="item"><img src="${x.img}" alt=""><div><b>${find(x.id).name}</b><br>${x.colour} ${x.size}<br>${find(x.id).price}/-<br><button class="alt" onclick="removeItem(${i})">Remove</button></div></div>`).join('');
-    h=cart.length?h+`<p>Items ${sum}/- + shipping ${SHIP}/-<br><b>Total ${sum+SHIP}/-</b></p>
-    ${UPI_ID?`<div class="row"><button onclick="pay('phonepe://pay')">PhonePe</button><button onclick="pay('paytmmp://pay')">Paytm</button></div><br>`:''}
-    <button onclick="order()">Send order on WhatsApp</button>`:'<p>Your bag is empty.</p>';
-  }
-  if(k==='wish')h=wish.map(id=>{const p=find(id);return `<div class="item"><img src="${p.colors[0][2]}" alt=""><div><b>${p.name}</b><br>${p.price?p.price+'/-':'Price on request'}<br><button class="alt" onclick="like('${id}')">Remove</button></div></div>`}).join('')||'<p>No favourites yet.</p>';
-  if(k==='me')h=`<input id="n" placeholder="Name" value="${esc(me.name||'')}">
-    <input id="m" type="tel" placeholder="10-digit mobile number" value="${esc(me.mobile||'')}">
-    <textarea id="a" placeholder="Full address with PIN code">${esc(me.address||'')}</textarea>
-    <button onclick="signIn()">Save details</button><h3>Your orders</h3>`+(orders.map(o=>`<div class="item"><div><b>${o.id}</b><br>${esc(o.items)}<br>${o.total}/-</div></div>`).join('')||'<p>No orders yet.</p>');
-  $('panelTitle').textContent={menu:'Menu',cart:'Your bag',wish:'Favourites',me:'Your details'}[k];
-  $('panelBody').innerHTML=h;$('panel').classList.toggle('left',k==='menu');$('panel').hidden=false;
-}
-function closePanel(){panel='';$('panel').hidden=true}
-function signIn(){
-  const v={name:$('n').value.trim(),mobile:$('m').value.trim(),address:$('a').value.trim()};
-  if(!v.name||!/^[6-9]\d{9}$/.test(v.mobile)||!/\b\d{6}\b/.test(v.address))return say('Enter name, valid mobile and address with PIN');
-  me=v;save('sc_me',me);say('Details saved');openPanel(cart.length?'cart':'me');
-}
-const total=()=>cart.reduce((t,x)=>t+find(x.id).price,0)+SHIP;
-function pay(base){
-  if(!me.name)return openPanel('me');
-  location.href=base+'?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('The Subtle Co')+'&am='+total()+'&cu=INR';
-}
-function order(){
-  if(!me.name){say('Add your delivery details first');return openPanel('me')}
-  const id='SC'+Date.now().toString().slice(-8);
-  const items=cart.map(x=>`${find(x.id).name} (${[x.colour,x.size].filter(Boolean).join(', ')}) ${find(x.id).price}/-`).join('; ');
-  const t=total();
-  const url=wa(`Order ${id}\n${items}\nShipping ${SHIP}/-\nTotal ${t}/-\n\n${me.name}\n${me.mobile}\n${me.address}`);
-  orders.unshift({id,items,total:t});save('sc_orders',orders);
-  cart=[];save('sc_cart',cart);counts();
-  location.href=url;closePanel();
-}
-function zoom(src){const d=document.createElement('div');d.className='zoom';d.innerHTML='<img alt="">';d.firstChild.src=src;d.onclick=()=>d.remove();document.body.appendChild(d)}
-</script>
-</body>
-</html>
+  <div class="gallery"><div class="slides" id="s-${p.id}" onsc
