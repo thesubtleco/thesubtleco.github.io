@@ -123,7 +123,7 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
   <header class="row">
     <div class="row" style="flex-wrap:nowrap"><button class="menu-btn" aria-label="Open menu" onclick="openPanel('menu')">☰</button><div class="brand">THE SUBTLE CO.</div></div>
     <div class="row">
-      <button class="alt" onclick="openPanel('me')">Sign in</button>
+      <button class="alt" id="meBtn" onclick="openPanel('me')">Sign in</button>
       <button class="alt" onclick="openPanel('wish')">♡ <span id="wc">0</span></button>
       <button class="alt" onclick="openPanel('cart')">🛒 Cart <span id="bc">0</span></button>
     </div>
@@ -179,6 +179,8 @@ if(n<tries.length){g.dataset.try=n+1;g.src=tries[n];return}
 if(g.id==='logo')g.hidden=true;const b=g.parentNode;if(b.classList.contains('slides')&&g!==b.firstElementChild){g.remove();count(b)}},true);
 const UPI_ID='7877269549@ptyes';
 const SHIP=50;
+// WOMEN'S CUT PRICE: put the real MRP / earlier price here (example: 699). 0 = not shown.
+const WOMEN_MRP=0;
 // MOVING LINE: change the words between the quotes
 const LINE='Refined. Effortless. Subtle.  •  All-India delivery  •  Flat 50/- shipping  •';
 const cfg={
@@ -190,17 +192,17 @@ const I=n=>'images/IMG_20261223_'+n+'.png';
 const J=n=>'images/IMG_20261224_'+n+'.png';
 const data={
 men:[
-P('spider','Crimson Web Sweatshirt',599,'winter',[['Black','#111216',I('122727')]]),
+P('spider','Crimson Web Sweatshirt',599,'winter',[['Black','#111216',I('122727')]],['S','M','L','XL']),
 P('henley','Ribbed Henley',299,'henleys',[['Charcoal Grey','#41444a',I('202057')],['Navy Blue','#182b4d',I('202117')],['Burgundy','#702735',I('202108')],['Black','#111216',I('202125')],['Off White','#e9e4d8',I('122752')]],['S','M','L','XL','XXL']),
-P('leather','Midnight Rider Jacket',999,'winter',[['Black','#111216',I('122716')]]),
+P('leather','Midnight Rider Jacket',999,'winter',[['Black','#111216',I('122716')]],['S','L','XL','XXL']),
 P('check','Indigo Checked Shirt',499,'shirts',[['Blue / White','#27457a',I('122739')]]),
-P('redjacket','Inferno Rider Jacket',550,'winter',[['Red / Black','#a3121f',I('202045')]],[],1000),
+P('redjacket','Inferno Rider Jacket',550,'winter',[['Red / Black','#a3121f',I('202045')]],['M','L','XL'],1000),
 // HIDDEN FOR NOW (delete the // to show again)
 // P('racer','Scarlet Circuit Jacket',null,'winter',[['Black / Red','#a3121f','racer_jacket.png']]),
-P('m1','Urban Legend Sweatshirt',null,'winter',[['Black','#111216',J('104214')],['Maroon','#5e1522',J('103231')],['Navy Blue','#182b4d',J('103318')],['Coffee Brown','#4a2c20',J('104225')]]),
-P('m2','Crimson Outlaw Leather Jacket',null,'winter',[['Oxblood','#4f1a1c',J('152918')]]),
-P('m3','Shadow Storm Puffer',null,'winter',[['Black','#111216',J('105305')]]),
-P('m4','Silver Bullet Quarter Zip',null,'winter',[['Grey','#a5a6a8',J('111258')]]),
+P('m1','Urban Legend Sweatshirt',500,'winter',[['Black','#111216',J('104214')],['Maroon','#5e1522',J('103231')],['Navy Blue','#182b4d',J('103318')],['Coffee Brown','#4a2c20',J('104225')]],[],899),
+P('m2','Outlaw Leather Jacket',999,'winter',[['Oxblood Red','#4f1a1c',J('152918')],['White','#e8e6e0',J('170309')],['Brown','#4a2c20',J('170531')]],['S','L','XL','XXL'],1800),
+P('m3','Shadow Storm Puffer',800,'winter',[['Black','#111216',J('105305')],['Navy Blue','#182b4d',J('170150')]],[],1500),
+P('m4','Silver Bullet Quarter Zip',500,'winter',[['Grey','#a5a6a8',J('111258')]],['S','M','L','XL'],899),
 // HIDDEN: no photo of this jacket in GitHub yet
 // P('redsolo','Ruby Blaze Jacket',550,'winter',[['Red','#b3141f','red_jacket.png']])
 ],
@@ -226,7 +228,14 @@ P('w18','New York Varsity Sweatshirt',550,'winter',[['Red','#c01f26',J('105655')
 P('w19','Sweet Hearts Sweater',550,'winter',[['Black / White','#1b1d29',J('105708')]]),
 P('w20','Starlight Raglan Sweatshirt',550,'winter',[['Grey / Navy','#9a9da3',J('105856')]]),
 P('w21','Boba Girl Sweatshirt',550,'winter',[['Grey','#b3b4b8',J('110000')]]),
-P('w22','Caramel Monogram Sweater',550,'winter',[['Caramel','#a9672f',J('110302')]])
+P('w22','Caramel Monogram Sweater',550,'winter',[['Caramel','#a9672f',J('110302')]]),
+P('w23','Meadow Duck Sweatshirt',550,'winter',[['Cream','#e8dfcc',J('162313')]]),
+P('w24','Burgundy Weave Sweater',550,'winter',[['Burgundy','#6b1526',J('162901')]]),
+P('w25','Ivory Cloud Turtleneck',550,'winter',[['Ivory','#efe8d8',J('163603')]]),
+P('w26','Midnight Sapphire Gown',550,'dresses',[['Navy Blue','#1c2a52',J('163613')]]),
+P('w27','Scarlet Halter Dress',550,'dresses',[['Red','#c0141c',J('163800')]]),
+P('w28','Pink Flame Sweater',550,'winter',[['Pink','#ee8fb5',J('164435')]]),
+P('w29','Cocoa Stripe Sweater',550,'winter',[['Beige / Navy','#d5c2a5',J('164452')]])
 ]};
 
 // EXTRA PHOTOS: ['file', colour number]. Only different views (back, side, close-up, flat).
@@ -240,7 +249,8 @@ w10:[X('214112'),X('214102')],
 w12:[[J('110530'),0]],
 w13:[[J('152841'),0]],
 w15:[[J('111522'),0]],
-w17:[[J('105646'),0]]
+w17:[[J('105646'),0]],
+w27:[[J('163808'),0]]
 };
 const pics=p=>[...p.colors.map((c,i)=>[c[2],c[0],i]),...(MORE[p.id]||[]).map(([f,c],i)=>[f,'view '+(i+2),c])];
 function count(el){el.parentNode.querySelectorAll('.arrow').forEach(a=>a.hidden=el.children.length<2);const c=el.parentNode.querySelector('.num');if(c)c.hidden=el.children.length<2;if(c)c.textContent=Math.round(el.scrollLeft/(el.clientWidth||1))+1+' / '+el.children.length}
@@ -271,11 +281,12 @@ function enter(s){
   render();scrollTo(0,0);
 }
 
+const wasPrice=p=>p.was||(data.women.includes(p)&&WOMEN_MRP>p.price?WOMEN_MRP:0);
 function card(p){
   return `<div class="product">
   <div class="gallery"><div class="slides" id="s-${p.id}" onscroll="count(this)">${pics(p).map(c=>`<img src="${c[0]}" data-c="${c[2]}" loading="lazy" alt="${p.name}, ${c[1]}" onclick="zoom(this.src)">`).join('')}</div>${pics(p).length>1?`<button class="arrow prev" aria-label="Previous photo" onclick="slide('${p.id}',-1)">‹</button><button class="arrow next" aria-label="Next photo" onclick="slide('${p.id}',1)">›</button><span class="num">1 / ${pics(p).length}</span>`:''}</div>
   <div><h3>${p.name}</h3>
-    <b>${p.price?p.price+'/-':'Price on request'}</b> ${p.was?`<s>${p.was}/-</s>`:''}
+    <b>${p.price?p.price+'/-':'Price on request'}</b> ${wasPrice(p)?`<s>${wasPrice(p)}/-</s>`:''}
   <div class="row">${p.colors.map((c,i)=>`<button class="swatch" title="${c[0]}" aria-label="${c[0]}" style="background:${c[1]}" onclick="colour('${p.id}',${i})"></button>`).join('')}</div>
   <div class="row">${p.sizes.length?`<select id="z-${p.id}"><option value="">Size</option>${p.sizes.map(z=>`<option>${z}</option>`).join('')}</select>`:''}
   ${p.price?`<button onclick="add('${p.id}')">🛒 Add to cart</button>`:`<a class="btn" target="_blank" href="${wa('Hi, what is the price of '+p.name+'?')}">Ask price</a>`}
@@ -296,7 +307,7 @@ function render(){
   $('products').innerHTML=out.map(card).join('')||'<p>No products found.</p>';
   counts();
 }
-function counts(){$('wc').textContent=wish.length;$('bc').textContent=cart.length}
+function counts(){$('meBtn').textContent=me.name?'👤 '+me.name.split(' ')[0]:'Sign in';$('wc').textContent=wish.length;$('bc').textContent=cart.length}
 
 function add(id){
   const p=find(id),z=$('z-'+id);
@@ -366,7 +377,7 @@ function closePanel(){panel='';$('panel').hidden=true}
 function signIn(){
   const v={name:$('n').value.trim(),mobile:$('m').value.trim(),address:$('a').value.trim()};
   if(!v.name||!/^[6-9]\d{9}$/.test(v.mobile)||!/\b\d{6}\b/.test(v.address))return say('Enter name, valid mobile and address with PIN');
-  me=v;save('sc_me',me);say('Details saved');openPanel(cart.length?'cart':'me');
+  me=v;save('sc_me',me);counts();say('Details saved');openPanel(cart.length?'cart':'me');
 }
 const total=()=>totals().total;
 function pay(base){
