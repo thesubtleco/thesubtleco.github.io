@@ -256,4 +256,92 @@ function enter(s){
 
 function card(p){
   return `<div class="product">
-  <div class="gallery"><div class="slides" id="s-${p.id}" onsc
+  <div class="gallery"><div class="slides" id="s-${p.id}" onscroll="count(this)">${pics(p).map(c=>`<img src="${c[0]}" data-c="${c[2]}" loading="lazy" alt="${p.name}, ${c[1]}" onclick="zoom(this.src)">`).join('')}</div>${pics(p).length>1?`<button class="arrow prev" aria-label="Previous photo" onclick="slide('${p.id}',-1)">‹</button><button class="arrow next" aria-label="Next photo" onclick="slide('${p.id}',1)">›</button><span class="num">1 / ${pics(p).length}</span>`:''}</div>
+  <div><h3>${p.name}</h3>
+    <b>${p.price?p.price+'/-':'Price on request'}</b> ${p.was?`<s>${p.was}/-</s>`:''}
+  <div class="row">${p.colors.map((c,i)=>`<button class="swatch" title="${c[0]}" aria-label="${c[0]}" style="background:${c[1]}" onclick="colour('${p.id}',${i})"></button>`).join('')}</div>
+  <div class="row">${p.sizes.length?`<select id="z-${p.id}"><option value="">Size</option>${p.sizes.map(z=>`<option>${z}</option>`).join('')}</select>`:''}
+  ${p.price?`<button onclick="add('${p.id}')">Add to bag</button>`:`<a class="btn" target="_blank" href="${wa('Hi, what is the price of '+p.name+'?')}">Ask price</a>`}
+  <button class="alt" onclick="like('${p.id}')">${wish.includes(p.id)?'♥':'♡'}</button></div></div></div>`;
+}
+function colour(id,i){const s=$('s-'+id);s.scrollTo({left:s.clientWidth*i,behavior:'smooth'})}
+
+function slide(id,d){const s=$('s-'+id),n=s.children.length,i=(Math.round(s.scrollLeft/(s.clientWidth||1))+d+n)%n;s.scrollTo({left:s.clientWidth*i,behavior:'smooth'})}
+
+function pick(c){cat=c;$('q').value='';closePanel();render();$('products').scrollIntoView()}
+
+function render(){
+  const list=data[shop];
+  $('cats').innerHTML=['',...new Set(list.map(p=>p.cat))].map(c=>`<button class="${c===cat?'':'alt'}" onclick="cat='${c}';render()">${c||'all'}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
+  const out=list.filter(p=>(!cat||p.cat===cat)&&p.name.toLowerCase().includes(q));
+  if(s)out.sort((a,b)=>(a.price===null)-(b.price===null)||(s==='low'?a.price-b.price:b.price-a.price));
+  $('products').innerHTML=out.map(card).join('')||'<p>No products found.</p>';
+  counts();
+}
+function counts(){$('wc').textContent=wish.length;$('bc').textContent=cart.length}
+
+function add(id){
+  const p=find(id),z=$('z-'+id);
+  if(p.sizes.length&&!(z&&z.value))return say(z?'Please choose a size':'Open the collection to choose a size');
+  const s=$('s-'+id),n=s?Math.round(s.scrollLeft/(s.clientWidth||1)):0,i=+(s&&s.children[n]?s.children[n].dataset.c:0);
+  cart.push({id,colour:p.colors[i][0],img:p.colors[i][2],size:z?z.value:''});
+  save('sc_cart',cart);counts();say('Added to bag');
+}
+function like(id){
+  wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];
+  save('sc_wish',wish);render();if(panel==='wish')openPanel('wish');
+}
+function removeItem(i){cart.splice(i,1);save('sc_cart',cart);counts();openPanel('cart')}
+
+function openPanel(k){
+  panel=k;let h='';
+  if(k==='menu'){
+    const names={shirts:'All shirts',winter:'Winter collection',henleys:'Henleys',dresses:'Dresses',tops:'Tops'},other=shop==='men'?'women':'men';
+    h=['',...new Set(data[shop].map(p=>p.cat))].map(c=>`<button class="menu-item ${c===cat?'':'alt'}" onclick="pick('${c}')">${c?names[c]||c:'All products'}</button>`).join('')
+      +`<hr><button class="menu-item" onclick="closePanel();enter('${other}')">Switch to ${other==='men'?'Men':'Women'}</button>`;
+  }
+  if(k==='cart'){
+    const sum=cart.reduce((t,x)=>t+find(x.id).price,0);
+    h=cart.map((x,i)=>`<div class="item"><img src="${x.img}" alt=""><div><b>${find(x.id).name}</b><br>${x.colour} ${x.size}<br>${find(x.id).price}/-<br><button class="alt" onclick="removeItem(${i})">Remove</button></div></div>`).join('');
+    h=cart.length?h+`<p>Items ${sum}/- + shipping ${SHIP}/-<br><b>Total ${sum+SHIP}/-</b></p>
+    ${UPI_ID?`<div class="row"><button onclick="pay('phonepe://pay')">PhonePe</button><button onclick="pay('paytmmp://pay')">Paytm</button></div><br>`:''}
+    <button onclick="order()">Send order on WhatsApp</button>`:'<p>Your bag is empty.</p>';
+  }
+  if(k==='wish')h=wish.map(id=>{const p=find(id);return `<div class="item"><img src="${p.colors[0][2]}" alt=""><div><b>${p.name}</b><br>${p.price?p.price+'/-':'Price on request'}<br><button class="alt" onclick="like('${id}')">Remove</button></div></div>`}).join('')||'<p>No favourites yet.</p>';
+  if(k==='me')h=`<input id="n" placeholder="Name" value="${esc(me.name||'')}">
+    <input id="m" type="tel" placeholder="10-digit mobile number" value="${esc(me.mobile||'')}">
+    <textarea id="a" placeholder="Full address with PIN code">${esc(me.address||'')}</textarea>
+    <button onclick="signIn()">Save details</button><h3>Your orders</h3>`+(orders.map(o=>`<div class="item"><div><b>${o.id}</b><br>${esc(o.items)}<br>${o.total}/-</div></div>`).join('')||'<p>No orders yet.</p>');
+  $('panelTitle').textContent={menu:'Menu',cart:'Your bag',wish:'Favourites',me:'Your details'}[k];
+  $('panelBody').innerHTML=h;$('panel').classList.toggle('left',k==='menu');$('panel').hidden=false;
+}
+function closePanel(){panel='';$('panel').hidden=true}
+function signIn(){
+  const v={name:$('n').value.trim(),mobile:$('m').value.trim(),address:$('a').value.trim()};
+  if(!v.name||!/^[6-9]\d{9}$/.test(v.mobile)||!/\b\d{6}\b/.test(v.address))return say('Enter name, valid mobile and address with PIN');
+  me=v;save('sc_me',me);say('Details saved');openPanel(cart.length?'cart':'me');
+}
+const total=()=>cart.reduce((t,x)=>t+find(x.id).price,0)+SHIP;
+function pay(base){
+  if(!me.name)return openPanel('me');
+  location.href=base+'?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('The Subtle Co')+'&am='+total()+'&cu=INR';
+}
+function order(){
+  if(!me.name){say('Add your delivery details first');return openPanel('me')}
+  const id='SC'+Date.now().toString().slice(-8);
+  const items=cart.map(x=>`${find(x.id).name} (${[x.colour,x.size].filter(Boolean).join(', ')}) ${find(x.id).price}/-`).join('; ');
+  const t=total();
+  const url=wa(`Order ${id}\n${items}\nShipping ${SHIP}/-\nTotal ${t}/-\n\n${me.name}\n${me.mobile}\n${me.address}`);
+  orders.unshift({id,items,total:t});save('sc_orders',orders);
+  cart=[];save('sc_cart',cart);counts();
+  location.href=url;closePanel();
+}
+function zoom(src){const d=document.createElement('div');d.className='zoom';d.innerHTML='<img alt="">';d.firstChild.src=src;d.onclick=()=>d.remove();document.body.appendChild(d)}
+
+// LOGOS (picture data, do not edit)
+cfg.men.logo='data:image/webp;base64,UklGRl4FAABXRUJQVlA4IFIFAACwHACdASp4AHgAPpFEnUqlo6Khp5Ip8LASCUAaiIevqMI+5YGT20/mL86r0vf4vfpt6cyFfx9oQR+F+v4T5eBdVvXfKt466gB/Jf7X6FWgv6e9gz9YyKkcS4PiS8CoDcw7nKelBiVm5stwn3TCp2+l0DDlMdLP5pT2McgWztu8d0XD+KJRqr8FvIFrBUDwHsscrdDK/hhqvXB3TD+GJ3goMChwJEfK+k0Y99NCChEZ+OT/bK3MZBrNMr8/04sdJRzAN78BcUO3b2+2FkjF04Ua5M3NYmd0k0OH/cdajZwcNgxhfGO8UZs5ITMCPoAAAP70byilbGld1OL1Qac/QaNNhRBUnwWDnER+2sAemPcbQbGyAXNtWb5Fb1h0srUL9UCN8n4x7FTAHvFrwbyrSGGytBV8Y89oPNcgHMx23R5JyGnH5Med7VJ60nUoUCVsw/S907Bnz/uRlQ6vtoOwyteNS6nVYRx+HQkL3DerUpabpXov89qTJhUEfkm9IXNq2WA+1AQE90P9F5hfJ8DnFxSMfZMCr/oXNDwJI9U3vWDplQpyeYyCNyoeL4Gfv6q+5EXc1ovLsfs8ZuWkDjNPZAN85Z8AmFvb5u/BMiYAT/eAjCWU8Oha2B4vA28wIaQ76cvONs9/2i+lEJwDRum97udS33IrbvfBwYkvqz8xowClJ2XGNdnUq5/YYh1/4/PysckVURwucu4xNa/vvIkMpPlzkXklRvGEqsT0Y5BZ1Mf6SleVPHxEaR7ysp2t7sS5FhR82H+CaLx51LyTvIKZHTTSKMiBztgCfWIPwqy5Mx+21WLUNvtAB00rcZ6W10lLP91EetAamPFXkzUO1oEkNnpR/d6T/PZQGqDHY1zEv8Yt9H0etV3AFpLwQUM/rKvDxApXi7/zOdACoNK1fxO/G2Pgsg/Cxx0rXMCmJnT5WvTmuxiCFsnKlp5aIXJBfbMl/67z91hLmA58/PS5JJf4/fuilvfLsOUGD11ia1F6PbifYuc1lWPEfaZN/NdYu1rADn+Kl1BP2/K/tPttxNQB/800ymP5NPL9w79zF31N0fjn51m/nQNzB+0ykv/n3+bAmMW3w/gNUFcOMn9RYxqdxllvJ9PIUVPjOqOkYoAgKFaX71wcXGOGNAxnq2UAxlWIV1WH4aMlajPDcztjiHY2KgW6jfEsE4NXKQ2jWt57wgRrQSKjOVAOy487YfFeLjnzWaVxqjG4Cq2LfoWCGWCs4XGpKM2G7sphKX2qagNtWe4rfpTDoinGfF4aRRIrCJV0r19DzqVphmgtgqvzs3R1T/3DMXs6ut0yJ3pAlvyzV6n+UNmG16n4dh4XFNIE1ekG36HkbUSU35xm1Ab9yxu8PC42BFCm6Ux9ykUZn/ns0NWcTKn+vejr0GVq4OS7b6fp6Pd+nCQ60KkaHocXMS9G5wyskr++X7ueBRQPCsTvpWmxMKBy3RkQ615PBw8BSABRbCiqt8al7+LPe+X0uZ7qOvDd9uzvsauHaTnsOcIh/3HUgNv+GV7mPhuYcbf7e5Yk8dPgNMxhvpoR3feTXMgoqDdLTo3tMrnKbCok/5Nyn/2MmbhFO8Mce/ioQe/DOYK3sthLiHW7O7rPZEX45thTNNk5hnvfYN/yoOcR7RKbaPiG3RLJZLplh7NUJF9DMatozbG+tddfGcJOpU6zYR5U4s4zq1sdPPH4QLQEBuR73ctE333Zj7vZOUjEKAtpbyWbJk4Vbrp4J54dpWIhO2ol5KIasYJfrega2ZmylFpKa6ZA5e1bmyOWP0eVwAAIjxJvFevkXaXP0pV1jS3rMsuBVsgAAAA=';
+cfg.women.logo='data:image/webp;base64,UklGRoAEAABXRUJQVlA4IHQEAABQGgCdASp4AHgAPpFEnUslo6KhpJHKmLASCWMA1EQ6/PYadz2M1tnvMB5wGnIb0PkJKffLKH4v3bhRli1y/HH2u/HhzGv6J+s3sVZ9XpP2B/5X/cv+eOq3kSa55CnsswDez3S+QGpoTSgSYqnqsp+Oiii3IcOV9C7Ac98H2i2COGb9zx4sXowqqFTdQjTP/h+6KqLjH1jAZUWyqnPL0m8puVcIer+4iGbHpA3yFw7oZNDPRqRBW5iBiqUNHFt6aLggW6FH8DbhHzDnOmtvgr8DSYwPoinphZtZ9JgA/v1Ub1hDbor00HtfYki8WoqxppZ6++e6f7loYSEaEzf7X9svOXe7/SSI20Iw6Qk4JzVb5nfXbUBLeq+x42u/7aGTk59CtwjhzePH73+Ay3aGjzwXAQbdTDVeAGsgB7jnbp8FU18pyWC2rOZIycK+Zzk9Tgv/KOWXnozf9SxqwZrsecL/X93/qIIUy8N+H8qbHElPKNo1FYUpPsTI9vRO7MOwvN5DyH6kfIYKkf6s/2Y/F4yn2RBfewf0ygTNMBG81ALjY6XNP1wN8Abv4x9yL8/DE6X3MPYhpknPTmZdMhK8jLu3D6f7Lm3Pv1qu/aYgW92NnZj0HiwRbyHLUX/HYBs1Nv4VosM//Ax+d3T7MBfOR0b+nkf6UMHduawzuDhselx2AREb6b+0qQhB3nd3eA+/6SSHc2b+evRzLwf40qO4ISebTwvaGqpeJ05L24XU9iFkRWvEMX6pSerPfNkvY+XgcIYlLeK2YCGU3fPf+8ApdjKPFN1ZTW96N/JaKDd82NzKyfMp/s5afTTu+MGiyscfjBBHns93NkhSIGLpcrjkOuEIbzMZD45FcFJL4j7KPMz1A5o3+fWVLHAsIg3j3r4Owxsg1q2eRqhCKzvVGc5qJpCpGFvsT1J0GXZN7Qkol8l0Xz/iEgz174YXf/ozaBxwkAErH8CUzy+MveE3BRLX1u33GLtCRxvCr2E5PBoKqNSJPmAG9pgrvw50ibvDOh8tRQs5iZ1Ekq6ayhpgkylQ97MRuMpAPRhAcDZ4d0PWr6sGIh+2cJzqulwt9pt6R8p8wbJn7nLZjUNjKZTy9jXqCIYWQdd+f9cJPV1ZG7NVPJtGBAQM4NhubcPTs5Ab2Vcmvlnc5mZjG0ZyYV14APT0DUam8PkrnLwKGsr/XRQzHnuh82Ye3fwXeKmN3yy8dPhPEe7+oNm9lfqzhI6fvWKFGuAfqZNESuitWYq0bGBUmtt4oCg5VmYwLG9Xwkdesjrupaf+9XO12Y7sAz37vm+k4xB3lOT/yrG+ykG1CuLr2165w2e3x0yH3Jj+I7QV5oLEVsFAOq2i7t7JAegykVeXZJ9sBh36cBrCcR8chcmPbx4Hy5oW91YoNAZCYv6fstoTQaOzH/7TcEiJUIdI+xqIQu8RPj+hSohExd3+BLAh0Njvli+5bpLMd3KqGHLdVlmEAWxIG4mG50PzEM81egawzpEAAIDyG8JXGHawM7Zj6WEDe0TgAAA=';
+</script>
+</body>
+</html>
