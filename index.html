@@ -107,6 +107,209 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
 .coupons summary span{display:inline-block;transition:transform .2s}.coupons details[open] summary span{transform:rotate(180deg)}
 .zoom-x{position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;font-size:22px;background:#fff;color:#111;box-shadow:0 2px 10px #0008}
 #cats button{text-transform:capitalize}
+/* MEN: midnight + gold */
+body.men{--bg:#0a0f1c;--ink:#eef2fa;--accent:#2f6fd6;--soft:#17223a;background:radial-gradient(circle at 50% 0,#1b2d55,#0a0f1c 600px) #0a0f1c}
+.men h2{color:#e8c27a;letter-spacing:.03em}
+.men main>h2::after{content:"";display:block;width:56px;height:3px;margin-top:6px;border-radius:9px;background:linear-gradient(90deg,#e8c27a,transparent)}
+.men h1{background:linear-gradient(100deg,#fff 30%,#e8c27a 50%,#fff 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.men .box{border:1px solid #e8c27a33;box-shadow:0 10px 30px #0006}
+.men .product{background:#121a2e;color:#eef2fa;border:1px solid #e8c27a44;box-shadow:0 10px 24px #0007;transition:transform .25s,box-shadow .25s}
+.men .product:hover,.men .product:active{transform:translateY(-5px);box-shadow:0 14px 34px #2f6fd666}
+.men .slides img{background:#0f1626}
+.men button:not(.alt,.arrow,.swatch,.menu-btn,.zoom-x,.switch button),.men .btn{background:linear-gradient(135deg,#f3d9a0,#c99a45);color:#1a1204;font-weight:600}
+.men .switch button.on{background:linear-gradient(135deg,#f3d9a0,#c99a45);color:#1a1204}
+.men .ticker{background:linear-gradient(90deg,#c99a45,#f3d9a0,#c99a45);color:#1a1204;font-weight:600}
+.men #q,.men #sort{background:#121a2e;color:#eef2fa;border-color:#e8c27a55}
+.men #newrow img{border:2px solid #e8c27a}
+
+/* MEN: editorial layer */
+.men-only{display:none}.men .men-only{display:block}
+.men main>.box.center-text h1{display:none}
+.men main>.box.center-text{background:none;border:0;box-shadow:none}
+.hero{position:relative;height:min(64vh,640px);max-width:520px;margin:0 auto 14px;border-radius:26px;overflow:hidden;background:#d9cec2;cursor:pointer;box-shadow:0 0 0 1px #e8c27a66,0 24px 60px #000a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.08);transition:opacity 1s,transform 5s ease-out}
+.hero img.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#060a14e6 75%)}
+.hero-text{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:#fff}
+.hero-text small{letter-spacing:.35em;color:#f3d9a0;font-size:11px}
+.hero-text strong{display:block;font:700 clamp(34px,11vw,54px)/1.02 'Cormorant Garamond',Georgia,serif;margin:6px 0 10px}
+.hero-text i{color:#f3d9a0}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.hero-foot b{border:1px solid #f3d9a0;border-radius:999px;padding:7px 14px;white-space:nowrap}
+.dots{display:flex;gap:5px;margin-top:12px}.dots s{flex:1;height:2px;background:#fff4}.dots s.on{background:#f3d9a0}
+.men #newrow{scroll-snap-type:x mandatory;gap:14px!important;padding-bottom:6px}
+.men #newrow>div{flex:0 0 min(64vw,230px)!important;scroll-snap-align:start}
+.men #newrow img{width:100%!important;height:auto!important;aspect-ratio:3/4;border:0;border-radius:18px!important;margin-bottom:6px}
+.men #newrow b{color:#e8c27a}
+.men .product{position:relative}
+.men .slides img{object-fit:cover}
+.men .product b{color:#f3d9a0;font-size:18px}.men .product s{opacity:.5;font-size:13px}
+.off{position:absolute;left:10px;top:10px;z-index:1;background:#e8c27a;color:#1a1204;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;pointer-events:none}
+.men .product [onclick^="like"]{position:absolute;top:8px;right:8px;width:36px;height:36px;padding:0;background:#0a0f1ccc;color:#fff;font-size:18px;z-index:1}
+.men .swatch{width:24px;height:24px;border-color:#fff8}
+.men #cats{flex-wrap:nowrap;overflow-x:auto}
+.men .rv{opacity:0}.men .rv.in{opacity:1;animation:up .7s ease-out backwards}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* MEN: finishing layer */
+.men main{padding-bottom:100px}.men .notice{bottom:90px}
+.intro{position:fixed;inset:0;z-index:50;background:#04060f;display:grid;place-content:center;justify-items:center;gap:26px;color:#f3d9a0;font:700 18px Cinzel,Georgia,serif;letter-spacing:.3em;pointer-events:none;animation:bye .6s 1.4s forwards}
+.intro s{width:110px;height:110px;border-radius:50%;background:#04060f;box-shadow:0 0 0 2px #fff4d6,0 0 40px 12px #2f6fd6,14px -10px 30px #e8c27a;animation:rise-in 1.2s ease-out}
+@keyframes rise-in{from{opacity:0;transform:scale(.5)}}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+.perks{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px;text-align:center;font-size:12px;line-height:1.4}
+.men .perks{display:grid}
+.perks div{border:1px solid #e8c27a44;border-radius:16px;padding:12px 6px;background:#121a2e}
+.perks b{display:block;color:#f3d9a0;font-size:14px}
+.tiles{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.men .tiles{display:grid}
+.men .tiles button{position:relative;padding:0;height:190px;border-radius:20px;overflow:hidden;background:#121a2e}
+.tiles button:first-child{grid-column:1/-1;height:230px}
+.tiles img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.tiles span{position:absolute;inset:auto 0 0;padding:34px 14px 12px;text-align:left;color:#fff;background:linear-gradient(transparent,#060a14ee);font:700 24px 'Cormorant Garamond',Georgia,serif}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;max-width:440px;margin:auto;z-index:10;justify-content:space-around;padding:8px;border-radius:999px;background:#0d1426e6;border:1px solid #e8c27a55;box-shadow:0 10px 30px #000a;backdrop-filter:blur(10px)}
+.men .dock{display:flex}
+.men .dock button{background:none!important;color:#eef2fa!important;font-weight:400;padding:4px 12px;font-size:12px;line-height:1.3}
+.dock i{display:block;font-style:normal;font-size:20px;color:#f3d9a0}
+.men .product button:not(.alt,.arrow,.swatch){position:relative;overflow:hidden}
+.men .product button:not(.alt,.arrow,.swatch)::after{content:"";position:absolute;top:0;bottom:0;width:30px;left:-60px;background:#fff9;transform:skewX(-20deg);animation:sweep 3.5s infinite}
+@keyframes sweep{60%,100%{left:130%}}
+
+/* MEN: colour studio */
+.studio{position:relative;aspect-ratio:3/4;max-width:520px;margin:0 auto 28px;border-radius:28px;overflow:hidden;background:#d9cec2;box-shadow:0 30px 70px #000c;cursor:pointer}
+.men .studio{display:block}
+.studio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.studio img.new{animation:wipe .8s cubic-bezier(.7,0,.2,1)}
+@keyframes wipe{from{clip-path:circle(0 at 50% 92%)}to{clip-path:circle(140% at 50% 92%)}}
+.studio nav{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:18px}
+.men .studio nav button{width:46px;height:46px;padding:0;border:3px solid #fff!important;box-shadow:0 6px 18px #0008;transition:transform .3s}
+.men .studio nav button.on{transform:scale(1.25);box-shadow:0 0 0 3px #e8c27a,0 6px 18px #0008}
+
+/* WOMEN: couture layer */
+.women-only{display:none}.women .women-only{display:block}
+.men .women-only,.women .men-only{display:none!important}
+body.women{--bg:#fdf3f2;background:radial-gradient(circle at 50% 0,#f8d3de,#fdf3f2 700px) #fdf3f2}
+.women main{padding-bottom:100px}.women .notice{bottom:90px}
+.women main>.box.center-text h1{display:none}
+.women main>.box.center-text{background:none}
+.women h2{color:#8c4964;font-style:italic;font-size:32px}
+.women main>h2::after{content:"❀";margin-left:8px;color:#c98a6b;font-style:normal;font-size:20px}
+.women .hero{height:auto;aspect-ratio:3/4.3;border-radius:200px 200px 28px 28px;box-shadow:0 0 0 1px #fff,0 0 0 6px #e8b7a0,0 30px 60px #8c496455;margin:6px auto 20px}
+.women .hero::after{inset:68% 0 0;background:linear-gradient(transparent,#3a1025e6 80%)}
+.women .hero-text{text-align:center}.women .hero-text small,.women .hero-text i{color:#ffd9c7}
+.women .hero-text strong{font-size:23px;margin:4px 0;font-style:italic}
+.women .hero-foot{justify-content:center;flex-wrap:wrap}.women .hero-foot b{border-color:#ffd9c7}
+.women .dots s.on{background:#ffd9c7}
+.women .perks{display:grid}.women .perks div{background:#fff;border-color:#e8b7a0}.women .perks b{color:#8c4964}
+.women .tiles{display:grid}
+women .tiles button{position:relative;padding:0;height:200px;border-radius:100px 100px 20px 20px;overflow:hidden;background:#e9d9d0}
+.women .tiles button:first-child{height:280px;border-radius:180px 180px 22px 22px}
+.women .tiles span{background:linear-gradient(transparent,#3a1025dd);text-align:center;font-style:italic}
+.women .studio{display:block;box-shadow:0 30px 60px #8c496466;margin-bottom:12px}
+.thumbs{display:flex;justify-content:center;gap:10px;margin-bottom:28px}
+.women .thumbs{display:flex}
+.women .thumbs button{width:58px;height:58px;padding:0;overflow:hidden;background:#e9d9d0;border:2px solid #fff;transition:transform .3s}
+.thumbs img{width:100%;height:220%;object-fit:cover;object-position:50% 8%}
+.women .thumbs button.on{transform:translateY(-6px);box-shadow:0 0 0 3px #c98a6b}
+.women .product{position:relative;border-radius:26px;box-shadow:0 16px 36px #8c496433;border:1px solid #f1d3d8}
+.women .slides img{object-fit:cover}
+.women .product [onclick^="like"]{position:absolute;top:10px;right:10px;width:38px;height:38px;padding:0;background:#ffffffe6;color:#b0386a;font-size:19px;z-index:1}
+.women #newrow>div{flex:0 0 min(62vw,230px)!important;text-align:center}
+.women #newrow img{width:100%!important;height:auto!important;aspect-ratio:3/4;border-radius:120px 120px 16px 16px!important}
+.women button:not(.alt,.arrow,.swatch,.menu-btn,.zoom-x,.switch button,.tiles button,.thumbs button,.dock button),.women .btn{background:linear-gradient(135deg,#b4587a,#7c3454)}
+.women .dock{display:flex;background:#fffffff0;border-color:#e8b7a0;box-shadow:0 10px 30px #8c496455}
+.women .dock button{background:none;color:#5c2a40;padding:4px 12px;font-size:12px;line-height:1.3}
+.women .dock i{color:#b4587a}
+.women .rv{opacity:0}.women .rv.in{opacity:1;animation:up .7s ease-out backwards}
+.petal{position:fixed;top:-20px;width:14px;height:11px;border-radius:80% 0 80% 0;background:#f29ab8;opacity:.45;z-index:4;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,105vh) rotate(540deg)}}
+.women .intro{background:#3a1025;color:#ffd9c7}.women .intro s{background:radial-gradient(circle,#ffd9c7 0 12%,#f29ab8 40%,#b4587a);box-shadow:0 0 60px 20px #f29ab877;border-radius:50% 0}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+
+/* BOTH: size buttons and share */
+.product select[id^="z-"]{display:none}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+.product .sizes button{min-width:44px;height:40px;padding:0 10px;border-radius:12px;background:transparent!important;color:inherit!important;border:1.5px solid #8886;font-weight:600}
+.product .sizes button.on{border-color:var(--accent);background:var(--accent)!important;color:#fff!important}
+.men .product .sizes button.on{border-color:#e8c27a;background:#e8c27a!important;color:#1a1204!important}
+
+/* BOTH: cart, checkout and added-to-cart sheet */
+.drawer{animation:slidein .35s ease-out}@keyframes slidein{from{transform:translateX(100%)}}
+.panel.left .drawer{animation:none}
+.steps{display:flex;gap:6px;margin-bottom:14px;text-align:center;font-size:12px}
+.steps span{flex:1;border-top:3px solid #8884;padding-top:5px;opacity:.55}
+.steps span.on{border-color:var(--accent);opacity:1;font-weight:600}.men .steps span.on{border-color:#e8c27a}
+.drawer .item{border-radius:20px;box-shadow:0 8px 22px #0003}.drawer .item img{width:92px;height:122px;border-radius:14px}
+.men .drawer .item{background:#121a2e;color:#eef2fa;border:1px solid #e8c27a44}
+.drawer .coupons+p{border:1px dashed var(--accent);border-radius:18px;padding:14px 16px;line-height:2}
+.men .drawer .coupons+p{border-color:#e8c27a}
+.drawer button[onclick^="pay"],.drawer button[onclick^="order"]{width:100%;padding:15px;font-size:16px!important;margin-bottom:8px}
+.sheet{position:fixed;left:10px;right:10px;bottom:10px;max-width:460px;margin:auto;z-index:15;background:var(--bg);color:var(--ink);border:1px solid var(--accent);border-radius:24px;padding:14px;box-shadow:0 -10px 40px #0008;animation:upin .35s ease-out}
+.men .sheet{border-color:#e8c27a}@keyframes upin{from{transform:translateY(120%)}}
+.sheet .row{flex-wrap:nowrap}.sheet img{width:60px;height:80px;object-fit:cover;border-radius:12px}
+.sheet .btns{margin-top:12px}.sheet .btns button{flex:1;padding:13px}
+
+/* BOTH: bag, coupons and bill */
+.drawer .coupons{background:linear-gradient(160deg,var(--soft),transparent);border:1px solid var(--accent);border-radius:24px;padding:16px}
+.men .drawer .coupons{border-color:#e8c27a77}
+.coupons h3{font-size:24px}
+.meter{border-radius:16px;padding:12px;margin:8px 0 4px;background:#8881;font-size:14px}
+.meter i{display:block;height:8px;border-radius:9px;background:#8883;overflow:hidden;margin-top:8px}
+.meter u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#c99a45,#f3d9a0);animation:grow 1s ease-out}
+.women .meter u{background:linear-gradient(90deg,#b4587a,#f29ab8)}
+@keyframes grow{from{width:0}}
+.drawer .coupon{position:relative;background:#fffdf8;color:#2a2118;border-radius:18px;min-height:92px;margin-top:12px}
+.drawer .coupon .stub{flex-basis:82px;font-size:23px;background:linear-gradient(150deg,#f3d9a0,#c99a45);color:#1a1204;border-right:2px dashed #fff}
+.women .drawer .coupon .stub{background:linear-gradient(150deg,#b4587a,#7c3454);color:#fff}
+.drawer .coupon.locked{opacity:.75}.drawer .coupon.locked .stub{background:#b9bcc2;color:#333}
+.drawer .coupon::before,.drawer .coupon::after{content:"";position:absolute;left:74px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.drawer .coupon::before{top:-9px}.drawer .coupon::after{bottom:-9px}
+.drawer .coupon .info{padding:12px 14px;align-self:center}
+.drawer .coupon.on{border-color:#2e9e62;box-shadow:0 0 0 3px #2e9e6244;animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.03)}}
+.drawer .bill{border:1px solid #8884;border-radius:22px;padding:6px 16px 12px;margin-bottom:14px;background:var(--soft)}
+.bill h3{font-size:21px}.bill div{display:flex;justify-content:space-between;padding:4px 0}
+.bill .save{color:#2e9e62;font-weight:600}.men .bill .save{color:#6fe0a0}
+.bill .sum{border-top:1px dashed #8888;margin-top:6px;padding-top:10px;font-size:20px;font-weight:700}
+.bag{margin:0 0 10px;font-weight:600}
+
+/* BOTH: rewards, suggestions, delivery and pay bar */
+.drawer .coupon .stub{font-size:28px;line-height:1.2}.drawer .coupon .stub small{font-size:10px}
+.info .stars{color:#b8860b;letter-spacing:2px;font-size:13px}
+.drawer h3.head{margin:18px 0 8px;font-size:22px}
+.also{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.drawer .also button{flex:0 0 118px;padding:0 0 8px;border-radius:18px;background:var(--soft)!important;color:var(--ink)!important;overflow:hidden;font-size:12px;line-height:1.35}
+.also img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:6px}
+.road{display:flex;text-align:center;font-size:12px;border:1px solid #8884;border-radius:20px;padding:14px 6px;margin-bottom:14px}
+.road div{flex:1;line-height:1.4}.road i{display:block;font-style:normal;font-size:22px}
+.paybar{position:sticky;bottom:-18px;z-index:2;display:flex;align-items:center;gap:14px;margin:12px -18px -18px;padding:12px 18px 16px;background:var(--bg);border-top:1px solid var(--accent);box-shadow:0 -10px 24px #0004}
+.paybar b{display:block;font-size:20px}.paybar small{opacity:.7}.drawer .paybar button{flex:1;margin:0}
+.empty{text-align:center;padding:30px 0}.empty i{display:block;font-style:normal;font-size:60px}
+
+/* BOTH: confirm first, then pay */
+.hero-pay{text-align:center;padding:10px 0 4px}
+.hero-pay i{display:grid;place-content:center;width:92px;height:92px;margin:0 auto 12px;border-radius:50%;font-style:normal;font-size:44px;border:2px solid var(--accent);animation:ring 1.8s infinite}
+.men .hero-pay i{border-color:#e8c27a}
+@keyframes ring{0%{box-shadow:0 0 0 0 #e8c27a88}100%{box-shadow:0 0 0 22px #e8c27a00}}
+.line{margin:18px 0;padding:0;list-style:none}
+.line li{position:relative;padding:0 0 18px 44px}
+.line li::before{content:attr(data-n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-content:center;border:2px solid #8887;font-size:13px}
+.line li::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;border-left:2px dashed #8886}
+.line li:last-child::after{display:none}
+.line li.done::before{content:"✓";background:#2e9e62;border-color:#2e9e62;color:#fff}
+.line li.now::before{border-color:var(--accent);background:var(--accent);color:#fff}
+.men .line li.now::before{background:#e8c27a;border-color:#e8c27a;color:#1a1204}
+.line small{display:block;opacity:.75}
+.paybox{border:1px solid var(--accent);border-radius:22px;padding:16px;background:var(--soft);margin-bottom:12px}
+.men .paybox{border-color:#e8c27a77}
+.paybox label{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-weight:600}
+.paybox input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#2e9e62}
+.drawer .paybox button{width:100%;padding:14px;margin-bottom:8px}
+.drawer .paybox button:disabled{filter:grayscale(1);opacity:.45}
+.drawer .order .paynow{margin:0 0 8px;width:100%}
+.road div{font-size:11px}
 </style>
 </head>
 <body>
@@ -155,7 +358,7 @@ main{max-width:1100px;margin:auto;padding:16px 4%}
     <div class="box"><h2>About us</h2><p>The Subtle Co. brings together modern clothing and effortless everyday style for men and women.</p></div>
     <div class="box"><h2>Size guide</h2><p>Sizes vary by design. Message us for exact garment measurements before ordering.</p></div>
     <div class="box"><h2>Questions</h2>
-      <details><summary>How do I order?</summary><p>Add items to your cart, sign in with your delivery details, then send your order on WhatsApp.</p></details>
+      <details><summary>How do I order?</summary><p>Add items to your cart and your delivery details, then tap Check availability. Pay only after we confirm on WhatsApp.</p></details>
       <details><summary>What is the delivery charge?</summary><p>A flat 50/- shipping charge is added to your order.</p></details>
     </div>
     <div class="box"><h2>Contact</h2><p>Message us on WhatsApp or Instagram.</p>
@@ -200,8 +403,8 @@ men:{title:'Men’s collection',phone:'919588230318',ig:'subtle.co.2',logo:'logo
 women:{title:'Women’s collection',phone:'919588230318',ig:'the.subtle.co',logo:'logo_women.jpg'}
 };
 const P=(id,name,price,cat,colors,sizes=[],was)=>({id,name,price,cat,colors,sizes,was});
-const I=n=>'images/IMG_20261223_'+n+'.png';
-const J=n=>'images/IMG_20261224_'+n+'.png';
+const I=n=>'images/IMG_20261223_'+n+'.jpg';
+const J=n=>'images/IMG_20261224_'+n+'.jpg';
 const data={
 men:[
 P('spider','Crimson Web Sweatshirt',599,'winter',[['Black','#111216',I('122727')]],['S','M','L','XL']),
@@ -229,7 +432,7 @@ P('w8','Midnight Muse Gown',550,'dresses',[['Black','#111216',I('213307')]]),
 P('w3','Sweetheart Soirée Top',550,'tops',[['Pink','#f0a8c0',I('003244')]]),
 P('w9','Silver Mist Sweatshirt',550,'winter',[['Grey','#a5a6a8',I('213506')]]),
 P('w10','Noir Monarch Coat',550,'winter',[['Black','#111216',I('214123')]]),
-P('w11','Celestial Cloud Sweater',550,'winter',[['Powder Blue','#a9c2e0',I('214252')]]),
+P('w11','Celestial Cloud Sweater',450,'winter',[['Powder Blue','#a9c2e0',I('214252')]]),
 P('w12','Velvet Ember Dress',550,'dresses',[['Maroon','#5e1224',J('110514')]]),
 P('w13','Ivory Bow Noir Gown',550,'dresses',[['Black / White','#17171a',J('110841')]]),
 P('w14','Cocoa Silk Muse Gown',550,'dresses',[['Dark Brown','#3b221c',J('111241')]]),
@@ -237,17 +440,17 @@ P('w15','Polka Daydream Gown',550,'dresses',[['Cream / Brown','#efe3b8',J('11134
 P('w16','Indigo Denim Jacket',550,'winter',[['Dark Blue','#1f3354',I('214613')]]),
 P('w17','Midnight Bomber Jacket',550,'winter',[['Black','#111216',J('105636')]]),
 P('w18','New York Varsity Sweatshirt',550,'winter',[['Red','#c01f26',J('105655')]]),
-P('w19','Sweet Hearts Sweater',550,'winter',[['Black / White','#1b1d29',J('105708')]]),
+P('w19','Sweet Hearts Sweater',450,'winter',[['Black / White','#1b1d29',J('105708')]]),
 P('w20','Starlight Raglan Sweatshirt',550,'winter',[['Grey / Navy','#9a9da3',J('105856')]]),
 P('w21','Boba Girl Sweatshirt',550,'winter',[['Grey','#b3b4b8',J('110000')]]),
-P('w22','Caramel Monogram Sweater',550,'winter',[['Caramel','#a9672f',J('110302')]]),
+P('w22','Caramel Monogram Sweater',450,'winter',[['Caramel','#a9672f',J('110302')]]),
 P('w23','Meadow Duck Sweatshirt',550,'winter',[['Cream','#e8dfcc',J('162313')]]),
-P('w24','Burgundy Weave Sweater',550,'winter',[['Burgundy','#6b1526',J('162901')]]),
-P('w25','Ivory Cloud Turtleneck',550,'winter',[['Ivory','#efe8d8',J('163603')]]),
+P('w24','Burgundy Weave Sweater',450,'winter',[['Burgundy','#6b1526',J('162901')]]),
+P('w25','Ivory Cloud Turtleneck',450,'winter',[['Ivory','#efe8d8',J('163603')]]),
 P('w26','Midnight Sapphire Gown',550,'dresses',[['Navy Blue','#1c2a52',J('163613')]]),
 P('w27','Scarlet Halter Dress',550,'dresses',[['Red','#c0141c',J('163800')]]),
-P('w28','Pink Flame Sweater',550,'winter',[['Pink','#ee8fb5',J('164435')]]),
-P('w29','Cocoa Stripe Sweater',550,'winter',[['Beige / Navy','#d5c2a5',J('164452')]])
+P('w28','Pink Flame Sweater',450,'winter',[['Pink','#ee8fb5',J('164435')]]),
+P('w29','Cocoa Stripe Sweater',450,'winter',[['Beige / Navy','#d5c2a5',J('164452')]])
 ]};
 
 // EXTRA PHOTOS: ['file', colour number]. Only different views (back, side, close-up, flat).
@@ -352,7 +555,12 @@ function add(id){
   cart.push({id,colour:p.colors[i][0],img:p.colors[i][2],size:z?z.value:''});
   save('sc_cart',cart);counts();say('Added to cart');return true;
 }
-function buyNow(id){if(add(id)||cart.some(x=>x.id===id))openPanel('cart')}
+function buyNow(id){
+  // if this exact colour and size is already in the cart, don't add it twice
+  const s=$('s-'+id),z=$('z-'+id),n=s?Math.round(s.scrollLeft/(s.clientWidth||1)):0,i=+(s&&s.children[n]?s.children[n].dataset.c:0),colour=find(id).colors[i][0];
+  if(cart.some(x=>x.id===id&&x.colour===colour&&x.size===(z?z.value:'')))return openPanel('cart');
+  if(add(id))openPanel('cart');
+}
 const kept=[];
 cart=cart.filter(x=>{const p=find(x.id),i=p.colors.findIndex(c=>c[0]===x.colour);if(i<0||kept.filter(k=>k===x.id+i).length>=left(p,i))return false;kept.push(x.id+i);return true});
 save('sc_cart',cart);
@@ -401,11 +609,8 @@ function openPanel(k){
   if(k==='cart'){
     const t=totals();
     h=cart.map((x,i)=>`<div class="item"><img src="${x.img}" alt=""><div><b>${find(x.id).name}</b><br>${x.colour} ${x.size}<br>${find(x.id).price}/-<br><button class="alt" onclick="removeItem(${i})">Remove</button></div></div>`).join('');
-    h=cart.length?h+couponsHTML(t.sub)+`<p>Items ${t.sub}/-${t.off?'<br>Coupon '+coupon+': -'+t.off+'/-':''}<br>Shipping ${SHIP}/-<br><b>Total ${t.total}/-</b></p>
-    ${UPI_ID?`<button style="width:100%;font-size:16px;margin-bottom:6px" onclick="pay('upi://pay')">Buy now · ${t.total}/-</button>`:''}
-    ${UPI_ID&&paying===t.total?`<div class="box"><p><b>Payment done?</b> Tap below, then press send in WhatsApp and attach your payment screenshot.</p><button style="width:100%" onclick="order(true)">I have paid, send order on WhatsApp</button></div>`:''}
-    <div class="box">${me.name?`<b>Deliver to:</b> ${esc(me.name)}<br>${esc(me.address)}<br>Delivery in ${DAYS}<br>`:'<p>Add your delivery address before ordering.</p>'}<button class="alt" onclick="openPanel('me')">${me.name?'Change address':'Add address'}</button></div>
-    <button onclick="order()">Send order on WhatsApp</button>`:'<p>Your cart is empty.</p>';
+    h=cart.length?h+couponsHTML(t.sub)+`<div class="bill"><h3>Bill details</h3><div><span>Items (${cart.length})</span><span>${t.sub}/-</span></div>${t.off?`<div class="save"><span>${TIERS[coupon][0]}</span><span>-${t.off}/-</span></div>`:''}<div><span>Shipping</span><span>${SHIP}/-</span></div><div class="sum"><span>Total</span><span>${t.total}/-</span></div></div>
+    <div class="box">${me.name?`<b>Deliver to:</b> ${esc(me.name)}<br>${esc(me.address)}<br>Delivery in ${DAYS}<br>`:'<p>Add your delivery address before ordering.</p>'}<button class="alt" onclick="openPanel('me')">${me.name?'Change address':'Add address'}</button></div>`:'<p>Your cart is empty.</p>';
   }
   const insta=`<a class="btn menu-item" target="_blank" href="https://instagram.com/subtle.co.2">Instagram: @subtle.co.2 (Men)</a><a class="btn menu-item" target="_blank" href="https://instagram.com/the.subtle.co">Instagram: @the.subtle.co (Women)</a>`;
   if(k==='thanks')h=`<div class="box center-text"><h2>Thank you for choosing and believing in The Subtle Co. 🤍</h2><p>Your item will reach you soon, after we confirm your payment.</p><p>Press send in WhatsApp if you haven't yet.</p></div><button class="menu-item alt" onclick="openPanel('orders')">📦 Track my order</button><h3>Need support?</h3>`+insta;
@@ -437,8 +642,7 @@ function meForm(){
   const adr=(n,o={})=>FIELDS.map(([f,l])=>inp(f+n,l,o[f],f==='pin'?'tel':'text')).join('');
   const old=me.address&&!me.a1?'<p>Your saved address: '+esc(me.address)+'. Please enter it again below.</p>':'';
   return `<h3>Where should we deliver?</h3>${old}`+inp('n','Full name',me.name)+inp('m','10-digit mobile number',me.mobile,'tel')+inp('alt','Second mobile number (optional)',me.alt,'tel')+
-  `<h3>Address 1</h3>${adr(1,me.a1)}<h3>Address 2 (optional)</h3>${adr(2,me.a2)}
-  <p>Deliver to</p><select id="use" style="margin-bottom:10px"><option value="1">Address 1</option><option value="2"${me.use===2?' selected':''}>Address 2</option></select>
+  `<h3>Address</h3>${adr(1,me.use===2?me.a2:me.a1)}
   <button onclick="signIn()">Save and continue</button>`;
 }
 const addrText=a=>`${a.house}, ${a.area}${a.landmark?', near '+a.landmark:''}, ${a.city}, ${a.state} - ${a.pin}`;
@@ -446,13 +650,12 @@ function signIn(){
   const val=id=>$(id).value.trim();
   const read=n=>Object.fromEntries(FIELDS.map(([f])=>[f,val(f+n)]));
   const full=a=>a.house&&a.area&&a.city&&a.state&&/^[1-9]\d{5}$/.test(a.pin);
-  const name=val('n'),mobile=val('m'),alt=val('alt'),a1=read(1),a2=read(2),has2=Object.values(a2).some(Boolean),use=+val('use');
+  const name=val('n'),mobile=val('m'),alt=val('alt'),a1=read(1);
   if(!name||!/^[6-9]\d{9}$/.test(mobile))return say('Enter your name and a valid mobile number');
   if(alt&&!/^[6-9]\d{9}$/.test(alt))return say('Check the second mobile number');
-  if(!full(a1))return say('Fill address 1 with a 6-digit PIN code');
-  if((has2||use===2)&&!full(a2))return say('Fill all of address 2, or leave it empty');
-  me={name,mobile,alt,a1,a2:has2?a2:null,use};
-  me.address=addrText(use===2?a2:a1)+(alt?'\nSecond mobile: '+alt:'');
+  if(!full(a1))return say('Fill your address with a 6-digit PIN code');
+  me={name,mobile,alt,a1};
+  me.address=addrText(a1)+(alt?'\nSecond mobile: '+alt:'');
   save('sc_me',me);counts();say('Details saved');openPanel(cart.length?'cart':'me');
 }
 const total=()=>totals().total;
@@ -463,17 +666,16 @@ function pay(base){
   paying=total();save('sc_paying',paying);openPanel('cart');
   location.href=base+'?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('The Subtle Co')+'&am='+total()+'&cu=INR';
 }
-function order(paid){
+function order(){
   if(!me.name){say('Add your delivery details first');return openPanel('me')}
+  if(!cart.length)return;
   const id='SC'+Date.now().toString().slice(-8);
   const items=cart.map(x=>`${find(x.id).name} (${[x.colour,x.size].filter(Boolean).join(', ')}) ${find(x.id).price}/-`).join('; ');
   const t=total();
-  const msg=(paid?'PAYMENT DONE (please verify)\n':'NOT PAID YET\n')+`Order ${id}\n${items}${totals().off?`\nCoupon ${coupon}: -${totals().off}/-`:''}\nShipping ${SHIP}/-\nTotal ${t}/-\n\n${me.name}\n${me.mobile}\n${me.address}`;
-  const url=paid?'https://wa.me/'+PAY_WA+'?text='+encodeURIComponent(msg):wa(msg);
-  paying=0;save('sc_paying',0);
-  orders.unshift({id,items,total:t,paid:!!paid,date:new Date().toLocaleDateString('en-IN')});save('sc_orders',orders);
-  cart=[];save('sc_cart',cart);coupon='';save('sc_coupon',coupon);counts();
-  paid?openPanel('thanks'):closePanel();
+  const url=wa(`PLEASE CONFIRM AVAILABILITY (not paid yet)\nOrder ${id}\n${items}${totals().off?`\nCoupon ${coupon}: -${totals().off}/-`:''}\nShipping ${SHIP}/-\nTotal ${t}/-\n\n${me.name}\n${me.mobile}\n${me.address}`);
+  orders.unshift({id,items,total:t,paid:false,date:new Date().toLocaleDateString('en-IN')});save('sc_orders',orders);
+  cart=[];save('sc_cart',cart);coupon='';save('sc_coupon',coupon);render();
+  showPay(id);
   if(!window.open(url,'_blank'))location.href=url; // keep the shop open behind WhatsApp
 }
 function zoom(src){
@@ -489,7 +691,188 @@ addEventListener('popstate',()=>{const z=document.querySelector('.zoom');if(z)z.
 // LOGOS (picture data, do not edit)
   cfg.men.logo='data:image/webp;base64,UklGRl4FAABXRUJQVlA4IFIFAACwHACdASp4AHgAPpFEnUqlo6Khp5Ip8LASCUAaiIevqMI+5YGT20/mL86r0vf4vfpt6cyFfx9oQR+F+v4T5eBdVvXfKt466gB/Jf7X6FWgv6e9gz9YyKkcS4PiS8CoDcw7nKelBiVm5stwn3TCp2+l0DDlMdLP5pT2McgWztu8d0XD+KJRqr8FvIFrBUDwHsscrdDK/hhqvXB3TD+GJ3goMChwJEfK+k0Y99NCChEZ+OT/bK3MZBrNMr8/04sdJRzAN78BcUO3b2+2FkjF04Ua5M3NYmd0k0OH/cdajZwcNgxhfGO8UZs5ITMCPoAAAP70byilbGld1OL1Qac/QaNNhRBUnwWDnER+2sAemPcbQbGyAXNtWb5Fb1h0srUL9UCN8n4x7FTAHvFrwbyrSGGytBV8Y89oPNcgHMx23R5JyGnH5Med7VJ60nUoUCVsw/S907Bnz/uRlQ6vtoOwyteNS6nVYRx+HQkL3DerUpabpXov89qTJhUEfkm9IXNq2WA+1AQE90P9F5hfJ8DnFxSMfZMCr/oXNDwJI9U3vWDplQpyeYyCNyoeL4Gfv6q+5EXc1ovLsfs8ZuWkDjNPZAN85Z8AmFvb5u/BMiYAT/eAjCWU8Oha2B4vA28wIaQ76cvONs9/2i+lEJwDRum97udS33IrbvfBwYkvqz8xowClJ2XGNdnUq5/YYh1/4/PysckVURwucu4xNa/vvIkMpPlzkXklRvGEqsT0Y5BZ1Mf6SleVPHxEaR7ysp2t7sS5FhR82H+CaLx51LyTvIKZHTTSKMiBztgCfWIPwqy5Mx+21WLUNvtAB00rcZ6W10lLP91EetAamPFXkzUO1oEkNnpR/d6T/PZQGqDHY1zEv8Yt9H0etV3AFpLwQUM/rKvDxApXi7/zOdACoNK1fxO/G2Pgsg/Cxx0rXMCmJnT5WvTmuxiCFsnKlp5aIXJBfbMl/67z91hLmA58/PS5JJf4/fuilvfLsOUGD11ia1F6PbifYuc1lWPEfaZN/NdYu1rADn+Kl1BP2/K/tPttxNQB/800ymP5NPL9w79zF31N0fjn51m/nQNzB+0ykv/n3+bAmMW3w/gNUFcOMn9RYxqdxllvJ9PIUVPjOqOkYoAgKFaX71wcXGOGNAxnq2UAxlWIV1WH4aMlajPDcztjiHY2KgW6jfEsE4NXKQ2jWt57wgRrQSKjOVAOy487YfFeLjnzWaVxqjG4Cq2LfoWCGWCs4XGpKM2G7sphKX2qagNtWe4rfpTDoinGfF4aRRIrCJV0r19DzqVphmgtgqvzs3R1T/3DMXs6ut0yJ3pAlvyzV6n+UNmG16n4dh4XFNIE1ekG36HkbUSU35xm1Ab9yxu8PC42BFCm6Ux9ykUZn/ns0NWcTKn+vejr0GVq4OS7b6fp6Pd+nCQ60KkaHocXMS9G5wyskr++X7ueBRQPCsTvpWmxMKBy3RkQ615PBw8BSABRbCiqt8al7+LPe+X0uZ7qOvDd9uzvsauHaTnsOcIh/3HUgNv+GV7mPhuYcbf7e5Yk8dPgNMxhvpoR3feTXMgoqDdLTo3tMrnKbCok/5Nyn/2MmbhFO8Mce/ioQe/DOYK3sthLiHW7O7rPZEX45thTNNk5hnvfYN/yoOcR7RKbaPiG3RLJZLplh7NUJF9DMatozbG+tddfGcJOpU6zYR5U4s4zq1sdPPH4QLQEBuR73ctE333Zj7vZOUjEKAtpbyWbJk4Vbrp4J54dpWIhO2ol5KIasYJfrega2ZmylFpKa6ZA5e1bmyOWP0eVwAAIjxJvFevkXaXP0pV1jS3rMsuBVsgAAAA=';
 cfg.women.logo='data:image/webp;base64,UklGRoAEAABXRUJQVlA4IHQEAABQGgCdASp4AHgAPpFEnUslo6KhpJHKmLASCWMA1EQ6/PYadz2M1tnvMB5wGnIb0PkJKffLKH4v3bhRli1y/HH2u/HhzGv6J+s3sVZ9XpP2B/5X/cv+eOq3kSa55CnsswDez3S+QGpoTSgSYqnqsp+Oiii3IcOV9C7Ac98H2i2COGb9zx4sXowqqFTdQjTP/h+6KqLjH1jAZUWyqnPL0m8puVcIer+4iGbHpA3yFw7oZNDPRqRBW5iBiqUNHFt6aLggW6FH8DbhHzDnOmtvgr8DSYwPoinphZtZ9JgA/v1Ub1hDbor00HtfYki8WoqxppZ6++e6f7loYSEaEzf7X9svOXe7/SSI20Iw6Qk4JzVb5nfXbUBLeq+x42u/7aGTk59CtwjhzePH73+Ay3aGjzwXAQbdTDVeAGsgB7jnbp8FU18pyWC2rOZIycK+Zzk9Tgv/KOWXnozf9SxqwZrsecL/X93/qIIUy8N+H8qbHElPKNo1FYUpPsTI9vRO7MOwvN5DyH6kfIYKkf6s/2Y/F4yn2RBfewf0ygTNMBG81ALjY6XNP1wN8Abv4x9yL8/DE6X3MPYhpknPTmZdMhK8jLu3D6f7Lm3Pv1qu/aYgW92NnZj0HiwRbyHLUX/HYBs1Nv4VosM//Ax+d3T7MBfOR0b+nkf6UMHduawzuDhselx2AREb6b+0qQhB3nd3eA+/6SSHc2b+evRzLwf40qO4ISebTwvaGqpeJ05L24XU9iFkRWvEMX6pSerPfNkvY+XgcIYlLeK2YCGU3fPf+8ApdjKPFN1ZTW96N/JaKDd82NzKyfMp/s5afTTu+MGiyscfjBBHns93NkhSIGLpcrjkOuEIbzMZD45FcFJL4j7KPMz1A5o3+fWVLHAsIg3j3r4Owxsg1q2eRqhCKzvVGc5qJpCpGFvsT1J0GXZN7Qkol8l0Xz/iEgz174YXf/ozaBxwkAErH8CUzy+MveE3BRLX1u33GLtCRxvCr2E5PBoKqNSJPmAG9pgrvw50ibvDOh8tRQs5iZ1Ekq6ayhpgkylQ97MRuMpAPRhAcDZ4d0PWr6sGIh+2cJzqulwt9pt6R8p8wbJn7nLZjUNjKZTy9jXqCIYWQdd+f9cJPV1ZG7NVPJtGBAQM4NhubcPTs5Ab2Vcmvlnc5mZjG0ZyYV14APT0DUam8PkrnLwKGsr/XRQzHnuh82Ye3fwXeKmN3yy8dPhPEe7+oNm9lfqzhI6fvWKFGuAfqZNESuitWYq0bGBUmtt4oCg5VmYwLG9Xwkdesjrupaf+9XO12Y7sAz37vm+k4xB3lOT/yrG+ykG1CuLr2165w2e3x0yH3Jj+I7QV5oLEVsFAOq2i7t7JAegykVeXZJ9sBh36cBrCcR8chcmPbx4Hy5oW91YoNAZCYv6fstoTQaOzH/7TcEiJUIdI+xqIQu8RPj+hSohExd3+BLAh0Njvli+5bpLMd3KqGHLdVlmEAWxIG4mG50PzEM81egawzpEAAIDyG8JXGHawM7Zj6WEDe0TgAAA=';
+
+// MEN: hero slideshow, sale tags, scroll reveal
+(()=>{
+const hero=document.createElement('div');hero.className='hero men-only';
+const slides=NEW.men.map(find).filter(Boolean);
+hero.innerHTML=slides.map((p,i)=>`<img src="${p.colors[0][2]}" alt="${p.name}" class="${i?'':'on'}">`).join('')+
+`<div class="hero-text"><small>WINTER EDIT</small><strong>Refined.<br>Effortless.<br><i>Subtle.</i></strong><div class="hero-foot"><span></span><b>Shop the look →</b></div><div class="dots">${slides.map((p,i)=>`<s class="${i?'':'on'}"></s>`).join('')}</div></div>`;
+document.querySelector('main').prepend(hero);
+let n=0;const label=()=>hero.querySelector('.hero-foot span').textContent=slides[n].name+' · '+slides[n].price+'/-';
+label();
+setInterval(()=>{if(shop!=='men'||document.hidden)return;n=(n+1)%slides.length;
+hero.querySelectorAll('img,.dots s').forEach((e,i)=>e.classList.toggle('on',i%slides.length===n));label()},3500);
+hero.onclick=()=>seeNew(slides[n].id);
+const io='IntersectionObserver'in window&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+const baseRender=render;
+render=function(){baseRender();if(shop!=='men')return;
+document.querySelectorAll('#products .product').forEach(el=>{
+const p=find(el.querySelector('.slides').id.slice(2)),was=wasPrice(p);
+if(was>p.price)el.insertAdjacentHTML('afterbegin',`<span class="off">${Math.round((1-p.price/was)*100)}% OFF</span>`);
+if(io){el.classList.add('rv');io.observe(el)}})};
+})();
+
+// MEN: opening animation, category tiles, perks, bottom bar
+(()=>{
+const make=(cls,html)=>{const d=document.createElement('div');d.className=cls+' men-only';d.innerHTML=html;return d};
+const names={winter:'Winter Collection',henleys:'Henleys',shirts:'Shirts'};
+const cover={winter:'m2',henleys:'henley',shirts:'check'};
+const perks=make('perks',`<div><b>All India</b>delivery in ${DAYS}</div><div><b>Flat ${SHIP}/-</b>shipping</div><div><b>WhatsApp</b>easy ordering</div>`);
+const tiles=make('tiles',Object.keys(cover).map(c=>`<button onclick="pick('${c}')"><img src="${find(cover[c]).colors[0][2]}" alt=""><span>${names[c]} →</span></button>`).join(''));
+document.querySelector('.hero').after(perks);
+$('newrow').after(tiles);
+$('store').append(make('dock',`<button onclick="scrollTo({top:0,behavior:'smooth'})"><i>⌂</i>Home</button><button onclick="pick('')"><i>▦</i>Shop</button><button onclick="openPanel('wish')"><i>♡</i>Saved</button><button onclick="openPanel('cart')"><i>🛒</i>Cart</button><button onclick="openPanel('support')"><i>💬</i>Help</button>`));
+const baseEnter=enter;
+enter=function(x){const change=x==='men'&&$('store').hidden||x==='men'&&shop!=='men';baseEnter(x);
+if(change){const d=document.createElement('div');d.className='intro';d.innerHTML='<s></s>THE SUBTLE CO.';document.body.append(d);setTimeout(()=>d.remove(),2100)}};
+})();
+
+// MEN: tap a colour and the jacket changes
+(()=>{
+const p=find('m2'),box=document.createElement('div');box.className='studio men-only';
+box.innerHTML=`<img src="${p.colors[0][2]}" alt="${p.name}"><nav>${p.colors.map((c,i)=>`<button aria-label="${c[0]}" class="${i?'':'on'}"></button>`).join('')}</nav>`;
+const dots=[...box.querySelectorAll('button')];
+let n=0,touched=0,seen=false;
+const show=i=>{if(i===n)return;n=i;const img=new Image();img.alt=p.name+', '+p.colors[i][0];img.className='new';
+img.onload=()=>{box.insertBefore(img,box.querySelector('nav'));setTimeout(()=>{while(box.querySelectorAll('img').length>1)box.querySelector('img').remove()},900)};img.src=p.colors[i][2];
+dots.forEach((d,k)=>d.classList.toggle('on',k===i))};
+dots.forEach((d,i)=>{d.style.setProperty('background',p.colors[i][1],'important');d.onclick=e=>{e.stopPropagation();touched=Date.now();show(i)}});
+box.onclick=()=>seeNew(p.id);
+if('IntersectionObserver'in window)new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.4}).observe(box);
+setInterval(()=>{if(seen&&!document.hidden&&Date.now()-touched>6000)show((n+1)%p.colors.length)},2600);
+document.querySelector('.tiles').after(box);
+})();
+
+// WOMEN: cover, tiles, dress studio, petals, bottom bar
+(()=>{
+const make=(cls,html)=>{const d=document.createElement('div');d.className=cls+' women-only';d.innerHTML=html;return d};
+const src=id=>find(id).colors[0][2];
+const slides=['w6','w2','w1','w26'].map(find);
+const hero=make('hero',slides.map((p,i)=>`<img src="${p.colors[0][2]}" alt="${p.name}" class="${i?'':'on'}">`).join('')+
+`<div class="hero-text"><small>THE GOWN EDIT</small><strong>Refined. Effortless. Subtle.</strong><div class="hero-foot"><span></span><b>Shop the look →</b></div><div class="dots">${slides.map((p,i)=>`<s class="${i?'':'on'}"></s>`).join('')}</div></div>`);
+document.querySelector('main').prepend(hero);
+let n=0;const label=()=>hero.querySelector('.hero-foot span').textContent=slides[n].name+' · '+slides[n].price+'/-';label();
+setInterval(()=>{if(shop!=='women'||document.hidden)return;n=(n+1)%slides.length;hero.querySelectorAll('img,.dots s').forEach((e,i)=>e.classList.toggle('on',i%slides.length===n));label()},3500);
+hero.onclick=()=>seeNew(slides[n].id);
+hero.after(make('perks',`<div><b>All India</b>delivery in ${DAYS}</div><div><b>Flat ${SHIP}/-</b>shipping</div><div><b>WhatsApp</b>easy ordering</div>`));
+const tiles=make('tiles',[['dresses','w5','Dresses'],['winter','w23','Winter'],['tops','w3','Tops']].map(([c,id,t])=>`<button onclick="pick('${c}')"><img src="${src(id)}" alt=""><span>${t} →</span></button>`).join(''));
+$('newrow').after(tiles);
+const looks=['w4','w5','w7','w13','w15'].map(find);
+const box=make('studio',`<img src="${looks[0].colors[0][2]}" alt="${looks[0].name}">`);
+const row=make('thumbs',looks.map((p,i)=>`<button aria-label="${p.name}" class="${i?'':'on'}"><img src="${p.colors[0][2]}" alt=""></button>`).join(''));
+let k=0,touched=0,seen=false;
+const show=i=>{if(i===k)return;k=i;const img=new Image();img.alt=looks[i].name;img.className='new';
+img.onload=()=>{box.append(img);setTimeout(()=>{while(box.children.length>1)box.firstChild.remove()},900)};img.src=looks[i].colors[0][2];
+row.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+row.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{touched=Date.now();show(i)});
+box.onclick=()=>seeNew(looks[k].id);
+tiles.after(box);box.after(row);
+if('IntersectionObserver'in window)new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.4}).observe(box);
+setInterval(()=>{if(seen&&!document.hidden&&Date.now()-touched>6000)show((k+1)%looks.length)},2600);
+const petals=make('petals',Array.from({length:8},(_,i)=>`<i class="petal" style="left:${(i*37)%100}%;animation-duration:${9+i%5*2}s;animation-delay:-${i*1.7}s"></i>`).join(''));
+$('store').append(petals,make('dock',`<button onclick="scrollTo({top:0,behavior:'smooth'})"><i>⌂</i>Home</button><button onclick="pick('')"><i>❀</i>Shop</button><button onclick="openPanel('wish')"><i>♡</i>Saved</button><button onclick="openPanel('cart')"><i>🛒</i>Cart</button><button onclick="openPanel('support')"><i>💬</i>Help</button>`));
+const io='IntersectionObserver'in window&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+const baseRender=render;
+render=function(){baseRender();if(shop==='women'&&io)document.querySelectorAll('#products .product').forEach(el=>{el.classList.add('rv');io.observe(el)})};
+const baseEnter=enter;
+enter=function(x){const change=x==='women'&&($('store').hidden||shop!=='women');baseEnter(x);
+if(change){const d=document.createElement('div');d.className='intro';d.innerHTML='<s></s>THE SUBTLE CO.';document.body.append(d);setTimeout(()=>d.remove(),2100)}};
+})();
+
+// BOTH: tap-to-pick sizes, share a product, open shared links
+(()=>{
+window.pickSize=(b,id)=>{$('z-'+id).value=b.textContent;b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})};
+window.share=async id=>{const p=find(id),url=location.href.split('#')[0]+'#'+id,text=p.name+(p.price?' · '+p.price+'/-':'')+' | The Subtle Co.';
+if(navigator.share){try{await navigator.share({title:p.name,text,url})}catch(e){}}else window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank')};
+const baseRender=render;
+render=function(){baseRender();document.querySelectorAll('#products .product').forEach(el=>{
+const id=el.querySelector('.slides').id.slice(2),p=find(id),sel=$('z-'+id);
+if(sel)sel.insertAdjacentHTML('beforebegin',`<div class="sizes" role="group" aria-label="Size">${p.sizes.map(z=>`<button type="button" aria-pressed="false" onclick="pickSize(this,'${id}')">${z}</button>`).join('')}</div>`);
+const heart=el.querySelector('[onclick^="like"]');
+heart.insertAdjacentHTML('afterend',`<button class="alt" onclick="share('${id}')">↗ Share</button>`)})};
+const id=location.hash.slice(1),p=find(id);
+if(p){enter(data.women.includes(p)?'women':'men');setTimeout(()=>seeNew(id),2200)}
+})();
+
+// BOTH: checkout steps and a sheet after "Add to cart"
+(()=>{
+let sheet,t;
+const close=()=>{clearTimeout(t);if(sheet)sheet.remove();sheet=null};
+const baseAdd=add;
+add=function(id){const ok=baseAdd(id);if(ok){close();const x=cart[cart.length-1],p=find(id);
+$('notice').hidden=true;
+sheet=document.createElement('div');sheet.className='sheet';sheet.setAttribute('role','status');
+sheet.innerHTML=`<div class="row"><img src="${x.img}" alt=""><div><b>✓ Added to cart</b><br>${p.name}<br><small>${[x.colour,x.size].filter(Boolean).join(' · ')} · ${p.price}/-</small></div></div><div class="row btns"><button class="alt">Keep shopping</button><button>View cart (${cart.length})</button></div>`;
+const [keep,view]=sheet.querySelectorAll('button');keep.onclick=close;view.onclick=()=>openPanel('cart');
+document.body.append(sheet);t=setTimeout(close,6000)}return ok};
+const baseOpen=openPanel;
+openPanel=function(k){close();baseOpen(k);if(k!=='cart'||!cart.length)return;
+const at=me.name?1:0;
+$('panelBody').insertAdjacentHTML('afterbegin',`<div class="steps">${['1. Cart','2. Address','3. Confirm & pay'].map((n,i)=>`<span class="${i<=at?'on':''}">${n}</span>`).join('')}</div>`)};
+})();
+
+// BOTH: savings meter and bag count
+(()=>{
+const base=couponsHTML;
+couponsHTML=function(sub){
+  const all=Object.values(COUPONS),best=Math.max(0,...all.filter(c=>sub>=c[1]).map(c=>c[0]));
+  const next=all.filter(c=>sub<c[1]&&c[0]>best).sort((a,b)=>a[1]-b[1])[0];
+  const meter=next?`<div class="meter">Add <b>${next[1]-sub}/-</b> more to unlock <b>${TIERS[Object.keys(COUPONS).find(k=>COUPONS[k]===next)][0]}</b><i><u style="width:${Math.round(sub/next[1]*100)}%"></u></i></div>`:'<div class="meter">🎉 You have unlocked the top reward<i><u style="width:100%"></u></i></div>';
+  return base(sub).replace('</p>','</p>'+meter);
+};
+const open=openPanel;
+openPanel=function(k){open(k);const st=document.querySelector('#panelBody .steps');
+if(k==='cart'&&st)st.insertAdjacentHTML('afterend',`<p class="bag">🛍 Your bag · ${cart.length} item${cart.length>1?'s':''}</p>`)};
+})();
+
+// BOTH: rewards instead of rupee amounts, plus a fuller cart
+const TIERS={SUBTLE10:['Spark Reward','✦',1],SUBTLE20:['Glow Reward','✨',2],SUBTLE35:['Charm Reward','💫',3],SUBTLE50:['Elite Reward','👑',4],SUBTLE65:['Icon Reward','💎',5]};
+couponCard=function(code,sub,best){
+  const [,min]=COUPONS[code],[name,icon,rank]=TIERS[code],ok=sub>=min,on=ok&&coupon===code;
+  return `<div class="coupon${on?' on':''}${ok?'':' locked'}"><div class="stub">${icon}<small>LEVEL ${rank}</small></div>
+  <div class="info">${best?'<em>Best for your bag</em>':''}<b>${name}</b><span class="stars">${'★'.repeat(rank)}${'☆'.repeat(5-rank)}</span><span>${ok?'Unlocked':'Add '+(min-sub)+'/- to unlock'}</span></div>
+  ${ok?`<button onclick="useCoupon('${code}')">${on?'✓ Applied':'Apply'}</button>`:'<span class="lock">🔒</span>'}</div>`;
+};
+useCoupon=function(code){coupon=coupon===code?'':code;save('sc_coupon',coupon);openPanel('cart');if(coupon)say(TIERS[code][0]+' applied')};
+(()=>{
+const open=openPanel;
+openPanel=function(k){open(k);if(k!=='cart')return;const body=$('panelBody');
+if(!cart.length){body.innerHTML=`<div class="empty"><i>🛍</i><h3>Your bag is waiting</h3><p>Add something you love.</p><button onclick="closePanel();pick('')">Start shopping</button></div>`;return}
+const picks=data[shop].filter(p=>!cart.some(x=>x.id===p.id)&&p.price&&p.colors.some((c,i)=>left(p,i))).slice(0,8);
+const bill=body.querySelector('.bill');
+bill.insertAdjacentHTML('beforebegin',`<h3 class="head">Complete your look</h3><div class="also">${picks.map(p=>`<button onclick="closePanel();seeNew('${p.id}')"><img src="${p.colors[0][2]}" alt="" loading="lazy">${p.name}<br><b>${p.price}/-</b></button>`).join('')}</div><div class="road"><div><i>💬</i>Send request</div><div><i>✅</i>We confirm</div><div><i>💳</i>You pay</div><div><i>🚚</i>${DAYS}</div></div>`);
+body.insertAdjacentHTML('beforeend',`<div class="paybar"><div><b>${total()}/-</b><small>Pay after we confirm</small></div><button onclick="order()">Check availability →</button></div>`);
+};
+})();
+
+// BOTH: request sent, then pay once the shop has confirmed
+function showPay(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  openPanel('orders');$('panelTitle').textContent=o.paid?'Thank you':'Request sent';
+  const step=(n,c,t,d)=>`<li data-n="${n}" class="${c}"><b>${t}</b><small>${d}</small></li>`;
+  $('panelBody').innerHTML=`<div class="hero-pay"><i>${o.paid?'🤍':'💬'}</i><h3>${o.paid?'Thank you for choosing us':'Waiting for our confirmation'}</h3><p>Order <b>${o.id}</b> · ${o.total}/-</p></div>
+  <ul class="line">${step(1,'done','Request sent','Press send in WhatsApp if you have not yet')}${step(2,o.paid?'done':'now','We confirm your piece','Please do not pay before our reply')}${step(3,o.paid?'now':'','Payment',o.paid?'We are checking your payment':'UPI, after confirmation')}${step(4,'','Delivery',DAYS+' delivery time')}</ul>
+  ${o.paid?'':`<div class="paybox"><label><input type="checkbox" onchange="$('payGo').disabled=!this.checked">The Subtle Co. has confirmed my item on WhatsApp</label>
+  <button id="payGo" disabled onclick="payOrder('${o.id}')">Pay ${o.total}/- by UPI</button>
+  <div id="paid" hidden><button onclick="sentPay('${o.id}')">I have paid, send screenshot</button></div></div>`}
+  <button class="menu-item alt" onclick="openPanel('orders')">📦 My Orders</button>`;
+}
+function payOrder(id){
+  const o=orders.find(x=>x.id===id);$('paid').hidden=false;
+  location.href='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('The Subtle Co')+'&am='+o.total+'&cu=INR&tn='+id;
+}
+function sentPay(id){
+  const o=orders.find(x=>x.id===id);o.paid=true;save('sc_orders',orders);
+  const url='https://wa.me/'+PAY_WA+'?text='+encodeURIComponent(`PAYMENT DONE (please verify)\nOrder ${id}\n${o.items}\nTotal ${o.total}/-\n\n${me.name}\n${me.mobile}`);
+  showPay(id);if(!window.open(url,'_blank'))location.href=url;
+}
+(()=>{
+const open=openPanel;
+openPanel=function(k){open(k);if(k!=='orders')return;
+document.querySelectorAll('#panelBody .order').forEach(el=>{const o=orders.find(x=>x.id===el.dataset.id);
+if(o&&!o.paid&&!STATUS[o.id])el.firstElementChild.insertAdjacentHTML('beforeend',`<br><button class="paynow" onclick="showPay('${o.id}')">Confirmed by us? Pay now</button>`)})};
+})();
 </script>
 </body>
 </html>
-
